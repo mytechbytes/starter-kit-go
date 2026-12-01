@@ -1,0 +1,121 @@
+# Announcements' part of the description: the program puts it in with the core's, api/openapi.yaml.
+tags:
+  - name: announcements
+    description: Messages from administrators shown inside the application.
+paths:
+  /api/v1/announcements:
+    get:
+      tags: [announcements]
+      summary: "Announcements for the caller"
+      operationId: myAnnouncements
+      description: "Those running now, for everyone or the platform role held, that the caller has not put away. At most 5."
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, items: { type: object, additionalProperties: false, required: [id, level, startsAt, texts], properties: { id: { type: string, format: uuid }, level: { type: string, enum: [info, warning] }, startsAt: { type: string, format: date-time }, texts: { type: object, additionalProperties: { type: object, required: [title, body], properties: { title: { type: string, maxLength: 120 }, body: { type: string, maxLength: 1000 } } } } } } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/announcements/{announcementId}/dismiss:
+    post:
+      tags: [announcements]
+      summary: "Put an announcement away"
+      operationId: dismissAnnouncement
+      description: "For the caller only."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: announcementId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Done." }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }
+  /api/v1/admin/announcements:
+    get:
+      tags: [announcements]
+      summary: "Every announcement"
+      operationId: listAnnouncements
+      description: "platform:announcements.announcement.read."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }
+        - { name: sort, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items, total, page, pageSize], properties: { items: { type: array, items: { type: object, additionalProperties: false, required: [id, level, startsAt, texts, roleId, roleName, endsAt, createdBy, updatedAt], properties: { id: { type: string, format: uuid }, level: { type: string, enum: [info, warning] }, startsAt: { type: string, format: date-time }, texts: { type: object, additionalProperties: { type: object, required: [title, body], properties: { title: { type: string, maxLength: 120 }, body: { type: string, maxLength: 1000 } } } }, roleId: { type: [string, "null"], format: uuid }, roleName: { type: string }, endsAt: { type: [string, "null"], format: date-time }, createdBy: { type: string }, updatedAt: { type: string, format: date-time } } } }, total: { type: integer }, page: { type: integer }, pageSize: { type: integer } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+    post:
+      tags: [announcements]
+      summary: "Publish an announcement"
+      operationId: publishAnnouncement
+      description: "platform:announcements.announcement.update. English is required. Without startsAt it shows at once."
+      security:
+        - accessCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [level, texts], properties: { level: { type: string, enum: [info, warning] }, roleId: { type: [string, "null"], format: uuid }, startsAt: { type: [string, "null"], format: date-time }, endsAt: { type: [string, "null"], format: date-time }, texts: { type: object, additionalProperties: { type: object, required: [title, body], properties: { title: { type: string, maxLength: 120 }, body: { type: string, maxLength: 1000 } } } } } }
+      responses:
+        "201": { description: "Done." }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }
+  /api/v1/admin/announcements/{announcementId}:
+    put:
+      tags: [announcements]
+      summary: "Change an announcement"
+      operationId: changeAnnouncement
+      description: "platform:announcements.announcement.update. Those who put it away do not see it again."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: announcementId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [level, texts], properties: { level: { type: string, enum: [info, warning] }, roleId: { type: [string, "null"], format: uuid }, startsAt: { type: [string, "null"], format: date-time }, endsAt: { type: [string, "null"], format: date-time }, texts: { type: object, additionalProperties: { type: object, required: [title, body], properties: { title: { type: string, maxLength: 120 }, body: { type: string, maxLength: 1000 } } } } } }
+      responses:
+        "204": { description: "Done." }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }
+    delete:
+      tags: [announcements]
+      summary: "Remove an announcement"
+      operationId: removeAnnouncement
+      description: "platform:announcements.announcement.update."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: announcementId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Done." }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }

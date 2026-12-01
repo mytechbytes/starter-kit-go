@@ -1,0 +1,51 @@
+# One package of queries for each module. `make sqlc` writes the Go code; it is committed.
+version: "2"
+sql:
+  - &module
+    engine: postgresql
+    schema: migrations
+    queries: internal/modules/users/postgres/queries.sql
+    gen:
+      go: &go
+        package: postgres
+        out: internal/modules/users/postgres
+        sql_package: pgx/v5
+        omit_unused_structs: true
+        emit_pointers_for_null_types: true
+        overrides:
+          - { db_type: uuid, go_type: { import: github.com/google/uuid, type: UUID } }
+          - { db_type: uuid, nullable: true, go_type: { import: github.com/google/uuid, type: UUID, pointer: true } }
+          - { db_type: timestamptz, go_type: { import: time, type: Time } }
+          - { db_type: date, go_type: { import: time, type: Time } }
+          - { db_type: date, nullable: true, go_type: { import: time, type: Time, pointer: true } }
+          - { db_type: timestamptz, nullable: true, go_type: { import: time, type: Time, pointer: true } }
+  - <<: *module
+    queries: internal/modules/auth/postgres/queries.sql
+    gen: { go: { <<: *go, out: internal/modules/auth/postgres } }
+  - <<: *module
+    queries: internal/modules/teams/postgres/queries.sql
+    gen: { go: { <<: *go, out: internal/modules/teams/postgres } }
+  - <<: *module
+    queries: internal/modules/rbac/postgres/queries.sql
+    gen: { go: { <<: *go, out: internal/modules/rbac/postgres } }
+  - <<: *module
+    queries: internal/modules/audit/postgres/queries.sql
+    gen: { go: { <<: *go, out: internal/modules/audit/postgres } }
+  - <<: *module
+    queries: internal/modules/admin/postgres/queries.sql
+    gen: { go: { <<: *go, out: internal/modules/admin/postgres } }
+  - <<: *module
+    queries: internal/modules/security/postgres/queries.sql
+    gen: { go: { <<: *go, out: internal/modules/security/postgres } }
+  - <<: *module
+    queries: internal/modules/notifications/postgres/queries.sql
+    gen: { go: { <<: *go, out: internal/modules/notifications/postgres } }
+  - <<: *module
+    queries: internal/modules/files/postgres/queries.sql
+    gen: { go: { <<: *go, out: internal/modules/files/postgres } }
+  - <<: *module
+    queries: internal/modules/features/postgres/queries.sql
+    gen: { go: { <<: *go, out: internal/modules/features/postgres } }
+  - <<: *module
+    queries: internal/modules/translations/postgres/queries.sql
+    gen: { go: { <<: *go, out: internal/modules/translations/postgres } }

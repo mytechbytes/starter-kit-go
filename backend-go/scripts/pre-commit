@@ -1,0 +1,21 @@
+#!/bin/sh
+# Looks for data races before a change to the Go server is committed (about two minutes; unchanged packages are not run
+# again). Run by .githooks/pre-commit.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+server=backend-go
+
+# Only for a commit that changes what the server tests read.
+if git diff --cached --quiet -- "$server/cmd" "$server/internal" "$server/migrations" "$server/api" \
+    "$server/go.mod" "$server/go.sum" "$server/deploy/prometheus" docs/MONITORING.md; then
+    exit 0
+fi
+command -v go >/dev/null 2>&1 || { echo "pre-commit: go is not on the PATH." >&2; exit 1; }
+docker info >/dev/null 2>&1 || { echo "pre-commit: Docker is not running, and the server tests need it." >&2; exit 1; }
+if ! git diff --quiet -- "$server" || [ -n "$(git ls-files --others --exclude-standard -- "$server")" ]; then
+    echo "pre-commit: note: $server/ holds changes that are not in this commit. The tests run on the files as they are now." >&2
+fi
+echo "pre-commit: Go server tests with the race detector (git commit --no-verify skips them)" >&2
+# What git sets for a hook is its own business, not the tests'.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX
+exec make -C "$server" --silent race >&2

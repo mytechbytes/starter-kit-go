@@ -1,0 +1,37 @@
+# The module's queries: `make sqlc` reads this beside the core's sqlc.yaml. Keep the settings the same as there.
+version: "2"
+sql:
+  - engine: postgresql
+    schema: [../../../migrations, migrations]
+    queries: apikeys/postgres/queries.sql
+    gen:
+      go:
+        package: postgres
+        out: apikeys/postgres
+        sql_package: pgx/v5
+        omit_unused_structs: true
+        emit_pointers_for_null_types: true
+        overrides:
+          - { db_type: uuid, go_type: { import: github.com/google/uuid, type: UUID } }
+          - { db_type: uuid, nullable: true, go_type: { import: github.com/google/uuid, type: UUID, pointer: true } }
+          - { db_type: timestamptz, go_type: { import: time, type: Time } }
+          - { db_type: date, go_type: { import: time, type: Time } }
+          - { db_type: date, nullable: true, go_type: { import: time, type: Time, pointer: true } }
+          - { db_type: timestamptz, nullable: true, go_type: { import: time, type: Time, pointer: true } }
+  - engine: postgresql
+    schema: [../../../migrations, migrations]
+    queries: webhooks/postgres/queries.sql
+    gen:
+      go:
+        package: postgres
+        out: webhooks/postgres
+        sql_package: pgx/v5
+        omit_unused_structs: true
+        emit_pointers_for_null_types: true
+        overrides:
+          - { db_type: uuid, go_type: { import: github.com/google/uuid, type: UUID } }
+          - { db_type: uuid, nullable: true, go_type: { import: github.com/google/uuid, type: UUID, pointer: true } }
+          - { db_type: timestamptz, go_type: { import: time, type: Time } }
+          - { db_type: date, go_type: { import: time, type: Time } }
+          - { db_type: date, nullable: true, go_type: { import: time, type: Time, pointer: true } }
+          - { db_type: timestamptz, nullable: true, go_type: { import: time, type: Time, pointer: true } }

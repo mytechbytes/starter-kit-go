@@ -1,0 +1,14 @@
+BEGIN;
+DELETE FROM system_settings WHERE key = 'profile_fields';
+DELETE FROM otp_verifications WHERE purpose = 'change_phone';
+ALTER TABLE otp_verifications DROP CONSTRAINT otp_verifications_purpose_check;
+ALTER TABLE otp_verifications ADD CONSTRAINT otp_verifications_purpose_check CHECK (purpose IN ('sign_in'));
+DELETE FROM email_verifications WHERE purpose = 'change';
+ALTER TABLE email_verifications DROP CONSTRAINT email_verifications_purpose_check;
+ALTER TABLE email_verifications ADD CONSTRAINT email_verifications_purpose_check CHECK (purpose IN ('register', 'add'));
+ALTER TABLE user_sessions DROP COLUMN mfa_verified_at;
+DROP TABLE mfa_recovery_codes;
+DROP TABLE user_security_settings;
+ALTER TABLE user_profiles DROP COLUMN avatar_file_id;
+DROP TABLE files;
+COMMIT;

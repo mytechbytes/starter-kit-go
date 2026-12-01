@@ -1,0 +1,10 @@
+{
+  "administration": [
+    "/admin/billing", "/admin/billing/invoices", "/admin/billing/payments", "/admin/billing/plans", "/admin/billing/coupons",
+    "/admin/billing/subscriptions", "/admin/billing/settings", "/settings/billing"
+  ],
+  "team": [
+    "/teams/{team}/billing", "/teams/{team}/billing/invoices", "/teams/{team}/billing/payments"
+  ],
+  "records": ["/admin/billing/invoices/new", "/admin/billing/invoices/{invoice}"]
+}

@@ -1,0 +1,76 @@
+# Example alert rules. docs/MONITORING.md says what to do for each. The thresholds are a starting point: set them to
+# your own traffic. "job" is as prometheus.example.yml names them.
+groups:
+  - name: starterkit
+    rules:
+      - alert: ServerDown
+        # Also when none is found at all: an instance that is gone is not asked, so it never reports itself down.
+        expr: up{job="starterkit-api"} == 0 or absent(up{job="starterkit-api"})
+        for: 2m
+        labels: { severity: page }
+        annotations: { summary: "The server cannot be reached" }
+
+      - alert: WorkerDown
+        expr: starterkit_worker_alive == 0
+        for: 5m
+        labels: { severity: page }
+        annotations: { summary: "No worker is running: messages wait and nothing is billed" }
+
+      - alert: ManyFailedRequests
+        expr: >-
+          sum(rate(starterkit_http_requests_total{status=~"5.."}[5m]))
+          / clamp_min(sum(rate(starterkit_http_requests_total[5m])), 1) > 0.05
+        for: 10m
+        labels: { severity: page }
+        annotations: { summary: "More than one request in twenty fails" }
+
+      - alert: SlowRequests
+        expr: >-
+          histogram_quantile(0.95, sum by (le) (rate(starterkit_http_request_duration_seconds_bucket[5m]))) > 1
+        for: 15m
+        labels: { severity: ticket }
+        annotations: { summary: "One request in twenty takes more than a second" }
+
+      - alert: ServerFaults
+        expr: sum by (source) (increase(starterkit_faults_total{source!="browser"}[15m])) > 5
+        labels: { severity: ticket }
+        annotations: { summary: "Faults in the {{ $labels.source }}" }
+
+      - alert: BrowserFaults
+        expr: sum(increase(starterkit_faults_total{source="browser"}[15m])) > 20
+        labels: { severity: ticket }
+        annotations: { summary: "Browsers report many faults" }
+
+      - alert: FaultReportsFailing
+        expr: increase(starterkit_fault_reports_total{outcome="failed"}[30m]) > 0
+        labels: { severity: ticket }
+        annotations: { summary: "Faults are not reaching the error tracking service" }
+
+      - alert: MessagesWaiting
+        expr: starterkit_messages_waiting > 0
+        for: 15m
+        labels: { severity: ticket }
+        annotations: { summary: "Emails or text messages are not going out" }
+
+      - alert: MessagesGivenUp
+        expr: starterkit_messages_given_up_last_day > 0
+        labels: { severity: ticket }
+        annotations: { summary: "Messages were given up in the last day" }
+
+      - alert: JobFailing
+        expr: sum by (task) (increase(starterkit_job_runs_total{result="failure"}[30m])) > 2
+        labels: { severity: ticket }
+        annotations: { summary: "The worker's job {{ $labels.task }} keeps failing" }
+
+      - alert: BillingNotRun
+        expr: time() - starterkit_job_last_success_timestamp_seconds{task="billing"} > 3600
+        labels: { severity: ticket }
+        annotations: { summary: "Billing has not run for an hour" }
+
+      - alert: DatabaseConnectionsExhausted
+        expr: >-
+          starterkit_database_connections{state="in_use"}
+          / ignoring (state) starterkit_database_connections{state="limit"} > 0.9
+        for: 10m
+        labels: { severity: ticket }
+        annotations: { summary: "Nearly every database connection is in use" }

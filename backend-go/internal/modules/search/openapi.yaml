@@ -1,0 +1,28 @@
+# Search's part of the description: the program puts it in with the core's, api/openapi.yaml.
+tags:
+  - name: search
+    description: One search over people, teams and what modules add, showing each caller only what they could open.
+paths:
+  /api/v1/search:
+    get:
+      tags: [search]
+      summary: "Find people, teams and records"
+      operationId: search
+      description: "Only what the caller could open: everything of a kind with the platform's permission to read it, and otherwise what is in teams where they hold the team's permission. At most 5 of each; fewer than 2 characters find nothing; a kind whose feature is off is answered empty. 120 searches a minute for each person."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SearchResults" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/Internal" }
+components:
+  schemas:
+    # Modules add the lists of what they let be searched for.
+    SearchResults: { type: object, additionalProperties: false, required: [people, teams], properties: { people: { type: array, maxItems: 5, items: { type: object, additionalProperties: false, required: [id, name, email, phone, teamId, memberId, teamName], properties: { id: { type: string, format: uuid }, name: { type: string }, email: { type: string }, phone: { type: string, description: "Empty where the person is found through a team." }, teamId: { type: [string, "null"], format: uuid }, memberId: { type: [string, "null"], format: uuid }, teamName: { type: string } } } }, teams: { type: array, maxItems: 5, items: { type: object, additionalProperties: false, required: [id, name, ownerName, personal, archived, administration], properties: { id: { type: string, format: uuid }, name: { type: string }, ownerName: { type: string }, personal: { type: boolean }, archived: { type: boolean }, administration: { type: boolean, description: "Opened in administration, not as one of the caller's own teams." } } } } } }

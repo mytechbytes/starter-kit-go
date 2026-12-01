@@ -1,0 +1,226 @@
+# The whole application on one server, for production. docs/DEPLOYMENT.md explains each step.
+#
+#   ./scripts/init-production-env.sh          writes .env.production with new passwords and keys
+#   docker compose --env-file .env.production -f compose.production.yml up --build --detach --wait
+name: ${COMPOSE_PROJECT_NAME:-starter-kit-production}
+
+# What every container is held to: no new privileges, no capabilities it was not given, a bounded log.
+x-hardened: &hardened
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+x-server: &server
+  <<: *hardened
+  build: .
+  image: starter-kit-api:${APP_VERSION:-local}
+  read_only: true
+
+x-server-environment: &server-environment
+  APP_ENV: production
+  APP_ORIGIN: ${APP_ORIGIN:?set it in .env.production}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  # The account the application runs as. It reads and writes rows; it cannot change tables or remove their safeguards.
+  DATABASE_URL: postgres://${APP_DB_USER:-starterkit_app}:${APP_DB_PASSWORD:?run scripts/init-production-env.sh}@postgres:5432/${POSTGRES_DB:-app}?sslmode=disable
+  REDIS_URL: redis://:${REDIS_PASSWORD:?run scripts/init-production-env.sh}@redis:6379/0
+  AUTH_SECRET: ${AUTH_SECRET:?run scripts/init-production-env.sh}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:?run scripts/init-production-env.sh}
+  # Only while changing the key (docs/DEPLOYMENT.md): further keys that can still open what is stored.
+  ENCRYPTION_OTHER_KEYS: ${ENCRYPTION_OTHER_KEYS:-}
+  SMTP_HOST: ${SMTP_HOST:?set it in .env.production}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_TLS: ${SMTP_TLS:-starttls}
+  SMTP_USERNAME: ${SMTP_USERNAME:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  MAIL_FROM: ${MAIL_FROM:?set it in .env.production}
+  SMS_PROVIDER: ${SMS_PROVIDER:-}
+  SMS_DEFAULT_COUNTRY: ${SMS_DEFAULT_COUNTRY:-US}
+  SMS_ALLOWED_COUNTRIES: ${SMS_ALLOWED_COUNTRIES:-}
+  TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+  TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+  TWILIO_FROM: ${TWILIO_FROM:-}
+  SMS_WEBHOOK_URL: ${SMS_WEBHOOK_URL:-}
+  SMS_WEBHOOK_TOKEN: ${SMS_WEBHOOK_TOKEN:-}
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+  MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+  MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
+  MICROSOFT_TENANT: ${MICROSOFT_TENANT:-common}
+  APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-}
+  APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
+  APPLE_KEY_ID: ${APPLE_KEY_ID:-}
+  APPLE_PRIVATE_KEY: ${APPLE_PRIVATE_KEY:-}
+  # Where uploaded files are kept: the uploads volume, or a bucket of S3-compatible object storage.
+  STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+  S3_ENDPOINT: ${S3_ENDPOINT:-}
+  S3_REGION: ${S3_REGION:-}
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  S3_PATH_STYLE: ${S3_PATH_STYLE:-false}
+  S3_PREFIX: ${S3_PREFIX:-}
+  # Notifications pushed to browsers: off until both are set.
+  TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+  TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+  RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+  RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+  RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+  RAZORPAY_RECURRING: ${RAZORPAY_RECURRING:-false}
+  WEB_PUSH_PRIVATE_KEY: ${WEB_PUSH_PRIVATE_KEY:-}
+  WEB_PUSH_SUBJECT: ${WEB_PUSH_SUBJECT:-}
+  # How the application is watched (docs/MONITORING.md). Metrics are answered on a port that is not published: a
+  # Prometheus of yours joins the "default" network to read it. Faults and traces go nowhere until named.
+  APP_VERSION: ${APP_VERSION:-local}
+  METRICS_ADDR: ${METRICS_ADDR-:9090}
+  ERROR_REPORTING_DSN: ${ERROR_REPORTING_DSN:-}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  TRACE_SAMPLE_RATIO: ${TRACE_SAMPLE_RATIO:-0.1}
+  # The two proxies in front of the server, whose word about a caller's address is believed. A proxy or load balancer
+  # of your own in front of these belongs here too (EXTRA_TRUSTED_PROXY, an address range).
+  TRUSTED_PROXIES: ${WEB_ADDRESS:-172.30.58.10}/32,${PROXY_ADDRESS:-172.30.58.11}/32${EXTRA_TRUSTED_PROXY:+,${EXTRA_TRUSTED_PROXY}}
+
+services:
+  # HTTPS, with certificates obtained and renewed by Caddy. The only thing reachable from outside.
+  proxy:
+    <<: *hardened
+    image: caddy:2.10-alpine
+    cap_add: ["NET_BIND_SERVICE"]
+    read_only: true
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?set it in .env.production}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      default:
+        ipv4_address: ${PROXY_ADDRESS:-172.30.58.11}
+    depends_on:
+      web: { condition: service_healthy }
+
+  web:
+    <<: *hardened
+    build: ../frontend
+    image: starter-kit-web:${APP_VERSION:-local}
+    read_only: true
+    # What nginx writes when it starts and while it runs.
+    tmpfs: ["/tmp:mode=1777", "/etc/nginx/conf.d:mode=0755,uid=101,gid=101"]
+    environment:
+      CAPTCHA_SOURCE: ${TURNSTILE_SITE_KEY:+https://challenges.cloudflare.com}
+    networks:
+      default:
+        ipv4_address: ${WEB_ADDRESS:-172.30.58.10}
+    depends_on:
+      api: { condition: service_healthy }
+
+  api:
+    <<: *server
+    environment: *server-environment
+    volumes:
+      - uploads:/data
+    networks: [default, data]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  # Sends queued messages, bills what falls due and removes old records.
+  worker:
+    <<: *server
+    command: ["worker"]
+    healthcheck: { disable: true }
+    environment: *server-environment
+    networks: [default, data]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  # Brings the database up to date, as its owner, and gives the application's account its rights. Runs once per start.
+  migrate:
+    <<: *server
+    restart: "no"
+    command: ["migrate", "up"]
+    healthcheck: { disable: true }
+    environment:
+      <<: *server-environment
+      DATABASE_URL: postgres://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:?run scripts/init-production-env.sh}@postgres:5432/${POSTGRES_DB:-app}?sslmode=disable
+      DATABASE_APP_ROLE: ${APP_DB_USER:-starterkit_app}
+    networks: [data]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # Reads and writes the uploaded files for backup.sh and restore.sh. Never started otherwise.
+  files:
+    image: postgres:18-alpine
+    profiles: ["tools"]
+    entrypoint: ["sh", "-c"]
+    network_mode: none
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - uploads:/data
+
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/init-production-env.sh}
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+      APP_DB_USER: ${APP_DB_USER:-starterkit_app}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?run scripts/init-production-env.sh}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      # Makes the application's account when the database is first set up.
+      - ./deploy/postgres-init.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+    # Nothing is dropped to make room: it holds queued work and the marks of ended sign-ins.
+    command: ["sh", "-c", 'exec redis-server --appendonly yes --maxmemory-policy noeviction --requirepass "$$REDISCLI_AUTH"']
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?run scripts/init-production-env.sh}
+    volumes:
+      - redis-data:/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${DOCKER_SUBNET:-172.30.58.0/24}
+          ip_range: ${DOCKER_IP_RANGE:-172.30.58.128/25}
+  # The database and the cache: reachable by the application only, with no way out.
+  data:
+    internal: true
+
+volumes:
+  postgres-data:
+  redis-data:
+  uploads:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,6 @@
+{
+  // What goes into the application. The tests are checked by `npm run check`: they read the server's wording files,
+  // which the web image's build does not have.
+  "extends": "./tsconfig.json",
+  "exclude": ["src/test", "src/modules/*/test", "src/modules/*/e2e"]
+}

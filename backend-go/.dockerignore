@@ -1,0 +1,14 @@
+# What the server image is not built from. Settings and backups hold secrets and must never reach the build.
+.env
+.env.*
+backups
+deploy
+scripts
+docker-compose.yml
+compose.production.yml
+Makefile
+coverage.*
+*.test
+Dockerfile
+.dockerignore
+data

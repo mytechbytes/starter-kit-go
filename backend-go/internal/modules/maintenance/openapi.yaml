@@ -1,0 +1,62 @@
+# Maintenance mode's part of the description: the program puts it in with the core's, api/openapi.yaml.
+tags:
+  - name: maintenance
+    description: |
+      A switch that stops changes while the application is worked on. While it is on, any request that would change
+      something is answered 503 `maintenance`, but for signing in and out, and for those with
+      platform:maintenance.mode.bypass.
+paths:
+  /api/v1/maintenance:
+    get:
+      tags: [maintenance]
+      summary: "Whether changes are refused, and the notice"
+      operationId: maintenanceState
+      description: "Open to anyone. Nothing but enabled is told while it is off."
+      security: []
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [enabled, messages, expectedEnd], properties: { enabled: { type: boolean }, messages: { type: object, additionalProperties: { type: string } }, expectedEnd: { type: [string, "null"], format: date-time } } }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/maintenance:
+    get:
+      tags: [maintenance]
+      summary: "The maintenance switch"
+      operationId: getMaintenance
+      description: "platform:maintenance.mode.update."
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [enabled, messages, expectedEnd, startedAt, updatedAt, updatedBy], properties: { enabled: { type: boolean }, messages: { type: object, additionalProperties: { type: string } }, expectedEnd: { type: [string, "null"], format: date-time }, startedAt: { type: [string, "null"], format: date-time }, updatedAt: { type: [string, "null"], format: date-time }, updatedBy: { type: string } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "500": { $ref: "#/components/responses/Internal" }
+    put:
+      tags: [maintenance]
+      summary: "Switch maintenance mode, or change its notice"
+      operationId: setMaintenance
+      description: "platform:maintenance.mode.update. Allowed while it is on, so that it can be switched off."
+      security:
+        - accessCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [enabled], properties: { enabled: { type: boolean }, messages: { type: object, additionalProperties: { type: string } }, expectedEnd: { type: [string, "null"], format: date-time } } }
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [enabled, messages, expectedEnd, startedAt, updatedAt, updatedBy], properties: { enabled: { type: boolean }, messages: { type: object, additionalProperties: { type: string } }, expectedEnd: { type: [string, "null"], format: date-time }, startedAt: { type: [string, "null"], format: date-time }, updatedAt: { type: [string, "null"], format: date-time }, updatedBy: { type: string } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }

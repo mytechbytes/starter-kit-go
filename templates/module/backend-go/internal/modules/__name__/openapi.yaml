@@ -1,0 +1,20 @@
+# __Name__'s part of the description: the program puts it in with the core's, api/openapi.yaml.
+tags:
+  - name: __name__
+    description: What the __name__ module answers.
+paths:
+  /api/v1/__name__:
+    get:
+      tags: [__name__]
+      summary: "Say that the __name__ module is there"
+      operationId: greet__Name__
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [module], properties: { module: { type: string } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "500": { $ref: "#/components/responses/Internal" }

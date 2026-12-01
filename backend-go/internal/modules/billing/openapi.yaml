@@ -1,0 +1,1337 @@
+# Billing's part of the description: the program puts it in with the core's, api/openapi.yaml.
+tags:
+  - name: billing
+    description: Plans on offer, and a team's own invoices and payments. Amounts are whole numbers of the smallest unit.
+  - name: billing administration
+    description: Plans, subscriptions, invoices and cash payments, for the platform's administrators.
+paths:
+  /api/v1/billing/currencies:
+    get:
+      tags: [billing]
+      summary: "Currencies that can be billed in"
+      operationId: listCurrencies
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, items: { $ref: "#/components/schemas/Currency" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/billing/plans:
+    get:
+      tags: [billing]
+      summary: "Plans on offer"
+      operationId: listOfferedPlans
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, items: { $ref: "#/components/schemas/Plan" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/billing:
+    get:
+      tags: [billing]
+      summary: "A team's plan and balance"
+      operationId: teamBilling
+      description: "team:billing.subscription.read. Balances are null without team:billing.invoice.read; received counts from 1 January. Someone outside the team, and a team or id that does not exist, are answered 404."
+      security:
+        - accessCookie: []
+        - apiKey: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [subscription, balances, usage, credit], properties: { credit: { type: [array, "null"], description: "Credit to be used on later invoices.", items: { type: object, additionalProperties: false, required: [currency, amountMinor], properties: { currency: { type: string }, amountMinor: { type: integer } } } }, usage: { type: array, items: { $ref: "#/components/schemas/Usage" } }, subscription: { oneOf: [{ $ref: "#/components/schemas/Subscription" }, { type: "null" }] }, balances: { type: [array, "null"], items: { $ref: "#/components/schemas/Balance" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/billing/invoices:
+    get:
+      tags: [billing]
+      summary: "A team's invoices"
+      operationId: listTeamInvoices
+      description: "team:billing.invoice.read. Drafts are never listed. Someone outside the team, and a team or id that does not exist, are answered 404."
+      security:
+        - accessCookie: []
+        - apiKey: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+        - { name: sort, in: query, schema: { type: string, enum: [createdAt, "-createdAt", number, "-number", dueOn, "-dueOn", total, "-total", team, "-team"], default: "-createdAt" } }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: status, in: query, schema: { type: string, enum: [pending, partially_paid, paid, refunded, cancelled, overdue] } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items, total, page, pageSize], properties: { items: { type: array, items: { $ref: "#/components/schemas/Invoice" } }, total: { type: integer }, page: { type: integer }, pageSize: { type: integer } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/billing/invoices/{invoiceId}:
+    get:
+      tags: [billing]
+      summary: "One of a team's invoices"
+      operationId: teamInvoice
+      description: "team:billing.invoice.read. Payments are null without team:billing.payment.read, and never carry notes."
+      security:
+        - accessCookie: []
+        - apiKey: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: invoiceId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InvoiceDetail" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/billing/invoices/{invoiceId}/pdf:
+    get:
+      tags: [billing]
+      summary: "Download an invoice"
+      operationId: teamInvoicePDF
+      description: "team:billing.invoice.read."
+      security:
+        - accessCookie: []
+        - apiKey: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: invoiceId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: language, in: query, description: "The language of the document's own words, such as hi. Without one, or with one that does not exist, the reader's own; for a key, the request's.", schema: { type: string } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/billing/payments:
+    get:
+      tags: [billing]
+      summary: "A team's payments"
+      operationId: listTeamPayments
+      description: "team:billing.payment.read. Notes, reasons and who recorded them are left empty."
+      security:
+        - accessCookie: []
+        - apiKey: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+        - { name: sort, in: query, schema: { type: string, enum: [createdAt, "-createdAt", paidOn, "-paidOn", amount, "-amount", team, "-team"], default: "-createdAt" } }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: status, in: query, schema: { type: string, enum: [pending, paid, failed, refunded, cancelled] } }
+        - { name: kind, in: query, schema: { type: string, enum: [payment, refund] } }
+        - { name: invoiceId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items, total, page, pageSize], properties: { items: { type: array, items: { $ref: "#/components/schemas/Payment" } }, total: { type: integer }, page: { type: integer }, pageSize: { type: integer } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/billing/{provider}/callback:
+    post:
+      tags: [billing]
+      summary: "A payment provider's news"
+      operationId: billingCallback
+      description: "Posted by the provider, signed in X-Razorpay-Signature. No sign-in. News of what is unknown or known already is accepted and changes nothing. Open whether or not billing is switched on."
+      parameters:
+        - { name: provider, in: path, required: true, schema: { type: string, enum: [razorpay] } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        "204":
+          description: Done.
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/billing/invoices/{invoiceId}/pay:
+    post:
+      tags: [billing]
+      summary: "Pay an invoice online"
+      operationId: payInvoice
+      description: "team:billing.payment.create. A page of the payment provider on which what is left can be paid: the one waiting, or a new one, open for a day. Send the browser there."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: invoiceId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "201":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [checkoutId, url], properties: { checkoutId: { type: string, format: uuid }, url: { type: string } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "502":
+          description: The payment provider could not be reached, or refused.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /api/v1/teams/{teamId}/billing/checkouts/{checkoutId}/check:
+    post:
+      tags: [billing]
+      summary: "Ask what became of an online payment"
+      operationId: checkCheckout
+      description: "team:billing.payment.create. Asks the provider, as when the payer returns. The answer never rests on what the browser brought back."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: checkoutId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Checkout" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/unapplied:
+    get:
+      tags: [billing administration]
+      summary: "Money on no invoice"
+      operationId: listUnappliedMoney
+      description: "platform:billing.payment.read. Money received online that its invoice could not take."
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, items: { $ref: "#/components/schemas/UnappliedMoney" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/unapplied/{checkoutId}/return:
+    post:
+      tags: [billing administration]
+      summary: "Give back money on no invoice"
+      operationId: returnUnappliedMoney
+      description: "platform:billing.payment.update. Asks the provider to return it. It stays listed as returning until the provider has."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: checkoutId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204":
+          description: Done.
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/summary:
+    get:
+      tags: [billing administration]
+      summary: "What is owed and what came in"
+      operationId: billingSummary
+      description: "platform:billing.invoice.read. By currency; received counts the last 30 days."
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [balances], properties: { balances: { type: array, items: { $ref: "#/components/schemas/Balance" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/teams:
+    get:
+      tags: [billing administration]
+      summary: "Teams to bill"
+      operationId: listBillingTeams
+      description: "platform:billing.subscription.read. Deleted and archived teams are left out."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+        - { name: sort, in: query, schema: { type: string, enum: [name, "-name"], default: "name" } }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items, total, page, pageSize], properties: { items: { type: array, items: { $ref: "#/components/schemas/BillingTeam" } }, total: { type: integer }, page: { type: integer }, pageSize: { type: integer } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/plans:
+    get:
+      tags: [billing administration]
+      summary: "Every plan"
+      operationId: listPlans
+      description: "platform:billing.plan.read."
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, items: { $ref: "#/components/schemas/Plan" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "500": { $ref: "#/components/responses/Internal" }
+    post:
+      tags: [billing administration]
+      summary: "Add a plan"
+      operationId: createPlan
+      description: "platform:billing.plan.create."
+      security:
+        - accessCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [code, name, priceMinor, currency, interval, active], properties: { code: { type: string, maxLength: 40 }, name: { type: string, maxLength: 60 }, description: { type: string, maxLength: 500 }, priceMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }, currency: { type: string, description: "A code from /billing/currencies." }, interval: { type: string, enum: [month, year, once] }, features: { type: array, items: { type: string } }, limits: { $ref: "#/components/schemas/Limits" }, trialDays: { type: integer, minimum: 0, maximum: 365 }, active: { type: boolean } } }
+      responses:
+        "201":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Plan" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/plans/{planId}:
+    patch:
+      tags: [billing administration]
+      summary: "Change a plan"
+      operationId: updatePlan
+      description: "platform:billing.plan.update. The whole plan is sent; the code cannot change. Teams already on it keep their price."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: planId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [code, name, priceMinor, currency, interval, active], properties: { code: { type: string, maxLength: 40 }, name: { type: string, maxLength: 60 }, description: { type: string, maxLength: 500 }, priceMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }, currency: { type: string, description: "A code from /billing/currencies." }, interval: { type: string, enum: [month, year, once] }, features: { type: array, items: { type: string } }, limits: { $ref: "#/components/schemas/Limits" }, trialDays: { type: integer, minimum: 0, maximum: 365 }, active: { type: boolean } } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Plan" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/subscriptions:
+    get:
+      tags: [billing administration]
+      summary: "Subscriptions"
+      operationId: listSubscriptions
+      description: "platform:billing.subscription.read."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+        - { name: sort, in: query, schema: { type: string, enum: [createdAt, "-createdAt", team, "-team", periodEnd, "-periodEnd"], default: "-createdAt" } }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: status, in: query, schema: { type: string, enum: [active, cancelled] } }
+        - { name: teamId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items, total, page, pageSize], properties: { items: { type: array, items: { $ref: "#/components/schemas/Subscription" } }, total: { type: integer }, page: { type: integer }, pageSize: { type: integer } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+    post:
+      tags: [billing administration]
+      summary: "Put a team on a plan"
+      operationId: subscribe
+      description: "platform:billing.subscription.update. Replaces the plan the team is on, crediting what remains of a period it was billed for, and bills the first period at once unless the plan is free or begins with a free trial. A team on no plan that has never had a trial gets the plan's."
+      security:
+        - accessCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [teamId, planId], properties: { teamId: { type: string, format: uuid }, planId: { type: string, format: uuid }, startsOn: { type: string, description: "YYYY-MM-DD: today, or up to 31 days before." }, couponCode: { type: string }, withoutTrial: { type: boolean } } }
+      responses:
+        "201":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Subscription" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/subscriptions/{subscriptionId}/cancel:
+    post:
+      tags: [billing administration]
+      summary: "End a team's plan"
+      operationId: cancelSubscription
+      description: "platform:billing.subscription.update. Invoices already issued stay owed."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: subscriptionId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Done." }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/invoices:
+    get:
+      tags: [billing administration]
+      summary: "Invoices of every team"
+      operationId: listInvoices
+      description: "platform:billing.invoice.read."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+        - { name: sort, in: query, schema: { type: string, enum: [createdAt, "-createdAt", number, "-number", dueOn, "-dueOn", total, "-total", team, "-team"], default: "-createdAt" } }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: status, in: query, schema: { type: string, enum: [draft, pending, partially_paid, paid, refunded, cancelled, overdue] } }
+        - { name: teamId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items, total, page, pageSize], properties: { items: { type: array, items: { $ref: "#/components/schemas/Invoice" } }, total: { type: integer }, page: { type: integer }, pageSize: { type: integer } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+    post:
+      tags: [billing administration]
+      summary: "Draft an invoice"
+      operationId: createInvoice
+      description: "platform:billing.invoice.create."
+      security:
+        - accessCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [teamId, currency, items], properties: { teamId: { type: string, format: uuid, description: "Needed to create; ignored when changing." }, currency: { type: string, description: "A code from /billing/currencies." }, items: { type: array, minItems: 1, maxItems: 100, items: { type: object, required: [description, quantity, unitAmountMinor], properties: { description: { type: string, maxLength: 200 }, quantity: { type: integer, minimum: 1, maximum: 100000 }, unitAmountMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." } } } }, taxRateBps: { type: [integer, "null"], minimum: 0, maximum: 10000 }, taxLabel: { type: [string, "null"], maxLength: 30 }, dueOn: { type: string, description: "YYYY-MM-DD or empty." }, notes: { type: string, maxLength: 1000 } } }
+      responses:
+        "201":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InvoiceDetail" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/invoices/{invoiceId}:
+    get:
+      tags: [billing administration]
+      summary: "An invoice"
+      operationId: getInvoice
+      description: "platform:billing.invoice.read. Payments are null without platform:billing.payment.read."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: invoiceId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InvoiceDetail" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+    patch:
+      tags: [billing administration]
+      summary: "Rewrite a draft"
+      operationId: updateInvoice
+      description: "platform:billing.invoice.update. Only while it is a draft."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: invoiceId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [currency, items], properties: { teamId: { type: string, format: uuid, description: "Needed to create; ignored when changing." }, currency: { type: string, description: "A code from /billing/currencies." }, items: { type: array, minItems: 1, maxItems: 100, items: { type: object, required: [description, quantity, unitAmountMinor], properties: { description: { type: string, maxLength: 200 }, quantity: { type: integer, minimum: 1, maximum: 100000 }, unitAmountMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." } } } }, taxRateBps: { type: [integer, "null"], minimum: 0, maximum: 10000 }, taxLabel: { type: [string, "null"], maxLength: 30 }, dueOn: { type: string, description: "YYYY-MM-DD or empty." }, notes: { type: string, maxLength: 1000 } } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InvoiceDetail" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/invoices/{invoiceId}/issue:
+    post:
+      tags: [billing administration]
+      summary: "Issue a draft"
+      operationId: issueInvoice
+      description: "platform:billing.invoice.update. Gives it its number and tells the team. It cannot be changed afterwards."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: invoiceId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InvoiceDetail" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/invoices/{invoiceId}/cancel:
+    post:
+      tags: [billing administration]
+      summary: "Cancel an invoice"
+      operationId: cancelInvoice
+      description: "platform:billing.invoice.update. Refused while money is held or awaited against it."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: invoiceId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InvoiceDetail" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/invoices/{invoiceId}/pdf:
+    get:
+      tags: [billing administration]
+      summary: "Download an invoice"
+      operationId: invoicePDF
+      description: "platform:billing.invoice.read."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: invoiceId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: language, in: query, description: "The language of the document's own words, such as hi. Without one, or with one that does not exist, the reader's own; for a key, the request's.", schema: { type: string } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/invoices/{invoiceId}/payments:
+    post:
+      tags: [billing administration]
+      summary: "Record a cash payment"
+      operationId: recordPayment
+      description: "platform:billing.payment.create. Never more than is left to pay."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: invoiceId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [amountMinor, currency, paidOn, status, idempotencyKey], properties: { amountMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }, paidOn: { type: string, format: date }, reference: { type: string, maxLength: 100 }, notes: { type: string, maxLength: 1000 }, idempotencyKey: { type: string, format: uuid, description: "New for each new record; the same key records once." }, currency: { type: string, description: "A code from /billing/currencies." }, status: { type: string, enum: [paid, pending], description: "pending is money promised and not yet received." } } }
+      responses:
+        "201":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/payments:
+    get:
+      tags: [billing administration]
+      summary: "Payments and refunds of every team"
+      operationId: listPayments
+      description: "platform:billing.payment.read."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+        - { name: sort, in: query, schema: { type: string, enum: [createdAt, "-createdAt", paidOn, "-paidOn", amount, "-amount", team, "-team"], default: "-createdAt" } }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: status, in: query, schema: { type: string, enum: [pending, paid, failed, refunded, cancelled] } }
+        - { name: kind, in: query, schema: { type: string, enum: [payment, refund] } }
+        - { name: invoiceId, in: query, schema: { type: string, format: uuid } }
+        - { name: teamId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items, total, page, pageSize], properties: { items: { type: array, items: { $ref: "#/components/schemas/Payment" } }, total: { type: integer }, page: { type: integer }, pageSize: { type: integer } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/payments/{paymentId}/settle:
+    post:
+      tags: [billing administration]
+      summary: "Say what became of an awaited payment"
+      operationId: settlePayment
+      description: "platform:billing.payment.update."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: paymentId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [status], properties: { status: { type: string, enum: [paid, failed] } } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/payments/{paymentId}/cancel:
+    post:
+      tags: [billing administration]
+      summary: "Withdraw a record made in error"
+      operationId: cancelPayment
+      description: "platform:billing.payment.update. The record is kept and no longer counted."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: paymentId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [reason], properties: { reason: { type: string, maxLength: 300 } } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/payments/{paymentId}/refund:
+    post:
+      tags: [billing administration]
+      summary: "Record money given back"
+      operationId: refundPayment
+      description: "platform:billing.payment.update. Answers with the refund. It does not make the invoice owed again."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: paymentId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [amountMinor, paidOn, idempotencyKey], properties: { amountMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }, paidOn: { type: string, format: date }, reference: { type: string, maxLength: 100 }, notes: { type: string, maxLength: 1000 }, idempotencyKey: { type: string, format: uuid, description: "New for each new record; the same key records once." } } }
+      responses:
+        "201":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/settings:
+    get:
+      tags: [billing administration]
+      summary: "Billing settings"
+      operationId: billingSettings
+      description: "platform:settings.settings.read."
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BillingSettings" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "500": { $ref: "#/components/responses/Internal" }
+    put:
+      tags: [billing administration]
+      summary: "Change billing settings"
+      operationId: saveBillingSettings
+      description: "platform:settings.settings.update. Invoices already issued keep what they say."
+      security:
+        - accessCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BillingSettings" }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BillingSettings" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/coupons:
+    get:
+      tags: [billing administration]
+      summary: "Every coupon"
+      operationId: listCoupons
+      description: "platform:billing.plan.read."
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, items: { $ref: "#/components/schemas/Coupon" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "500": { $ref: "#/components/responses/Internal" }
+    post:
+      tags: [billing administration]
+      summary: "Add a coupon"
+      operationId: createCoupon
+      description: "platform:billing.plan.create. Either percentBps or amountMinor with its currency."
+      security:
+        - accessCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CouponInput" }
+      responses:
+        "201":
+          description: "Done."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Coupon" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }
+  /api/v1/admin/billing/coupons/{couponId}:
+    patch:
+      tags: [billing administration]
+      summary: "Change how a coupon can be used"
+      operationId: updateCoupon
+      description: "platform:billing.plan.update. The description, uses, last day and whether it is on offer; its code and discount are fixed."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: couponId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CouponInput" }
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Coupon" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }
+  /api/v1/billing/states:
+    get:
+      tags: [billing]
+      summary: "The states GST names"
+      operationId: listStates
+      description: "For choosing where a party is."
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, items: { type: object, additionalProperties: false, required: [code, name], properties: { code: { type: string }, name: { type: string } } } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/billing/credit-notes/{creditNoteId}/pdf:
+    get:
+      tags: [billing]
+      summary: "Download a credit note"
+      operationId: teamCreditNotePDF
+      description: "team:billing.invoice.read. In the language of ?language= or the reader's."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: creditNoteId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: language, in: query, required: false, schema: { type: string } }
+      responses:
+        "200":
+          description: "The document."
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/admin/billing/credit-notes/{creditNoteId}/pdf:
+    get:
+      tags: [billing administration]
+      summary: "Download a credit note"
+      operationId: creditNotePDF
+      description: "platform:billing.invoice.read."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: creditNoteId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: language, in: query, required: false, schema: { type: string } }
+      responses:
+        "200":
+          description: "The document."
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/billing/details:
+    get:
+      tags: [billing]
+      summary: "Who a team is billed as"
+      operationId: billingDetails
+      description: "team:billing.subscription.read."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BillingDetails" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+    put:
+      tags: [billing]
+      summary: "Change who a team is billed as"
+      operationId: saveBillingDetails
+      description: "team:billing.details.update. Invoices already issued keep what they say."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BillingDetails" }
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BillingDetails" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }
+  /api/v1/teams/{teamId}/billing/autopay:
+    get:
+      tags: [billing]
+      summary: "Automatic payment"
+      operationId: autopay
+      description: "team:billing.subscription.read. available is false where the installation cannot charge saved cards."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Autopay" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+    post:
+      tags: [billing]
+      summary: "Begin saving a card"
+      operationId: startAutopay
+      description: "team:billing.details.update. Answers the provider's page to save it on; a card in use stays until the new one is confirmed. Rupees only."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [contact, maxAmountMinor], properties: { contact: { type: string, description: "A mobile number, which the provider requires." }, maxAmountMinor: { type: integer, format: int64, minimum: 100, maximum: 100000000, description: "The most charged at once." } } }
+      responses:
+        "201":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [url], properties: { url: { type: string } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }
+    delete:
+      tags: [billing]
+      summary: "Stop automatic payment"
+      operationId: removeAutopay
+      description: "team:billing.details.update. The provider is told to forget the card."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Done." }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }
+  /api/v1/teams/{teamId}/billing/autopay/check:
+    post:
+      tags: [billing]
+      summary: "Ask about a card being saved"
+      operationId: checkAutopay
+      description: "team:billing.details.update. As when the payer comes back from the provider's page."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Autopay" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }
+components:
+  schemas:
+    # What billing adds to the core's shapes.
+    AuditCategory: { enum: [billing] }
+    NewsCategory: { enum: [billing] }
+    Dashboard:
+      required: [payments]
+      properties:
+        payments: { type: [array, "null"], items: { type: object, properties: { currency: { type: string }, receivedMinor: { type: integer }, awaitedMinor: { type: integer }, refundedMinor: { type: integer } } } }
+    # And to what search answers, where search is installed.
+    SearchResults:
+      required: [invoices]
+      properties:
+        invoices: { type: array, maxItems: 5, items: { type: object, additionalProperties: false, required: [id, number, teamId, teamName, status, totalMinor, currency, administration], properties: { id: { type: string, format: uuid }, number: { type: [string, "null"], description: "A draft has none, and only administrators find drafts." }, teamId: { type: string, format: uuid }, teamName: { type: string }, status: { type: string, enum: [draft, pending, partially_paid, paid, refunded, cancelled] }, totalMinor: { type: integer }, currency: { type: string }, administration: { type: boolean } } } }
+    Checkout:
+      type: object
+      additionalProperties: false
+      required: [id, invoiceId, status, amountMinor, currency]
+      properties:
+        id: { type: string, format: uuid }
+        invoiceId: { type: string, format: uuid }
+        status: { type: string, enum: [creating, open, paid, expired, cancelled, failed, unapplied, returning, returned] }
+        amountMinor: { type: integer, format: int64 }
+        currency: { type: string }
+    UnappliedMoney:
+      type: object
+      additionalProperties: false
+      required: [id, invoiceId, invoiceNumber, teamId, teamName, status, amountMinor, currency, provider, providerPaymentId, note, receivedAt]
+      properties:
+        id: { type: string, format: uuid }
+        invoiceId: { type: string, format: uuid }
+        invoiceNumber: { type: string }
+        teamId: { type: string, format: uuid }
+        teamName: { type: string }
+        status: { type: string, enum: [unapplied, returning] }
+        amountMinor: { type: integer, format: int64 }
+        currency: { type: string }
+        provider: { type: string }
+        providerPaymentId: { type: string }
+        note: { type: string }
+        receivedAt: { type: string, format: date-time }
+    Currency:
+      type: object
+      required: [code, name, digits]
+      properties:
+        code: { type: string }
+        name: { type: string }
+        digits: { type: integer }
+    Limits:
+      type: object
+      description: "How many a team may have of each; what is left out is not limited."
+      additionalProperties: false
+      properties:
+        members: { type: integer, minimum: 1, maximum: 100000, description: "Members and open invitations." }
+        apiKeys: { type: integer, minimum: 0, maximum: 100000 }
+        webhooks: { type: integer, minimum: 0, maximum: 100000 }
+        roles: { type: integer, minimum: 0, maximum: 100000, description: "The team's own roles." }
+        storageMb: { type: integer, minimum: 0, maximum: 1000000, description: "Megabytes the team's own files may take." }
+        apiRequests: { type: integer, minimum: 0, maximum: 1000000000, description: "Requests the team's API keys may make in a calendar month." }
+    Usage:
+      type: object
+      additionalProperties: false
+      required: [what, used, limit]
+      properties:
+        what: { type: string, enum: [members, apiKeys, webhooks, roles, storageMb, apiRequests], description: "storageMb counts the team's own files in megabytes; apiRequests those its keys made this month, by UTC." }
+        used: { type: integer }
+        limit: { type: [integer, "null"] }
+    Plan:
+      type: object
+      required: [id, code, name, description, priceMinor, currency, interval, features, limits, trialDays, active, subscribers]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        name: { type: string }
+        description: { type: string }
+        priceMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        currency: { type: string, description: "A code from /billing/currencies." }
+        interval: { type: string, enum: [month, year, once] }
+        limits: { $ref: "#/components/schemas/Limits" }
+        features: { type: array, items: { type: string } }
+        trialDays: { type: integer, description: "How long a team's first plan is free; 0 for no trial." }
+        active: { type: boolean }
+        subscribers: { type: integer }
+    Subscription:
+      type: object
+      required: [id, teamId, teamName, planId, planName, status, priceMinor, currency, interval, startedOn, periodStart, periodEnd, cancelledAt, trialEndsOn, couponCode, discountBps, discountMinor, discountLeft]
+      properties:
+        id: { type: string, format: uuid }
+        teamId: { type: string, format: uuid }
+        teamName: { type: string }
+        planId: { type: string, format: uuid }
+        planName: { type: string }
+        status: { type: string, enum: [active, cancelled] }
+        priceMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        currency: { type: string, description: "A code from /billing/currencies." }
+        interval: { type: string, enum: [month, year, once] }
+        startedOn: { type: string, format: date }
+        periodStart: { type: string, format: date }
+        periodEnd: { type: [string, "null"], format: date }
+        cancelledAt: { type: [string, "null"], format: date-time }
+        trialEndsOn: { type: [string, "null"], format: date, description: "The day a free trial ends." }
+        couponCode: { type: string, description: "Empty without a discount." }
+        discountBps: { type: integer, description: "A percentage discount, in hundredths of a percent; 0 otherwise." }
+        discountMinor: { type: integer, format: int64, description: "An amount taken off, for a discount that is not a percentage." }
+        discountLeft: { type: [integer, "null"], description: "How many invoices it still takes something off; null for every one." }
+    Invoice:
+      type: object
+      required: [id, number, teamId, teamName, status, overdue, currency, subtotalMinor, discountMinor, discountLabel, taxLabel, taxRateBps, taxMinor, totalMinor, paidMinor, refundedMinor, pendingMinor, creditedMinor, outstandingMinor, issuedAt, dueOn, periodStart, periodEnd, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        number: { type: [string, "null"], description: "Given when issued." }
+        teamId: { type: string, format: uuid }
+        teamName: { type: string }
+        status: { type: string, enum: [draft, pending, partially_paid, paid, refunded, cancelled] }
+        overdue: { type: boolean }
+        currency: { type: string, description: "A code from /billing/currencies." }
+        subtotalMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        discountMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        discountLabel: { type: string }
+        taxLabel: { type: string }
+        taxRateBps: { type: integer }
+        taxMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        totalMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        paidMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        refundedMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        pendingMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        creditedMinor: { type: integer, format: int64, description: "What credit notes took off what is owed." }
+        outstandingMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        issuedAt: { type: [string, "null"], format: date-time }
+        dueOn: { type: [string, "null"], format: date }
+        periodStart: { type: [string, "null"], format: date }
+        periodEnd: { type: [string, "null"], format: date }
+        createdAt: { type: string, format: date-time }
+    InvoiceDetail:
+      type: object
+      required: [id, number, teamId, teamName, status, overdue, currency, subtotalMinor, discountMinor, discountLabel, taxLabel, taxRateBps, taxMinor, totalMinor, paidMinor, refundedMinor, pendingMinor, creditedMinor, outstandingMinor, issuedAt, dueOn, periodStart, periodEnd, createdAt, notes, billedTo, billedFrom, items, payments, payable, taxLines, placeOfSupply, taxCode, taxNote, creditNotes, appliedCredit]
+      properties:
+        id: { type: string, format: uuid }
+        number: { type: [string, "null"], description: "Given when issued." }
+        teamId: { type: string, format: uuid }
+        teamName: { type: string }
+        status: { type: string, enum: [draft, pending, partially_paid, paid, refunded, cancelled] }
+        overdue: { type: boolean }
+        currency: { type: string, description: "A code from /billing/currencies." }
+        subtotalMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        discountMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        discountLabel: { type: string }
+        taxLabel: { type: string }
+        taxRateBps: { type: integer }
+        taxMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        totalMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        paidMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        refundedMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        pendingMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        creditedMinor: { type: integer, format: int64, description: "What credit notes took off what is owed." }
+        outstandingMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        issuedAt: { type: [string, "null"], format: date-time }
+        dueOn: { type: [string, "null"], format: date }
+        periodStart: { type: [string, "null"], format: date }
+        periodEnd: { type: [string, "null"], format: date }
+        createdAt: { type: string, format: date-time }
+        notes: { type: string }
+        billedTo: { type: object, required: [name], properties: { name: { type: string }, contact: { type: string }, email: { type: string }, address: { type: string }, taxId: { type: string }, country: { type: string }, state: { type: string } } }
+        billedFrom: { type: object, required: [name], properties: { name: { type: string }, contact: { type: string }, email: { type: string }, address: { type: string }, taxId: { type: string }, country: { type: string }, state: { type: string } } }
+        payable: { type: boolean, description: "The caller can pay what is left online now." }
+        items: { type: array, items: { type: object, required: [description, quantity, unitAmountMinor, amountMinor], properties: { description: { type: string }, quantity: { type: integer }, unitAmountMinor: { type: integer }, amountMinor: { type: integer } } } }
+        payments: { type: [array, "null"], items: { $ref: "#/components/schemas/Payment" } }
+        taxLines: { type: array, items: { $ref: "#/components/schemas/TaxLine" } }
+        placeOfSupply: { type: string }
+        taxCode: { type: string, description: "The SAC of what was supplied, under GST." }
+        taxNote: { type: string }
+        creditNotes: { type: array, description: "Made against this invoice.", items: { type: object, additionalProperties: false, required: [id, number, totalMinor, taxMinor, forgivenMinor, balanceMinor, currency, reason, issuedAt], properties: { id: { type: string, format: uuid }, number: { type: string }, totalMinor: { type: integer }, taxMinor: { type: integer }, forgivenMinor: { type: integer, description: "No longer owed on this invoice." }, balanceMinor: { type: integer, description: "Kept as credit for later invoices." }, currency: { type: string }, reason: { type: string }, issuedAt: { type: string, format: date-time } } } }
+        appliedCredit: { type: array, description: "Credit brought to this invoice.", items: { type: object, additionalProperties: false, required: [creditNoteNumber, amountMinor], properties: { creditNoteNumber: { type: string }, amountMinor: { type: integer } } } }
+    Payment:
+      type: object
+      required: [id, invoiceId, invoiceNumber, teamId, teamName, kind, refundsPaymentId, provider, status, amountMinor, refundedMinor, currency, reference, paidOn, notes, cancelReason, recordedBy, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        invoiceId: { type: string, format: uuid }
+        invoiceNumber: { type: string }
+        teamId: { type: string, format: uuid }
+        teamName: { type: string }
+        kind: { type: string, enum: [payment, refund] }
+        refundsPaymentId: { type: [string, "null"], format: uuid }
+        provider: { type: string }
+        status: { type: string, enum: [pending, paid, failed, refunded, cancelled] }
+        amountMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        refundedMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        currency: { type: string, description: "A code from /billing/currencies." }
+        reference: { type: string }
+        paidOn: { type: string, format: date }
+        notes: { type: string }
+        cancelReason: { type: string }
+        recordedBy: { type: string }
+        createdAt: { type: string, format: date-time }
+    TaxLine:
+      type: object
+      additionalProperties: false
+      required: [label, rateBps, minor]
+      properties:
+        label: { type: string, description: "CGST, SGST, UTGST or IGST." }
+        rateBps: { type: integer }
+        minor: { type: integer, format: int64 }
+    Coupon:
+      type: object
+      additionalProperties: false
+      required: [id, code, description, percentBps, amountMinor, currency, periods, maxUses, validUntil, active, uses, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        description: { type: string }
+        percentBps: { type: integer, description: "Hundredths of a percent; 0 where an amount is taken off." }
+        amountMinor: { type: integer, format: int64 }
+        currency: { type: string }
+        periods: { type: [integer, "null"], description: "How many invoices it takes something off; null for all." }
+        maxUses: { type: [integer, "null"] }
+        validUntil: { type: [string, "null"], format: date }
+        active: { type: boolean }
+        uses: { type: integer }
+        createdAt: { type: string, format: date-time }
+    CouponInput:
+      type: object
+      additionalProperties: false
+      properties:
+        code: { type: string, maxLength: 30, description: "Chosen once." }
+        description: { type: string, maxLength: 200 }
+        percentBps: { type: integer, minimum: 0, maximum: 10000 }
+        amountMinor: { type: integer, format: int64, minimum: 0 }
+        currency: { type: string }
+        periods: { type: [integer, "null"], minimum: 1, maximum: 120 }
+        maxUses: { type: [integer, "null"], minimum: 1, maximum: 100000 }
+        validUntil: { type: string, description: "YYYY-MM-DD, or empty." }
+        active: { type: boolean }
+    BillingDetails:
+      type: object
+      additionalProperties: false
+      properties:
+        legalName: { type: string, maxLength: 100 }
+        address: { type: string, maxLength: 300 }
+        country: { type: string, description: "ISO 3166, or empty." }
+        state: { type: string, description: "In India, the GST code of the state." }
+        taxId: { type: string, maxLength: 30, description: "In India, a GSTIN of that state." }
+    SavedCard:
+      type: object
+      additionalProperties: false
+      required: [status, label, maxAmountMinor, currency, url, note]
+      properties:
+        status: { type: string, enum: [creating, pending, active, removing, failed, removed] }
+        label: { type: string }
+        maxAmountMinor: { type: integer, format: int64 }
+        currency: { type: string }
+        url: { type: string, description: "The provider's page to save the card on; only for those who may." }
+        note: { type: string }
+    Autopay:
+      type: object
+      additionalProperties: false
+      required: [available, active, waiting]
+      properties:
+        available: { type: boolean }
+        active: { oneOf: [{ $ref: "#/components/schemas/SavedCard" }, { type: "null" }] }
+        waiting: { oneOf: [{ $ref: "#/components/schemas/SavedCard" }, { type: "null" }] }
+    Balance:
+      type: object
+      required: [currency, outstandingMinor, overdueMinor, receivedMinor]
+      properties:
+        currency: { type: string, description: "A code from /billing/currencies." }
+        outstandingMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        overdueMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+        receivedMinor: { type: integer, format: int64, description: "In the smallest unit of the currency." }
+    BillingTeam:
+      type: object
+      required: [id, name, ownerName, planName, subscriptionId]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        ownerName: { type: string }
+        planName: { type: string }
+        subscriptionId: { type: [string, "null"], format: uuid }
+    BillingSettings:
+      type: object
+      required: [currency, dueDays, tax, seller]
+      properties:
+        freeLimits: { $ref: "#/components/schemas/Limits" }
+        online:
+          type: object
+          readOnly: true
+          description: "Answered only: whether money can be taken online."
+          required: [provider, callbackUrl]
+          properties:
+            provider: { type: string, enum: ["", razorpay] }
+            callbackUrl: { type: string, description: "The address to give the provider for its webhooks." }
+        currency: { type: string, description: "A code from /billing/currencies." }
+        dueDays: { type: integer, minimum: 0, maximum: 365 }
+        tax: { type: object, required: [label, rateBps], properties: { label: { type: string, maxLength: 30 }, rateBps: { type: integer, minimum: 0, maximum: 10000 }, mode: { type: string, enum: ["", single, gst], description: "One rate on every invoice, or India's GST by where the parties are." }, sac: { type: string, description: "4 to 8 digits." }, exportNote: { type: string, maxLength: 300, description: "Printed on a supply abroad." } } }
+        seller: { type: object, required: [name], properties: { name: { type: string }, contact: { type: string }, email: { type: string }, address: { type: string }, taxId: { type: string }, country: { type: string }, state: { type: string, description: "The GST code of the seller's state; needed under GST." } } }

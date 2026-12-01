@@ -1,0 +1,12 @@
+# HTTPS in front of the application. For a public domain Caddy obtains a certificate by itself: the domain must point
+# here and ports 80 and 443 be open. For "localhost" it makes one that only this machine's tests trust.
+{
+	admin off
+}
+
+{$APP_DOMAIN} {
+	# The API sends its own; this covers the application's pages and files.
+	header ?Strict-Transport-Security "max-age=63072000"
+	header -Server
+	reverse_proxy web:8080
+}

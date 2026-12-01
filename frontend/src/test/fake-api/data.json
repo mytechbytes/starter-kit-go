@@ -1,0 +1,1432 @@
+{
+  "credentials": [
+    {
+      "email": "admin@example.com",
+      "password": "Demo@12345"
+    },
+    {
+      "email": "manager@example.com",
+      "password": "Demo@12345"
+    },
+    {
+      "email": "viewer@example.com",
+      "password": "Demo@12345"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "platform:dashboard.dashboard.read",
+      "group": "Dashboard",
+      "label": "View the dashboard",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:users.user.read",
+      "group": "Users",
+      "label": "View users",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:users.user.create",
+      "group": "Users",
+      "label": "Add users",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:users.user.update",
+      "group": "Users",
+      "label": "Edit users",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:users.user.delete",
+      "group": "Users",
+      "label": "Delete users",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:users.user.recover",
+      "group": "Users",
+      "label": "Help someone who cannot sign in",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:authorization.role.read",
+      "group": "Roles",
+      "label": "View roles",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:authorization.role.create",
+      "group": "Roles",
+      "label": "Add roles",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:authorization.role.update",
+      "group": "Roles",
+      "label": "Edit roles and their permissions",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:authorization.role.delete",
+      "group": "Roles",
+      "label": "Delete roles",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:settings.settings.read",
+      "group": "Settings",
+      "label": "View settings",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:settings.settings.update",
+      "group": "Settings",
+      "label": "Change settings",
+      "scope": "platform"
+    },
+    {
+      "key": "own:teams.team.create",
+      "group": "Teams",
+      "label": "Create teams",
+      "scope": "own"
+    },
+    {
+      "key": "platform:notifications.template.read",
+      "group": "Messages",
+      "label": "View message templates",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:notifications.template.update",
+      "group": "Messages",
+      "label": "Edit message templates",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.plan.read",
+      "group": "Billing",
+      "label": "View plans",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.plan.create",
+      "group": "Billing",
+      "label": "Add plans",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.plan.update",
+      "group": "Billing",
+      "label": "Edit plans",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.subscription.read",
+      "group": "Billing",
+      "label": "View subscriptions",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.subscription.update",
+      "group": "Billing",
+      "label": "Change subscriptions",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.invoice.read",
+      "group": "Billing",
+      "label": "View invoices",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.invoice.create",
+      "group": "Billing",
+      "label": "Add invoices",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.invoice.update",
+      "group": "Billing",
+      "label": "Change invoices",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.payment.read",
+      "group": "Billing",
+      "label": "View payments",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.payment.create",
+      "group": "Billing",
+      "label": "Record payments",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:billing.payment.update",
+      "group": "Billing",
+      "label": "Change payments",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:teams.team.read",
+      "group": "Teams",
+      "label": "View all teams",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:teams.team.update",
+      "group": "Teams",
+      "label": "Edit any team",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:teams.team.delete",
+      "group": "Teams",
+      "label": "Delete any team",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:teams.team.restore",
+      "group": "Teams",
+      "label": "Bring back deleted teams",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:maintenance.mode.update",
+      "group": "Maintenance",
+      "label": "Switch maintenance mode",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:maintenance.mode.bypass",
+      "group": "Maintenance",
+      "label": "Keep making changes during maintenance",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:announcements.announcement.read",
+      "group": "Announcements",
+      "label": "View announcements",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:announcements.announcement.update",
+      "group": "Announcements",
+      "label": "Write announcements",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:users.user.impersonate",
+      "group": "Users",
+      "label": "See the application as another person",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:authorization.permission.read",
+      "group": "Roles",
+      "label": "View permissions",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:audit.log.read",
+      "group": "Audit log",
+      "label": "View the audit log",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:notifications.delivery.read",
+      "group": "Notifications",
+      "label": "View sent messages",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:features.flag.read",
+      "group": "Features",
+      "label": "View feature flags",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:features.flag.update",
+      "group": "Features",
+      "label": "Switch features on and off",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:translations.translation.read",
+      "group": "Translations",
+      "label": "View languages and wording",
+      "scope": "platform"
+    },
+    {
+      "key": "platform:translations.translation.update",
+      "group": "Translations",
+      "label": "Change languages and wording",
+      "scope": "platform"
+    }
+  ],
+  "roles": [
+    {
+      "id": "admin",
+      "name": "Administrator",
+      "description": "Everything, including roles and settings.",
+      "system": true,
+      "locked": true,
+      "permissions": [
+        "platform:dashboard.dashboard.read",
+        "platform:users.user.read",
+        "platform:users.user.create",
+        "platform:users.user.update",
+        "platform:users.user.delete",
+        "platform:users.user.recover",
+        "platform:authorization.role.read",
+        "platform:authorization.role.create",
+        "platform:authorization.role.update",
+        "platform:authorization.role.delete",
+        "platform:settings.settings.read",
+        "platform:settings.settings.update",
+        "own:teams.team.create",
+        "platform:notifications.template.read",
+        "platform:notifications.template.update",
+        "platform:billing.plan.read",
+        "platform:billing.plan.create",
+        "platform:billing.plan.update",
+        "platform:billing.subscription.read",
+        "platform:billing.subscription.update",
+        "platform:billing.invoice.read",
+        "platform:billing.invoice.create",
+        "platform:billing.invoice.update",
+        "platform:billing.payment.read",
+        "platform:billing.payment.create",
+        "platform:billing.payment.update",
+        "platform:teams.team.read",
+        "platform:teams.team.update",
+        "platform:teams.team.restore",
+        "platform:maintenance.mode.update",
+        "platform:maintenance.mode.bypass",
+        "platform:announcements.announcement.read",
+        "platform:announcements.announcement.update",
+        "platform:users.user.impersonate",
+        "platform:teams.team.delete",
+        "platform:authorization.permission.read",
+        "platform:audit.log.read",
+        "platform:notifications.delivery.read",
+        "platform:features.flag.read",
+        "platform:features.flag.update",
+        "platform:translations.translation.read",
+        "platform:translations.translation.update"
+      ],
+      "userCount": 1,
+      "scope": "platform"
+    },
+    {
+      "id": "manager",
+      "name": "Manager",
+      "description": "Looks after users.",
+      "system": false,
+      "locked": false,
+      "permissions": [
+        "platform:dashboard.dashboard.read",
+        "platform:users.user.read",
+        "platform:users.user.create",
+        "platform:users.user.update",
+        "platform:authorization.role.read",
+        "platform:settings.settings.read",
+        "own:teams.team.create",
+        "platform:billing.plan.read",
+        "platform:billing.subscription.read",
+        "platform:billing.invoice.read",
+        "platform:billing.payment.read",
+        "platform:authorization.permission.read"
+      ],
+      "userCount": 7,
+      "scope": "platform"
+    },
+    {
+      "id": "viewer",
+      "name": "Viewer",
+      "description": "Can look, not change. Given to people who register.",
+      "system": true,
+      "locked": false,
+      "permissions": [
+        "platform:dashboard.dashboard.read",
+        "platform:users.user.read",
+        "own:teams.team.create"
+      ],
+      "userCount": 34,
+      "scope": "platform"
+    },
+    {
+      "id": "plain",
+      "name": "User",
+      "description": "Their own account and their teams.",
+      "system": true,
+      "locked": false,
+      "permissions": [
+        "own:teams.team.create"
+      ],
+      "userCount": 0,
+      "scope": "platform"
+    }
+  ],
+  "users": [
+    {
+      "id": "u1",
+      "name": "Sam Taylor",
+      "email": "admin@example.com",
+      "roleId": "admin",
+      "roleName": "Administrator",
+      "status": "active",
+      "jobTitle": "Platform lead",
+      "phone": "+1 555 0101",
+      "lastActiveAt": "2026-11-27T09:30:00Z",
+      "createdAt": "2026-01-03T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u2",
+      "name": "Priya Menon",
+      "email": "manager@example.com",
+      "roleId": "manager",
+      "roleName": "Manager",
+      "status": "active",
+      "jobTitle": "Team manager",
+      "phone": "+1 555 0102",
+      "lastActiveAt": "2026-11-26T09:30:00Z",
+      "createdAt": "2026-01-21T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u3",
+      "name": "Leo Martins",
+      "email": "viewer@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Analyst",
+      "phone": null,
+      "lastActiveAt": "2026-11-22T09:30:00Z",
+      "createdAt": "2026-03-02T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u4",
+      "name": "Asha Okafor",
+      "email": "asha.okafor@example.com",
+      "roleId": "manager",
+      "roleName": "Manager",
+      "status": "active",
+      "jobTitle": "Editor",
+      "phone": null,
+      "lastActiveAt": "2026-10-28T09:30:00Z",
+      "createdAt": "2026-01-01T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u5",
+      "name": "Ben Okafor",
+      "email": "ben.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Designer",
+      "phone": null,
+      "lastActiveAt": "2026-10-21T09:30:00Z",
+      "createdAt": "2026-01-06T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u6",
+      "name": "Chen Okafor",
+      "email": "chen.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Analyst",
+      "phone": null,
+      "lastActiveAt": "2026-10-14T09:30:00Z",
+      "createdAt": "2026-01-11T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u7",
+      "name": "Dara Okafor",
+      "email": "dara.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Account manager",
+      "phone": null,
+      "lastActiveAt": "2026-10-07T09:30:00Z",
+      "createdAt": "2026-01-16T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u8",
+      "name": "Elena Okafor",
+      "email": "elena.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "invited",
+      "jobTitle": "Developer",
+      "phone": null,
+      "lastActiveAt": null,
+      "createdAt": "2026-01-21T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u9",
+      "name": "Farid Okafor",
+      "email": "farid.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Editor",
+      "phone": null,
+      "lastActiveAt": "2026-09-23T09:30:00Z",
+      "createdAt": "2026-01-26T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u10",
+      "name": "Grace Okafor",
+      "email": "grace.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "deactivated",
+      "jobTitle": "Designer",
+      "phone": null,
+      "lastActiveAt": "2026-09-16T09:30:00Z",
+      "createdAt": "2026-01-31T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u11",
+      "name": "Hugo Okafor",
+      "email": "hugo.okafor@example.com",
+      "roleId": "manager",
+      "roleName": "Manager",
+      "status": "active",
+      "jobTitle": "Analyst",
+      "phone": null,
+      "lastActiveAt": "2026-09-09T09:30:00Z",
+      "createdAt": "2026-02-05T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u12",
+      "name": "Ines Okafor",
+      "email": "ines.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Account manager",
+      "phone": null,
+      "lastActiveAt": "2026-09-02T09:30:00Z",
+      "createdAt": "2026-02-10T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u13",
+      "name": "Jonas Okafor",
+      "email": "jonas.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Developer",
+      "phone": null,
+      "lastActiveAt": "2026-08-26T09:30:00Z",
+      "createdAt": "2026-02-15T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u14",
+      "name": "Kavya Okafor",
+      "email": "kavya.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Editor",
+      "phone": null,
+      "lastActiveAt": "2026-08-19T09:30:00Z",
+      "createdAt": "2026-02-20T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u15",
+      "name": "Liam Okafor",
+      "email": "liam.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Designer",
+      "phone": null,
+      "lastActiveAt": "2026-08-12T09:30:00Z",
+      "createdAt": "2026-02-25T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u16",
+      "name": "Mina Okafor",
+      "email": "mina.okafor@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Analyst",
+      "phone": null,
+      "lastActiveAt": "2026-08-05T09:30:00Z",
+      "createdAt": "2026-03-02T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u17",
+      "name": "Asha Silva",
+      "email": "asha.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "invited",
+      "jobTitle": "Account manager",
+      "phone": null,
+      "lastActiveAt": null,
+      "createdAt": "2026-03-07T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u18",
+      "name": "Ben Silva",
+      "email": "ben.silva@example.com",
+      "roleId": "manager",
+      "roleName": "Manager",
+      "status": "active",
+      "jobTitle": "Developer",
+      "phone": null,
+      "lastActiveAt": "2026-10-20T09:30:00Z",
+      "createdAt": "2026-03-12T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u19",
+      "name": "Chen Silva",
+      "email": "chen.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Editor",
+      "phone": null,
+      "lastActiveAt": "2026-10-13T09:30:00Z",
+      "createdAt": "2026-03-17T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u20",
+      "name": "Dara Silva",
+      "email": "dara.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Designer",
+      "phone": null,
+      "lastActiveAt": "2026-10-06T09:30:00Z",
+      "createdAt": "2026-03-22T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u21",
+      "name": "Elena Silva",
+      "email": "elena.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "deactivated",
+      "jobTitle": "Analyst",
+      "phone": null,
+      "lastActiveAt": "2026-09-29T09:30:00Z",
+      "createdAt": "2026-03-27T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u22",
+      "name": "Farid Silva",
+      "email": "farid.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Account manager",
+      "phone": null,
+      "lastActiveAt": "2026-09-22T09:30:00Z",
+      "createdAt": "2026-04-01T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u23",
+      "name": "Grace Silva",
+      "email": "grace.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Developer",
+      "phone": null,
+      "lastActiveAt": "2026-09-15T09:30:00Z",
+      "createdAt": "2026-04-06T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u24",
+      "name": "Hugo Silva",
+      "email": "hugo.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Editor",
+      "phone": null,
+      "lastActiveAt": "2026-09-08T09:30:00Z",
+      "createdAt": "2026-04-11T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u25",
+      "name": "Ines Silva",
+      "email": "ines.silva@example.com",
+      "roleId": "manager",
+      "roleName": "Manager",
+      "status": "active",
+      "jobTitle": "Designer",
+      "phone": null,
+      "lastActiveAt": "2026-09-01T09:30:00Z",
+      "createdAt": "2026-04-16T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u26",
+      "name": "Jonas Silva",
+      "email": "jonas.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "invited",
+      "jobTitle": "Analyst",
+      "phone": null,
+      "lastActiveAt": null,
+      "createdAt": "2026-04-21T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u27",
+      "name": "Kavya Silva",
+      "email": "kavya.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Account manager",
+      "phone": null,
+      "lastActiveAt": "2026-08-18T09:30:00Z",
+      "createdAt": "2026-04-26T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u28",
+      "name": "Liam Silva",
+      "email": "liam.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Developer",
+      "phone": null,
+      "lastActiveAt": "2026-08-11T09:30:00Z",
+      "createdAt": "2026-05-01T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u29",
+      "name": "Mina Silva",
+      "email": "mina.silva@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Editor",
+      "phone": null,
+      "lastActiveAt": "2026-08-04T09:30:00Z",
+      "createdAt": "2026-05-06T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u30",
+      "name": "Asha Novak",
+      "email": "asha.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Designer",
+      "phone": null,
+      "lastActiveAt": "2026-10-26T09:30:00Z",
+      "createdAt": "2026-05-11T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u31",
+      "name": "Ben Novak",
+      "email": "ben.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Analyst",
+      "phone": null,
+      "lastActiveAt": "2026-10-19T09:30:00Z",
+      "createdAt": "2026-05-16T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u32",
+      "name": "Chen Novak",
+      "email": "chen.novak@example.com",
+      "roleId": "manager",
+      "roleName": "Manager",
+      "status": "deactivated",
+      "jobTitle": "Account manager",
+      "phone": null,
+      "lastActiveAt": "2026-10-12T09:30:00Z",
+      "createdAt": "2026-05-21T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u33",
+      "name": "Dara Novak",
+      "email": "dara.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Developer",
+      "phone": null,
+      "lastActiveAt": "2026-10-05T09:30:00Z",
+      "createdAt": "2026-05-26T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u34",
+      "name": "Elena Novak",
+      "email": "elena.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Editor",
+      "phone": null,
+      "lastActiveAt": "2026-09-28T09:30:00Z",
+      "createdAt": "2026-05-31T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u35",
+      "name": "Farid Novak",
+      "email": "farid.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "invited",
+      "jobTitle": "Designer",
+      "phone": null,
+      "lastActiveAt": null,
+      "createdAt": "2026-06-05T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u36",
+      "name": "Grace Novak",
+      "email": "grace.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Analyst",
+      "phone": null,
+      "lastActiveAt": "2026-09-14T09:30:00Z",
+      "createdAt": "2026-06-10T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u37",
+      "name": "Hugo Novak",
+      "email": "hugo.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Account manager",
+      "phone": null,
+      "lastActiveAt": "2026-09-07T09:30:00Z",
+      "createdAt": "2026-06-15T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u38",
+      "name": "Ines Novak",
+      "email": "ines.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Developer",
+      "phone": null,
+      "lastActiveAt": "2026-08-31T09:30:00Z",
+      "createdAt": "2026-06-20T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u39",
+      "name": "Jonas Novak",
+      "email": "jonas.novak@example.com",
+      "roleId": "manager",
+      "roleName": "Manager",
+      "status": "active",
+      "jobTitle": "Editor",
+      "phone": null,
+      "lastActiveAt": "2026-08-24T09:30:00Z",
+      "createdAt": "2026-06-25T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u40",
+      "name": "Kavya Novak",
+      "email": "kavya.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Designer",
+      "phone": null,
+      "lastActiveAt": "2026-08-17T09:30:00Z",
+      "createdAt": "2026-06-30T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u41",
+      "name": "Liam Novak",
+      "email": "liam.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Analyst",
+      "phone": null,
+      "lastActiveAt": "2026-08-10T09:30:00Z",
+      "createdAt": "2026-07-05T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    },
+    {
+      "id": "u42",
+      "name": "Mina Novak",
+      "email": "mina.novak@example.com",
+      "roleId": "viewer",
+      "roleName": "Viewer",
+      "status": "active",
+      "jobTitle": "Account manager",
+      "phone": null,
+      "lastActiveAt": "2026-08-03T09:30:00Z",
+      "createdAt": "2026-07-10T09:30:00Z",
+      "emailVerified": true,
+      "avatarUrl": null
+    }
+  ],
+  "settings": {
+    "workspaceName": "Acme Media",
+    "supportEmail": "support@example.com",
+    "timezone": "Asia/Kolkata",
+    "language": "en",
+    "allowRegistration": true,
+    "requireEmailVerification": true,
+    "createPersonalTeam": true,
+    "requiredFields": [],
+    "sessionTimeoutMinutes": 60,
+    "teamDirectAdd": "known",
+    "defaultPlatformRoleId": "plain",
+    "defaultTeamRoleId": "team-member",
+    "formerOwnerRoleId": "team-admin",
+    "termsVersion": "1",
+    "privacyVersion": "1",
+    "profileFields": [
+      {
+        "key": "employeeId",
+        "label": "Employee number",
+        "type": "text",
+        "required": false
+      }
+    ]
+  },
+  "profiles": {
+    "u1": {
+      "address": "390 Market Street, Suite 200",
+      "city": "San Francisco, CA",
+      "postcode": "94102",
+      "dateOfBirth": "1988-09-26",
+      "activity": [
+        {
+          "id": "e1",
+          "actor": "Sam Taylor",
+          "action": "signed in",
+          "at": "2026-11-28T03:36:00Z"
+        },
+        {
+          "id": "e2",
+          "actor": "Priya Menon",
+          "action": "updated this profile",
+          "at": "2026-11-20T09:42:00Z"
+        },
+        {
+          "id": "e3",
+          "actor": "Sam Taylor",
+          "action": "changed their password",
+          "at": "2026-10-02T12:06:00Z"
+        },
+        {
+          "id": "e4",
+          "actor": "Priya Menon",
+          "action": "added job information",
+          "at": "2026-05-13T08:15:00Z"
+        },
+        {
+          "id": "e5",
+          "actor": "Sam Taylor",
+          "action": "created this account",
+          "at": "2026-01-03T09:30:00Z"
+        }
+      ],
+      "firstName": "Sam",
+      "lastName": "Taylor",
+      "company": null,
+      "timezone": "Asia/Kolkata",
+      "language": "en",
+      "country": null,
+      "customFields": {}
+    },
+    "u2": {
+      "address": "12 Park Lane",
+      "city": "Austin, TX",
+      "postcode": "73301",
+      "dateOfBirth": "1991-03-14",
+      "activity": [
+        {
+          "id": "e6",
+          "actor": "Priya Menon",
+          "action": "signed in",
+          "at": "2026-11-27T10:00:00Z"
+        },
+        {
+          "id": "e7",
+          "actor": "Sam Taylor",
+          "action": "created this account",
+          "at": "2026-01-21T09:30:00Z"
+        }
+      ],
+      "firstName": "Priya",
+      "lastName": "Menon",
+      "company": null,
+      "timezone": "Asia/Kolkata",
+      "language": "en",
+      "country": null,
+      "customFields": {}
+    },
+    "u3": {
+      "address": null,
+      "city": null,
+      "postcode": null,
+      "dateOfBirth": null,
+      "activity": [
+        {
+          "id": "e8",
+          "actor": "Sam Taylor",
+          "action": "created this account",
+          "at": "2026-03-02T09:30:00Z"
+        }
+      ],
+      "firstName": "Leo",
+      "lastName": "Martins",
+      "company": null,
+      "timezone": "Asia/Kolkata",
+      "language": "en",
+      "country": null,
+      "customFields": {}
+    }
+  },
+  "notifications": [
+    {
+      "id": "n1",
+      "userId": "u1",
+      "category": "security",
+      "event": "security.new_sign_in",
+      "title": "New sign-in to your account",
+      "body": "Safari on iOS, from 198.51.100.10.",
+      "link": "/settings/security",
+      "teamId": null,
+      "read": false,
+      "archived": false,
+      "createdAt": "2026-11-28T05:45:00Z"
+    },
+    {
+      "id": "n2",
+      "userId": "u1",
+      "category": "team",
+      "event": "team.invitation_accepted",
+      "title": "Leo Martins joined Design",
+      "body": "They accepted your invitation.",
+      "link": "/teams/t1/members",
+      "teamId": null,
+      "read": false,
+      "archived": false,
+      "createdAt": "2026-11-28T04:00:00Z"
+    },
+    {
+      "id": "n3",
+      "userId": "u1",
+      "category": "security",
+      "event": "auth.password_changed",
+      "title": "Your password was changed",
+      "body": "Your password was changed and your other devices were signed out.",
+      "link": "/settings/security",
+      "teamId": null,
+      "read": false,
+      "archived": false,
+      "createdAt": "2026-11-27T08:00:00Z"
+    },
+    {
+      "id": "n4",
+      "userId": "u1",
+      "category": "account",
+      "event": "account.welcome",
+      "title": "Welcome to Starter Kit",
+      "body": "Your account is ready.",
+      "link": null,
+      "teamId": null,
+      "read": true,
+      "archived": false,
+      "createdAt": "2026-11-26T08:00:00Z"
+    }
+  ],
+  "teams": [
+    {
+      "id": "t1",
+      "name": "Design",
+      "slug": "design",
+      "description": "Brand and product design",
+      "isPersonal": false,
+      "ownerId": "u1",
+      "logoUrl": null,
+      "archivedAt": null,
+      "createdAt": "2026-02-01T09:30:00Z",
+      "defaultRoleId": null,
+      "invitationDays": 7,
+      "members": [
+        {
+          "id": "m1",
+          "userId": "u1",
+          "roleId": "team-owner",
+          "status": "active",
+          "joinedAt": "2026-02-01T09:30:00Z",
+          "addedBy": "u1"
+        },
+        {
+          "id": "m2",
+          "userId": "u2",
+          "roleId": "team-admin",
+          "status": "active",
+          "joinedAt": "2026-02-03T09:30:00Z",
+          "addedBy": "u1"
+        },
+        {
+          "id": "m3",
+          "userId": "u3",
+          "roleId": "team-member",
+          "status": "active",
+          "joinedAt": "2026-03-05T09:30:00Z",
+          "addedBy": "u1"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "email": "nina@example.com",
+          "roleId": "team-member",
+          "status": "pending",
+          "invitedBy": "u1",
+          "createdAt": "2026-11-26T09:30:00Z",
+          "expiresAt": "2036-01-01T00:00:00Z",
+          "lastSentAt": "2026-11-26T09:30:00Z",
+          "sentCount": 1,
+          "respondedAt": null,
+          "token": "seeded-invitation"
+        }
+      ],
+      "roles": []
+    },
+    {
+      "id": "t2",
+      "name": "Support",
+      "slug": "support",
+      "description": null,
+      "isPersonal": false,
+      "ownerId": "u2",
+      "logoUrl": null,
+      "archivedAt": null,
+      "createdAt": "2026-04-01T09:30:00Z",
+      "defaultRoleId": null,
+      "invitationDays": 7,
+      "members": [
+        {
+          "id": "m4",
+          "userId": "u2",
+          "roleId": "team-owner",
+          "status": "active",
+          "joinedAt": "2026-04-01T09:30:00Z",
+          "addedBy": "u1"
+        }
+      ],
+      "invitations": [],
+      "roles": []
+    }
+  ],
+  "billing": {
+    "plans": [
+      {
+        "id": "plan-team",
+        "code": "team",
+        "name": "Team",
+        "description": "For a team at work.",
+        "priceMinor": 4900,
+        "currency": "USD",
+        "interval": "month",
+        "features": [
+          "Up to 25 members"
+        ],
+        "limits": { "members": 25 },
+        "trialDays": 0,
+        "active": true
+      },
+      {
+        "id": "plan-business",
+        "code": "business",
+        "name": "Business",
+        "description": "",
+        "priceMinor": 49900,
+        "currency": "USD",
+        "interval": "year",
+        "features": [
+          "Unlimited members"
+        ],
+        "limits": {},
+        "trialDays": 0,
+        "active": true
+      },
+      {
+        "id": "plan-old",
+        "code": "starter",
+        "name": "Starter",
+        "description": "",
+        "priceMinor": 900,
+        "currency": "USD",
+        "interval": "month",
+        "features": [],
+        "limits": {},
+        "trialDays": 0,
+        "active": false
+      }
+    ],
+    "subscriptions": [
+      {
+        "id": "sub-1",
+        "teamId": "t1",
+        "planId": "plan-team",
+        "planName": "Team",
+        "status": "active",
+        "priceMinor": 4900,
+        "currency": "USD",
+        "interval": "month",
+        "startedOn": "2026-11-01",
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-12-01",
+        "cancelledAt": null, "trialEndsOn": null, "couponCode": "", "discountBps": 0, "discountMinor": 0, "discountLeft": null,
+        "createdAt": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "invoices": [
+      {
+        "id": "inv-1",
+        "number": "INV-2026-000001",
+        "teamId": "t1",
+        "status": "partially_paid",
+        "currency": "USD",
+        "taxLabel": "Tax",
+        "taxRateBps": 1800,
+        "items": [
+          {
+            "description": "Team plan, 1 November 2026 to 30 November 2026",
+            "quantity": 1,
+            "unitAmountMinor": 4900
+          }
+        ],
+        "paidMinor": 2000,
+        "refundedMinor": 0,
+        "issuedAt": "2026-11-01T09:00:00Z",
+        "dueOn": "2036-01-01",
+        "createdAt": "2026-11-01T09:00:00Z",
+        "periodStart": null,
+        "periodEnd": null,
+        "notes": "",
+        "billedTo": {
+          "name": "Design",
+          "contact": "Asha Rao",
+          "email": "admin@example.com"
+        },
+        "billedFrom": {
+          "name": "Starter Kit",
+          "address": "1 High Street\nLondon",
+          "taxId": "GB123"
+        }
+      },
+      {
+        "id": "inv-2",
+        "number": "INV-2026-000002",
+        "teamId": "t2",
+        "status": "paid",
+        "currency": "USD",
+        "taxLabel": "Tax",
+        "taxRateBps": 0,
+        "items": [
+          {
+            "description": "Onboarding",
+            "quantity": 2,
+            "unitAmountMinor": 5000
+          }
+        ],
+        "paidMinor": 10000,
+        "refundedMinor": 0,
+        "issuedAt": "2026-11-05T09:00:00Z",
+        "dueOn": "2026-11-19",
+        "createdAt": "2026-11-05T09:00:00Z",
+        "periodStart": null,
+        "periodEnd": null,
+        "notes": "",
+        "billedTo": {
+          "name": "Support"
+        },
+        "billedFrom": {
+          "name": "Starter Kit",
+          "address": "1 High Street\nLondon",
+          "taxId": "GB123"
+        }
+      },
+      {
+        "id": "inv-3",
+        "number": null,
+        "teamId": "t1",
+        "status": "draft",
+        "currency": "USD",
+        "taxLabel": "Tax",
+        "taxRateBps": 1800,
+        "items": [
+          {
+            "description": "Workshop",
+            "quantity": 1,
+            "unitAmountMinor": 150000
+          }
+        ],
+        "paidMinor": 0,
+        "refundedMinor": 0,
+        "issuedAt": null,
+        "dueOn": null,
+        "createdAt": "2026-11-27T09:00:00Z",
+        "periodStart": null,
+        "periodEnd": null,
+        "notes": "",
+        "billedTo": {
+          "name": ""
+        },
+        "billedFrom": {
+          "name": ""
+        }
+      }
+    ],
+    "payments": [
+      {
+        "id": "pay-1",
+        "invoiceId": "inv-1",
+        "teamId": "t1",
+        "kind": "payment",
+        "refundsPaymentId": null,
+        "provider": "cash",
+        "status": "paid",
+        "amountMinor": 2000,
+        "currency": "USD",
+        "reference": "R-100",
+        "paidOn": "2026-11-02",
+        "notes": "Paid at the front desk",
+        "cancelReason": "",
+        "recordedBy": "u1",
+        "createdAt": "2026-11-02T10:00:00Z"
+      },
+      {
+        "id": "pay-2",
+        "invoiceId": "inv-2",
+        "teamId": "t2",
+        "kind": "payment",
+        "refundsPaymentId": null,
+        "provider": "cash",
+        "status": "paid",
+        "amountMinor": 10000,
+        "currency": "USD",
+        "reference": "R-101",
+        "paidOn": "2026-11-06",
+        "notes": "",
+        "cancelReason": "",
+        "recordedBy": "u1",
+        "createdAt": "2026-11-06T10:00:00Z"
+      }
+    ],
+    "settings": {
+      "currency": "USD",
+      "dueDays": 14,
+      "tax": {
+        "label": "Tax",
+        "rateBps": 1800, "mode": "single", "sac": "", "exportNote": ""
+      },
+      "freeLimits": {},
+      "seller": {
+        "name": "Starter Kit",
+        "address": "1 High Street\nLondon",
+        "taxId": "GB123"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Runs each server's own checks before a commit: every <folder>/scripts/pre-commit there is. Each decides for itself
+# whether the commit concerns it. Turn it on with `make hooks` in a server's folder; `git commit --no-verify` skips it
+# once.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+
+for check in */scripts/pre-commit; do
+    if [ -x "$check" ]; then "$check"; fi
+done

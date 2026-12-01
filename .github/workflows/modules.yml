@@ -1,0 +1,98 @@
+# That the optional modules can be taken out, and a new one added (docs/MODULES.md): each in turn is left out of a
+# copy of the kit, and what remains is built and tested; so is the kit with a module made from the template. Without
+# this, the next convenient import quietly ties a module back in, and the template falls behind the code.
+name: modules
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modules-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    name: list the modules
+    outputs:
+      modules: ${{ steps.list.outputs.modules }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        run: echo "modules=$(scripts/kit_modules.py)" >> "$GITHUB_OUTPUT"
+
+  without:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each module that can be taken out, as read from the folders, and all of them together.
+        module: ${{ fromJSON(needs.list.outputs.modules) }}
+    name: without ${{ matrix.module }}
+    env:
+      COPY: ${{ github.workspace }}/../without
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/without-module.py ${{ matrix.module }} "$COPY"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Screens
+        run: cd "$COPY/frontend" && npm ci && npm run check && npm test && npm run build
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: backend-go/go.mod
+          cache-dependency-path: backend-go/go.sum
+      - name: Go server
+        if: success() || failure()
+        run: |
+          cd "$COPY/backend-go"
+          test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+          go vet ./...
+          make sqlc-check
+          go test -timeout 20m ./...
+
+
+  new:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    name: with a new module
+    env:
+      COPY: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/new-module.py sampler
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Screens
+        run: cd "$COPY/frontend" && npm ci && npm run check && npm test && npm run build
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: backend-go/go.mod
+          cache-dependency-path: backend-go/go.sum
+      - name: Go server
+        if: success() || failure()
+        run: |
+          cd "$COPY/backend-go"
+          test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+          go vet ./...
+          make sqlc-check
+          go test -timeout 20m ./...
+

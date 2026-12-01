@@ -1,0 +1,392 @@
+{
+  "credentials": [{"email": "admin@example.com", "password": "Demo@12345"}, {"email": "manager@example.com", "password": "Demo@12345"}, {"email": "viewer@example.com", "password": "Demo@12345"}],
+  "permissions": [
+    {"key": "dashboard.view", "group": "Dashboard", "label": "View the dashboard"},
+    {"key": "users.view", "group": "Users", "label": "View users"},
+    {"key": "users.create", "group": "Users", "label": "Add users"},
+    {"key": "users.update", "group": "Users", "label": "Edit users"},
+    {"key": "users.delete", "group": "Users", "label": "Delete users"},
+    {"key": "roles.view", "group": "Roles", "label": "View roles"},
+    {"key": "roles.create", "group": "Roles", "label": "Add roles"},
+    {"key": "roles.update", "group": "Roles", "label": "Edit roles and their permissions"},
+    {"key": "roles.delete", "group": "Roles", "label": "Delete roles"},
+    {"key": "settings.view", "group": "Settings", "label": "View settings"},
+    {"key": "settings.update", "group": "Settings", "label": "Change settings"}
+  ],
+  "roles": [
+    {"id": "admin", "name": "Administrator", "description": "Everything, including roles and settings.", "system": true, "locked": true, "permissions": ["dashboard.view", "users.view", "users.create", "users.update", "users.delete", "roles.view", "roles.create", "roles.update", "roles.delete", "settings.view", "settings.update"], "userCount": 1},
+    {"id": "manager", "name": "Manager", "description": "Looks after users.", "system": false, "locked": false, "permissions": ["dashboard.view", "users.view", "users.create", "users.update", "roles.view", "settings.view"], "userCount": 7},
+    {"id": "viewer", "name": "Viewer", "description": "Can look, not change. Given to people who register.", "system": true, "locked": false, "permissions": ["dashboard.view", "users.view"], "userCount": 34}
+  ],
+  "users": [
+    {"id": "u1", "name": "Sam Taylor", "email": "admin@example.com", "roleId": "admin", "roleName": "Administrator", "status": "active", "jobTitle": "Platform lead", "phone": "+1 555 0101", "lastActiveAt": "2026-11-27T09:30:00Z", "createdAt": "2026-01-03T09:30:00Z"},
+    {"id": "u2", "name": "Priya Menon", "email": "manager@example.com", "roleId": "manager", "roleName": "Manager", "status": "active", "jobTitle": "Team manager", "phone": "+1 555 0102", "lastActiveAt": "2026-11-26T09:30:00Z", "createdAt": "2026-01-21T09:30:00Z"},
+    {"id": "u3", "name": "Leo Martins", "email": "viewer@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Analyst", "phone": null, "lastActiveAt": "2026-11-22T09:30:00Z", "createdAt": "2026-03-02T09:30:00Z"},
+    {"id": "u4", "name": "Asha Okafor", "email": "asha.okafor@example.com", "roleId": "manager", "roleName": "Manager", "status": "active", "jobTitle": "Editor", "phone": null, "lastActiveAt": "2026-10-28T09:30:00Z", "createdAt": "2026-01-01T09:30:00Z"},
+    {"id": "u5", "name": "Ben Okafor", "email": "ben.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Designer", "phone": null, "lastActiveAt": "2026-10-21T09:30:00Z", "createdAt": "2026-01-06T09:30:00Z"},
+    {"id": "u6", "name": "Chen Okafor", "email": "chen.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Analyst", "phone": null, "lastActiveAt": "2026-10-14T09:30:00Z", "createdAt": "2026-01-11T09:30:00Z"},
+    {"id": "u7", "name": "Dara Okafor", "email": "dara.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Account manager", "phone": null, "lastActiveAt": "2026-10-07T09:30:00Z", "createdAt": "2026-01-16T09:30:00Z"},
+    {"id": "u8", "name": "Elena Okafor", "email": "elena.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "invited", "jobTitle": "Developer", "phone": null, "lastActiveAt": null, "createdAt": "2026-01-21T09:30:00Z"},
+    {"id": "u9", "name": "Farid Okafor", "email": "farid.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Editor", "phone": null, "lastActiveAt": "2026-09-23T09:30:00Z", "createdAt": "2026-01-26T09:30:00Z"},
+    {"id": "u10", "name": "Grace Okafor", "email": "grace.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "disabled", "jobTitle": "Designer", "phone": null, "lastActiveAt": "2026-09-16T09:30:00Z", "createdAt": "2026-01-31T09:30:00Z"},
+    {"id": "u11", "name": "Hugo Okafor", "email": "hugo.okafor@example.com", "roleId": "manager", "roleName": "Manager", "status": "active", "jobTitle": "Analyst", "phone": null, "lastActiveAt": "2026-09-09T09:30:00Z", "createdAt": "2026-02-05T09:30:00Z"},
+    {"id": "u12", "name": "Ines Okafor", "email": "ines.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Account manager", "phone": null, "lastActiveAt": "2026-09-02T09:30:00Z", "createdAt": "2026-02-10T09:30:00Z"},
+    {"id": "u13", "name": "Jonas Okafor", "email": "jonas.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Developer", "phone": null, "lastActiveAt": "2026-08-26T09:30:00Z", "createdAt": "2026-02-15T09:30:00Z"},
+    {"id": "u14", "name": "Kavya Okafor", "email": "kavya.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Editor", "phone": null, "lastActiveAt": "2026-08-19T09:30:00Z", "createdAt": "2026-02-20T09:30:00Z"},
+    {"id": "u15", "name": "Liam Okafor", "email": "liam.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Designer", "phone": null, "lastActiveAt": "2026-08-12T09:30:00Z", "createdAt": "2026-02-25T09:30:00Z"},
+    {"id": "u16", "name": "Mina Okafor", "email": "mina.okafor@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Analyst", "phone": null, "lastActiveAt": "2026-08-05T09:30:00Z", "createdAt": "2026-03-02T09:30:00Z"},
+    {"id": "u17", "name": "Asha Silva", "email": "asha.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "invited", "jobTitle": "Account manager", "phone": null, "lastActiveAt": null, "createdAt": "2026-03-07T09:30:00Z"},
+    {"id": "u18", "name": "Ben Silva", "email": "ben.silva@example.com", "roleId": "manager", "roleName": "Manager", "status": "active", "jobTitle": "Developer", "phone": null, "lastActiveAt": "2026-10-20T09:30:00Z", "createdAt": "2026-03-12T09:30:00Z"},
+    {"id": "u19", "name": "Chen Silva", "email": "chen.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Editor", "phone": null, "lastActiveAt": "2026-10-13T09:30:00Z", "createdAt": "2026-03-17T09:30:00Z"},
+    {"id": "u20", "name": "Dara Silva", "email": "dara.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Designer", "phone": null, "lastActiveAt": "2026-10-06T09:30:00Z", "createdAt": "2026-03-22T09:30:00Z"},
+    {"id": "u21", "name": "Elena Silva", "email": "elena.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "disabled", "jobTitle": "Analyst", "phone": null, "lastActiveAt": "2026-09-29T09:30:00Z", "createdAt": "2026-03-27T09:30:00Z"},
+    {"id": "u22", "name": "Farid Silva", "email": "farid.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Account manager", "phone": null, "lastActiveAt": "2026-09-22T09:30:00Z", "createdAt": "2026-04-01T09:30:00Z"},
+    {"id": "u23", "name": "Grace Silva", "email": "grace.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Developer", "phone": null, "lastActiveAt": "2026-09-15T09:30:00Z", "createdAt": "2026-04-06T09:30:00Z"},
+    {"id": "u24", "name": "Hugo Silva", "email": "hugo.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Editor", "phone": null, "lastActiveAt": "2026-09-08T09:30:00Z", "createdAt": "2026-04-11T09:30:00Z"},
+    {"id": "u25", "name": "Ines Silva", "email": "ines.silva@example.com", "roleId": "manager", "roleName": "Manager", "status": "active", "jobTitle": "Designer", "phone": null, "lastActiveAt": "2026-09-01T09:30:00Z", "createdAt": "2026-04-16T09:30:00Z"},
+    {"id": "u26", "name": "Jonas Silva", "email": "jonas.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "invited", "jobTitle": "Analyst", "phone": null, "lastActiveAt": null, "createdAt": "2026-04-21T09:30:00Z"},
+    {"id": "u27", "name": "Kavya Silva", "email": "kavya.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Account manager", "phone": null, "lastActiveAt": "2026-08-18T09:30:00Z", "createdAt": "2026-04-26T09:30:00Z"},
+    {"id": "u28", "name": "Liam Silva", "email": "liam.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Developer", "phone": null, "lastActiveAt": "2026-08-11T09:30:00Z", "createdAt": "2026-05-01T09:30:00Z"},
+    {"id": "u29", "name": "Mina Silva", "email": "mina.silva@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Editor", "phone": null, "lastActiveAt": "2026-08-04T09:30:00Z", "createdAt": "2026-05-06T09:30:00Z"},
+    {"id": "u30", "name": "Asha Novak", "email": "asha.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Designer", "phone": null, "lastActiveAt": "2026-10-26T09:30:00Z", "createdAt": "2026-05-11T09:30:00Z"},
+    {"id": "u31", "name": "Ben Novak", "email": "ben.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Analyst", "phone": null, "lastActiveAt": "2026-10-19T09:30:00Z", "createdAt": "2026-05-16T09:30:00Z"},
+    {"id": "u32", "name": "Chen Novak", "email": "chen.novak@example.com", "roleId": "manager", "roleName": "Manager", "status": "disabled", "jobTitle": "Account manager", "phone": null, "lastActiveAt": "2026-10-12T09:30:00Z", "createdAt": "2026-05-21T09:30:00Z"},
+    {"id": "u33", "name": "Dara Novak", "email": "dara.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Developer", "phone": null, "lastActiveAt": "2026-10-05T09:30:00Z", "createdAt": "2026-05-26T09:30:00Z"},
+    {"id": "u34", "name": "Elena Novak", "email": "elena.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Editor", "phone": null, "lastActiveAt": "2026-09-28T09:30:00Z", "createdAt": "2026-05-31T09:30:00Z"},
+    {"id": "u35", "name": "Farid Novak", "email": "farid.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "invited", "jobTitle": "Designer", "phone": null, "lastActiveAt": null, "createdAt": "2026-06-05T09:30:00Z"},
+    {"id": "u36", "name": "Grace Novak", "email": "grace.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Analyst", "phone": null, "lastActiveAt": "2026-09-14T09:30:00Z", "createdAt": "2026-06-10T09:30:00Z"},
+    {"id": "u37", "name": "Hugo Novak", "email": "hugo.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Account manager", "phone": null, "lastActiveAt": "2026-09-07T09:30:00Z", "createdAt": "2026-06-15T09:30:00Z"},
+    {"id": "u38", "name": "Ines Novak", "email": "ines.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Developer", "phone": null, "lastActiveAt": "2026-08-31T09:30:00Z", "createdAt": "2026-06-20T09:30:00Z"},
+    {"id": "u39", "name": "Jonas Novak", "email": "jonas.novak@example.com", "roleId": "manager", "roleName": "Manager", "status": "active", "jobTitle": "Editor", "phone": null, "lastActiveAt": "2026-08-24T09:30:00Z", "createdAt": "2026-06-25T09:30:00Z"},
+    {"id": "u40", "name": "Kavya Novak", "email": "kavya.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Designer", "phone": null, "lastActiveAt": "2026-08-17T09:30:00Z", "createdAt": "2026-06-30T09:30:00Z"},
+    {"id": "u41", "name": "Liam Novak", "email": "liam.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Analyst", "phone": null, "lastActiveAt": "2026-08-10T09:30:00Z", "createdAt": "2026-07-05T09:30:00Z"},
+    {"id": "u42", "name": "Mina Novak", "email": "mina.novak@example.com", "roleId": "viewer", "roleName": "Viewer", "status": "active", "jobTitle": "Account manager", "phone": null, "lastActiveAt": "2026-08-03T09:30:00Z", "createdAt": "2026-07-10T09:30:00Z"}
+  ],
+  "settings": {
+    "workspaceName": "Acme Media",
+    "supportEmail": "support@example.com",
+    "timezone": "Asia/Kolkata",
+    "language": "en",
+    "allowRegistration": true,
+    "sessionTimeoutMinutes": 60
+  },
+  "profiles": {
+    "u1": {
+      "employeeCode": "EMP-10001",
+      "address": "390 Market Street, Suite 200",
+      "city": "San Francisco, CA",
+      "postcode": "94102",
+      "dateOfBirth": "1988-09-26",
+      "startDate": "2023-01-05",
+      "jobs": [
+        {"id": "j1", "department": "Platform", "division": "Leadership", "manager": "Alex Foster", "startDate": "2025-05-13", "location": "San Francisco, CA"},
+        {"id": "j2", "department": "Engineering", "division": "Platform", "manager": "Jordan Lee", "startDate": "2024-09-05", "location": "Austin, TX"},
+        {"id": "j3", "department": "Engineering", "division": "Web", "manager": "Alina Reyes", "startDate": "2023-06-08", "location": "Austin, TX"},
+        {"id": "j4", "department": "Support", "division": "Senior consultant", "manager": "John Miller", "startDate": "2023-01-05", "location": "Chicago, IL"}
+      ],
+      "compensation": [
+        {"id": "c1", "amount": 8620, "currency": "USD", "period": "month", "effectiveDate": "2025-05-13"},
+        {"id": "c2", "amount": 1560, "currency": "USD", "period": "quarter", "effectiveDate": "2024-06-08"},
+        {"id": "c3", "amount": 378, "currency": "USD", "period": "week", "effectiveDate": "2023-06-08"},
+        {"id": "c4", "amount": 6900, "currency": "USD", "period": "month", "effectiveDate": "2023-01-05"}
+      ],
+      "activity": [
+        {"id": "e1", "actor": "Sam Taylor", "action": "signed in", "at": "2026-11-28T03:36:00Z"},
+        {"id": "e2", "actor": "Priya Menon", "action": "updated this profile", "at": "2026-11-20T09:42:00Z"},
+        {"id": "e3", "actor": "Sam Taylor", "action": "changed their password", "at": "2026-10-02T12:06:00Z"},
+        {"id": "e4", "actor": "Priya Menon", "action": "added job information", "at": "2026-05-13T08:15:00Z"},
+        {"id": "e5", "actor": "Sam Taylor", "action": "created this account", "at": "2026-01-03T09:30:00Z"}
+      ],
+      "preferences": {"emailNotifications": true, "weeklySummary": false, "securityAlerts": true}
+    },
+    "u2": {
+      "employeeCode": "EMP-10002",
+      "address": "12 Park Lane",
+      "city": "Austin, TX",
+      "postcode": "73301",
+      "dateOfBirth": "1991-03-14",
+      "startDate": "2024-02-01",
+      "jobs": [
+        {"id": "j5", "department": "Operations", "division": "People", "manager": "Sam Taylor", "startDate": "2024-02-01", "location": "Austin, TX"}
+      ],
+      "compensation": [
+        {"id": "c5", "amount": 6400, "currency": "USD", "period": "month", "effectiveDate": "2024-02-01"}
+      ],
+      "activity": [
+        {"id": "e6", "actor": "Priya Menon", "action": "signed in", "at": "2026-11-27T10:00:00Z"},
+        {"id": "e7", "actor": "Sam Taylor", "action": "created this account", "at": "2026-01-21T09:30:00Z"}
+      ],
+      "preferences": {"emailNotifications": true, "weeklySummary": true, "securityAlerts": true}
+    },
+    "u3": {
+      "employeeCode": "EMP-10003",
+      "address": null,
+      "city": null,
+      "postcode": null,
+      "dateOfBirth": null,
+      "startDate": "2025-07-14",
+      "jobs": [],
+      "compensation": [],
+      "activity": [
+        {"id": "e8", "actor": "Sam Taylor", "action": "created this account", "at": "2026-03-02T09:30:00Z"}
+      ],
+      "preferences": {"emailNotifications": false, "weeklySummary": false, "securityAlerts": true}
+    }
+  },
+  "notifications": [
+    {"id": "n1", "title": "Your export is ready", "at": "2026-11-28T05:45:00Z", "read": false},
+    {"id": "n2", "title": "A new publisher asked to join", "at": "2026-11-28T04:00:00Z", "read": false},
+    {"id": "n3", "title": "The monthly report was sent", "at": "2026-11-27T08:00:00Z", "read": false},
+    {"id": "n4", "title": "Maintenance is planned for Sunday", "at": "2026-11-26T08:00:00Z", "read": true}
+  ],
+  "dashboard": {
+    "7d": {
+      "stats": [
+        {"id": "assets", "label": "Total assets", "value": 18400000, "format": "compact", "change": 12.5, "trend": [12, 13, 14, 16, 20, 24, 27, 30, 32, 34, 37, 40], "icon": "image", "color": "primary"},
+        {"id": "sales", "label": "Total sales", "value": 112572, "format": "currency", "change": 18.7, "trend": [10, 12, 17, 22, 25, 28, 29, 32, 35, 38, 41, 44], "icon": "cart", "color": "secondary"},
+        {"id": "buyers", "label": "Active buyers", "value": 1969, "format": "number", "change": 11.2, "trend": [7, 12, 15, 17, 18, 20, 22, 26, 29, 31, 34, 36], "icon": "users", "color": "accent"},
+        {"id": "revenue", "label": "Publisher revenue", "value": 62508, "format": "currency", "change": 16.3, "trend": [12, 13, 14, 16, 19, 23, 27, 30, 33, 35, 38, 41], "icon": "layers", "color": "tertiary"}
+      ],
+      "performance": [
+        {"date": "2026-11-22", "current": 163177, "previous": 99905},
+        {"date": "2026-11-23", "current": 191349, "previous": 115263},
+        {"date": "2026-11-24", "current": 211497, "previous": 139035},
+        {"date": "2026-11-25", "current": 232851, "previous": 169283},
+        {"date": "2026-11-26", "current": 260813, "previous": 199402},
+        {"date": "2026-11-27", "current": 293159, "previous": 225110},
+        {"date": "2026-11-28", "current": 324000, "previous": 248000}
+      ],
+      "ingestion": {
+        "total": 57241,
+        "change": 24.8,
+        "healthy": true,
+        "days": [
+          {"date": "2026-11-22", "value": 4665},
+          {"date": "2026-11-23", "value": 6059},
+          {"date": "2026-11-24", "value": 7450},
+          {"date": "2026-11-25", "value": 8576},
+          {"date": "2026-11-26", "value": 9470},
+          {"date": "2026-11-27", "value": 10360},
+          {"date": "2026-11-28", "value": 11400}
+        ]
+      },
+      "activity": [
+        {"id": "a1", "type": "upload", "title": "New assets uploaded", "detail": "2,450 images from Northstar News", "at": "2026-11-28T05:58:00Z"},
+        {"id": "a2", "type": "purchase", "title": "Licence purchased", "detail": "Meridian TV, editorial licence", "at": "2026-11-28T05:45:00Z"},
+        {"id": "a3", "type": "delivery", "title": "Feed delivered", "detail": "South region, 12,430 assets", "at": "2026-11-28T05:20:00Z"},
+        {"id": "a4", "type": "payment", "title": "Payment received", "detail": "$18,750 from Harbor Media", "at": "2026-11-28T04:30:00Z"},
+        {"id": "a5", "type": "approval", "title": "New publisher approved", "detail": "Pacific Wire", "at": "2026-11-28T03:10:00Z"}
+      ],
+      "collections": [
+        {"id": "summit", "name": "Global Summit 2026", "assets": 246000, "sales": 12500, "change": 28, "trend": [5, 7, 8, 9, 10, 12, 15, 17, 18, 20]},
+        {"id": "urban", "name": "Urban Life", "assets": 180000, "sales": 9800, "change": 22, "trend": [5, 6, 7, 9, 11, 13, 14, 15, 16, 18]},
+        {"id": "nature", "name": "Nature and Environment", "assets": 142000, "sales": 7100, "change": 19, "trend": [5, 7, 9, 10, 11, 12, 13, 14, 16, 17]},
+        {"id": "sport", "name": "Sports Highlights", "assets": 120000, "sales": 6300, "change": -4.2, "trend": [16, 15, 14, 14, 13, 12, 11, 10, 10, 9]}
+      ],
+      "licences": {"total": 112572, "parts": [{"name": "Editorial", "value": 47280}, {"name": "Commercial", "value": 38274}, {"name": "Enterprise", "value": 27017}]},
+      "publishers": [
+        {"id": "northstar", "name": "Northstar News", "revenue": 21756, "change": 20},
+        {"id": "atlas", "name": "Atlas Press", "revenue": 16842, "change": 18},
+        {"id": "lumen", "name": "Lumen Images", "revenue": 15267, "change": 16},
+        {"id": "pacific", "name": "Pacific Wire", "revenue": 12341, "change": 14},
+        {"id": "harbor", "name": "Harbor Media", "revenue": 9744, "change": 12}
+      ]
+    },
+    "30d": {
+      "stats": [
+        {"id": "assets", "label": "Total assets", "value": 18400000, "format": "compact", "change": 12.5, "trend": [12, 13, 14, 16, 20, 24, 27, 30, 32, 34, 37, 40], "icon": "image", "color": "primary"},
+        {"id": "sales", "label": "Total sales", "value": 482450, "format": "currency", "change": 18.7, "trend": [10, 12, 17, 22, 25, 28, 29, 32, 35, 38, 41, 44], "icon": "cart", "color": "secondary"},
+        {"id": "buyers", "label": "Active buyers", "value": 2840, "format": "number", "change": 11.2, "trend": [7, 12, 15, 17, 18, 20, 22, 26, 29, 31, 34, 36], "icon": "users", "color": "accent"},
+        {"id": "revenue", "label": "Publisher revenue", "value": 267890, "format": "currency", "change": 16.3, "trend": [12, 13, 14, 16, 19, 23, 27, 30, 33, 35, 38, 41], "icon": "layers", "color": "tertiary"}
+      ],
+      "performance": [
+        {"date": "2026-10-30", "current": 163177, "previous": 99905},
+        {"date": "2026-10-31", "current": 170308, "previous": 94208},
+        {"date": "2026-11-01", "current": 166884, "previous": 95824},
+        {"date": "2026-11-02", "current": 160561, "previous": 106852},
+        {"date": "2026-11-03", "current": 160585, "previous": 122315},
+        {"date": "2026-11-04", "current": 170856, "previous": 134342},
+        {"date": "2026-11-05", "current": 187448, "previous": 138185},
+        {"date": "2026-11-06", "current": 202103, "previous": 135481},
+        {"date": "2026-11-07", "current": 208668, "previous": 132537},
+        {"date": "2026-11-08", "current": 207446, "previous": 135292},
+        {"date": "2026-11-09", "current": 204418, "previous": 144978},
+        {"date": "2026-11-10", "current": 206324, "previous": 157641},
+        {"date": "2026-11-11", "current": 215633, "previous": 167537},
+        {"date": "2026-11-12", "current": 229151, "previous": 171541},
+        {"date": "2026-11-13", "current": 240959, "previous": 171166},
+        {"date": "2026-11-14", "current": 247068, "previous": 170947},
+        {"date": "2026-11-15", "current": 248128, "previous": 174751},
+        {"date": "2026-11-16", "current": 248384, "previous": 183013},
+        {"date": "2026-11-17", "current": 252078, "previous": 192861},
+        {"date": "2026-11-18", "current": 260321, "previous": 200694},
+        {"date": "2026-11-19", "current": 270728, "previous": 204954},
+        {"date": "2026-11-20", "current": 279748, "previous": 206960},
+        {"date": "2026-11-21", "current": 285511, "previous": 209436},
+        {"date": "2026-11-22", "current": 288930, "previous": 214199},
+        {"date": "2026-11-23", "current": 292456, "previous": 220956},
+        {"date": "2026-11-24", "current": 297844, "previous": 227979},
+        {"date": "2026-11-25", "current": 304916, "previous": 233815},
+        {"date": "2026-11-26", "current": 312180, "previous": 238425},
+        {"date": "2026-11-27", "current": 318473, "previous": 242862},
+        {"date": "2026-11-28", "current": 324000, "previous": 248000}
+      ],
+      "ingestion": {
+        "total": 245320,
+        "change": 24.8,
+        "healthy": true,
+        "days": [
+          {"date": "2026-10-30", "value": 4665},
+          {"date": "2026-10-31", "value": 5212},
+          {"date": "2026-11-01", "value": 5884},
+          {"date": "2026-11-02", "value": 6336},
+          {"date": "2026-11-03", "value": 6408},
+          {"date": "2026-11-04", "value": 6234},
+          {"date": "2026-11-05", "value": 6116},
+          {"date": "2026-11-06", "value": 6293},
+          {"date": "2026-11-07", "value": 6766},
+          {"date": "2026-11-08", "value": 7320},
+          {"date": "2026-11-09", "value": 7700},
+          {"date": "2026-11-10", "value": 7802},
+          {"date": "2026-11-11", "value": 7735},
+          {"date": "2026-11-12", "value": 7722},
+          {"date": "2026-11-13", "value": 7919},
+          {"date": "2026-11-14", "value": 8315},
+          {"date": "2026-11-15", "value": 8752},
+          {"date": "2026-11-16", "value": 9064},
+          {"date": "2026-11-17", "value": 9199},
+          {"date": "2026-11-18", "value": 9241},
+          {"date": "2026-11-19", "value": 9329},
+          {"date": "2026-11-20", "value": 9544},
+          {"date": "2026-11-21", "value": 9859},
+          {"date": "2026-11-22", "value": 10179},
+          {"date": "2026-11-23", "value": 10427},
+          {"date": "2026-11-24", "value": 10599},
+          {"date": "2026-11-25", "value": 10751},
+          {"date": "2026-11-26", "value": 10940},
+          {"date": "2026-11-27", "value": 11168},
+          {"date": "2026-11-28", "value": 11400}
+        ]
+      },
+      "activity": [
+        {"id": "a1", "type": "upload", "title": "New assets uploaded", "detail": "2,450 images from Northstar News", "at": "2026-11-28T05:58:00Z"},
+        {"id": "a2", "type": "purchase", "title": "Licence purchased", "detail": "Meridian TV, editorial licence", "at": "2026-11-28T05:45:00Z"},
+        {"id": "a3", "type": "delivery", "title": "Feed delivered", "detail": "South region, 12,430 assets", "at": "2026-11-28T05:20:00Z"},
+        {"id": "a4", "type": "payment", "title": "Payment received", "detail": "$18,750 from Harbor Media", "at": "2026-11-28T04:30:00Z"},
+        {"id": "a5", "type": "approval", "title": "New publisher approved", "detail": "Pacific Wire", "at": "2026-11-28T03:10:00Z"}
+      ],
+      "collections": [
+        {"id": "summit", "name": "Global Summit 2026", "assets": 246000, "sales": 12500, "change": 28, "trend": [5, 7, 8, 9, 10, 12, 15, 17, 18, 20]},
+        {"id": "urban", "name": "Urban Life", "assets": 180000, "sales": 9800, "change": 22, "trend": [5, 6, 7, 9, 11, 13, 14, 15, 16, 18]},
+        {"id": "nature", "name": "Nature and Environment", "assets": 142000, "sales": 7100, "change": 19, "trend": [5, 7, 9, 10, 11, 12, 13, 14, 16, 17]},
+        {"id": "sport", "name": "Sports Highlights", "assets": 120000, "sales": 6300, "change": -4.2, "trend": [16, 15, 14, 14, 13, 12, 11, 10, 10, 9]}
+      ],
+      "licences": {"total": 482450, "parts": [{"name": "Editorial", "value": 202629}, {"name": "Commercial", "value": 164033}, {"name": "Enterprise", "value": 115788}]},
+      "publishers": [
+        {"id": "northstar", "name": "Northstar News", "revenue": 93240, "change": 20},
+        {"id": "atlas", "name": "Atlas Press", "revenue": 72180, "change": 18},
+        {"id": "lumen", "name": "Lumen Images", "revenue": 65430, "change": 16},
+        {"id": "pacific", "name": "Pacific Wire", "revenue": 52890, "change": 14},
+        {"id": "harbor", "name": "Harbor Media", "revenue": 41760, "change": 12}
+      ]
+    },
+    "90d": {
+      "stats": [
+        {"id": "assets", "label": "Total assets", "value": 18400000, "format": "compact", "change": 12.5, "trend": [12, 13, 14, 16, 20, 24, 27, 30, 32, 34, 37, 40], "icon": "image", "color": "primary"},
+        {"id": "sales", "label": "Total sales", "value": 1447350, "format": "currency", "change": 18.7, "trend": [10, 12, 17, 22, 25, 28, 29, 32, 35, 38, 41, 44], "icon": "cart", "color": "secondary"},
+        {"id": "buyers", "label": "Active buyers", "value": 2840, "format": "number", "change": 11.2, "trend": [7, 12, 15, 17, 18, 20, 22, 26, 29, 31, 34, 36], "icon": "users", "color": "accent"},
+        {"id": "revenue", "label": "Publisher revenue", "value": 803670, "format": "currency", "change": 16.3, "trend": [12, 13, 14, 16, 19, 23, 27, 30, 33, 35, 38, 41], "icon": "layers", "color": "tertiary"}
+      ],
+      "performance": [
+        {"date": "2026-08-31", "current": 163177, "previous": 99905},
+        {"date": "2026-09-03", "current": 170308, "previous": 94208},
+        {"date": "2026-09-06", "current": 166884, "previous": 95824},
+        {"date": "2026-09-09", "current": 160561, "previous": 106852},
+        {"date": "2026-09-12", "current": 160585, "previous": 122315},
+        {"date": "2026-09-15", "current": 170856, "previous": 134342},
+        {"date": "2026-09-18", "current": 187448, "previous": 138185},
+        {"date": "2026-09-21", "current": 202103, "previous": 135481},
+        {"date": "2026-09-25", "current": 208668, "previous": 132537},
+        {"date": "2026-09-28", "current": 207446, "previous": 135292},
+        {"date": "2026-10-01", "current": 204418, "previous": 144978},
+        {"date": "2026-10-04", "current": 206324, "previous": 157641},
+        {"date": "2026-10-07", "current": 215633, "previous": 167537},
+        {"date": "2026-10-10", "current": 229151, "previous": 171541},
+        {"date": "2026-10-13", "current": 240959, "previous": 171166},
+        {"date": "2026-10-16", "current": 247068, "previous": 170947},
+        {"date": "2026-10-19", "current": 248128, "previous": 174751},
+        {"date": "2026-10-22", "current": 248384, "previous": 183013},
+        {"date": "2026-10-25", "current": 252078, "previous": 192861},
+        {"date": "2026-10-28", "current": 260321, "previous": 200694},
+        {"date": "2026-10-31", "current": 270728, "previous": 204954},
+        {"date": "2026-11-03", "current": 279748, "previous": 206960},
+        {"date": "2026-11-07", "current": 285511, "previous": 209436},
+        {"date": "2026-11-10", "current": 288930, "previous": 214199},
+        {"date": "2026-11-13", "current": 292456, "previous": 220956},
+        {"date": "2026-11-16", "current": 297844, "previous": 227979},
+        {"date": "2026-11-19", "current": 304916, "previous": 233815},
+        {"date": "2026-11-22", "current": 312180, "previous": 238425},
+        {"date": "2026-11-25", "current": 318473, "previous": 242862},
+        {"date": "2026-11-28", "current": 324000, "previous": 248000}
+      ],
+      "ingestion": {
+        "total": 735960,
+        "change": 24.8,
+        "healthy": true,
+        "days": [
+          {"date": "2026-08-31", "value": 4665},
+          {"date": "2026-09-03", "value": 5212},
+          {"date": "2026-09-06", "value": 5884},
+          {"date": "2026-09-09", "value": 6336},
+          {"date": "2026-09-12", "value": 6408},
+          {"date": "2026-09-15", "value": 6234},
+          {"date": "2026-09-18", "value": 6116},
+          {"date": "2026-09-21", "value": 6293},
+          {"date": "2026-09-25", "value": 6766},
+          {"date": "2026-09-28", "value": 7320},
+          {"date": "2026-10-01", "value": 7700},
+          {"date": "2026-10-04", "value": 7802},
+          {"date": "2026-10-07", "value": 7735},
+          {"date": "2026-10-10", "value": 7722},
+          {"date": "2026-10-13", "value": 7919},
+          {"date": "2026-10-16", "value": 8315},
+          {"date": "2026-10-19", "value": 8752},
+          {"date": "2026-10-22", "value": 9064},
+          {"date": "2026-10-25", "value": 9199},
+          {"date": "2026-10-28", "value": 9241},
+          {"date": "2026-10-31", "value": 9329},
+          {"date": "2026-11-03", "value": 9544},
+          {"date": "2026-11-07", "value": 9859},
+          {"date": "2026-11-10", "value": 10179},
+          {"date": "2026-11-13", "value": 10427},
+          {"date": "2026-11-16", "value": 10599},
+          {"date": "2026-11-19", "value": 10751},
+          {"date": "2026-11-22", "value": 10940},
+          {"date": "2026-11-25", "value": 11168},
+          {"date": "2026-11-28", "value": 11400}
+        ]
+      },
+      "activity": [
+        {"id": "a1", "type": "upload", "title": "New assets uploaded", "detail": "2,450 images from Northstar News", "at": "2026-11-28T05:58:00Z"},
+        {"id": "a2", "type": "purchase", "title": "Licence purchased", "detail": "Meridian TV, editorial licence", "at": "2026-11-28T05:45:00Z"},
+        {"id": "a3", "type": "delivery", "title": "Feed delivered", "detail": "South region, 12,430 assets", "at": "2026-11-28T05:20:00Z"},
+        {"id": "a4", "type": "payment", "title": "Payment received", "detail": "$18,750 from Harbor Media", "at": "2026-11-28T04:30:00Z"},
+        {"id": "a5", "type": "approval", "title": "New publisher approved", "detail": "Pacific Wire", "at": "2026-11-28T03:10:00Z"}
+      ],
+      "collections": [
+        {"id": "summit", "name": "Global Summit 2026", "assets": 246000, "sales": 12500, "change": 28, "trend": [5, 7, 8, 9, 10, 12, 15, 17, 18, 20]},
+        {"id": "urban", "name": "Urban Life", "assets": 180000, "sales": 9800, "change": 22, "trend": [5, 6, 7, 9, 11, 13, 14, 15, 16, 18]},
+        {"id": "nature", "name": "Nature and Environment", "assets": 142000, "sales": 7100, "change": 19, "trend": [5, 7, 9, 10, 11, 12, 13, 14, 16, 17]},
+        {"id": "sport", "name": "Sports Highlights", "assets": 120000, "sales": 6300, "change": -4.2, "trend": [16, 15, 14, 14, 13, 12, 11, 10, 10, 9]}
+      ],
+      "licences": {"total": 1447350, "parts": [{"name": "Editorial", "value": 607887}, {"name": "Commercial", "value": 492099}, {"name": "Enterprise", "value": 347364}]},
+      "publishers": [
+        {"id": "northstar", "name": "Northstar News", "revenue": 279720, "change": 20},
+        {"id": "atlas", "name": "Atlas Press", "revenue": 216540, "change": 18},
+        {"id": "lumen", "name": "Lumen Images", "revenue": 196290, "change": 16},
+        {"id": "pacific", "name": "Pacific Wire", "revenue": 158670, "change": 14},
+        {"id": "harbor", "name": "Harbor Media", "revenue": 125280, "change": 12}
+      ]
+    }
+  }
+}

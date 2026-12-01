@@ -1,0 +1,73 @@
+# The checklists' part of the description: the program puts it in with the core's, api/openapi.yaml.
+tags:
+  - name: onboarding
+    description: What is left to do after joining, for a person and for a team.
+paths:
+  /api/v1/onboarding:
+    get:
+      tags: [onboarding]
+      summary: "The caller's first-run checklist"
+      operationId: myChecklist
+      description: "own:profile.profile.read. Each step is done when the thing is done. The team step appears for those in a shared team or able to make one."
+      security:
+        - accessCookie: []
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [steps, dismissed], properties: { steps: { type: array, items: { type: object, additionalProperties: false, required: [key, done], properties: { key: { type: string, enum: [profile, protect, team] }, done: { type: boolean } } } }, dismissed: { type: boolean } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/onboarding/dismiss:
+    post:
+      tags: [onboarding]
+      summary: "Put one's own checklist away"
+      operationId: dismissMyChecklist
+      description: "own:profile.profile.update. For the caller only; asking again changes nothing."
+      security:
+        - accessCookie: []
+      responses:
+        "204": { description: "Done." }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }
+  /api/v1/teams/{teamId}/onboarding:
+    get:
+      tags: [onboarding]
+      summary: "A team's first-run checklist"
+      operationId: teamChecklist
+      description: "team:teams.team.read. Only the steps the caller's permissions let them take; none for a personal or archived team."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [steps, dismissed], properties: { steps: { type: array, items: { type: object, additionalProperties: false, required: [key, done], properties: { key: { type: string, enum: [describe, logo, invite] }, done: { type: boolean } } } }, dismissed: { type: boolean } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/onboarding/dismiss:
+    post:
+      tags: [onboarding]
+      summary: "Put a team's checklist away"
+      operationId: dismissTeamChecklist
+      description: "team:teams.team.read. For the caller only."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: "Done." }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+        "503": { $ref: "#/components/responses/Maintenance" }

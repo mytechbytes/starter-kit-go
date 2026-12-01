@@ -1,0 +1,1953 @@
+== modules: announcements billing integrations maintenance onboarding
+== extensions
+pg_trgm
+plpgsql
+== columns
+announcement_dismissals.announcement_id uuid(uuid) null=NO default=-
+announcement_dismissals.dismissed_at timestamp with time zone(timestamptz) null=NO default=now()
+announcement_dismissals.user_id uuid(uuid) null=NO default=-
+announcements.created_at timestamp with time zone(timestamptz) null=NO default=now()
+announcements.created_by uuid(uuid) null=YES default=-
+announcements.ends_at timestamp with time zone(timestamptz) null=YES default=-
+announcements.id uuid(uuid) null=NO default=-
+announcements.level text(text) null=NO default=-
+announcements.role_id uuid(uuid) null=YES default=-
+announcements.starts_at timestamp with time zone(timestamptz) null=NO default=-
+announcements.texts jsonb(jsonb) null=NO default=-
+announcements.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+api_keys.created_at timestamp with time zone(timestamptz) null=NO default=now()
+api_keys.created_by uuid(uuid) null=NO default=-
+api_keys.expires_at timestamp with time zone(timestamptz) null=NO default=-
+api_keys.id uuid(uuid) null=NO default=-
+api_keys.last_used_at timestamp with time zone(timestamptz) null=YES default=-
+api_keys.name text(text) null=NO default=-
+api_keys.permissions ARRAY(_text) null=NO default=-
+api_keys.prefix text(text) null=NO default=-
+api_keys.rate_per_minute integer(int4) null=NO default=-
+api_keys.revoked_at timestamp with time zone(timestamptz) null=YES default=-
+api_keys.revoked_by uuid(uuid) null=YES default=-
+api_keys.secret_hash bytea(bytea) null=NO default=-
+api_keys.team_id uuid(uuid) null=NO default=-
+audit_logs.action text(text) null=NO default=-
+audit_logs.actor_user_id uuid(uuid) null=YES default=-
+audit_logs.category text(text) null=NO default=-
+audit_logs.created_at timestamp with time zone(timestamptz) null=NO default=now()
+audit_logs.id uuid(uuid) null=NO default=-
+audit_logs.ip inet(inet) null=YES default=-
+audit_logs.metadata jsonb(jsonb) null=NO default='{}'::jsonb
+audit_logs.target_id uuid(uuid) null=YES default=-
+audit_logs.target_type text(text) null=NO default=-
+audit_logs.team_id uuid(uuid) null=YES default=-
+audit_logs.user_agent text(text) null=YES default=-
+checkouts.amount_minor bigint(int8) null=NO default=-
+checkouts.asked_payment_id text(text) null=NO default=''::text
+checkouts.attempt integer(int4) null=NO default=0
+checkouts.cancel_wanted boolean(bool) null=NO default=false
+checkouts.check_at timestamp with time zone(timestamptz) null=NO default=now()
+checkouts.checked_at timestamp with time zone(timestamptz) null=YES default=-
+checkouts.created_at timestamp with time zone(timestamptz) null=NO default=now()
+checkouts.currency text(text) null=NO default=-
+checkouts.expires_at timestamp with time zone(timestamptz) null=NO default=-
+checkouts.id uuid(uuid) null=NO default=-
+checkouts.invoice_id uuid(uuid) null=NO default=-
+checkouts.kind text(text) null=NO default='link'::text
+checkouts.link_id text(text) null=YES default=-
+checkouts.method_id uuid(uuid) null=YES default=-
+checkouts.note text(text) null=NO default=''::text
+checkouts.payment_id uuid(uuid) null=YES default=-
+checkouts.provider text(text) null=NO default=-
+checkouts.provider_payment_id text(text) null=YES default=-
+checkouts.received_at timestamp with time zone(timestamptz) null=YES default=-
+checkouts.received_currency text(text) null=YES default=-
+checkouts.received_minor bigint(int8) null=YES default=-
+checkouts.started_by uuid(uuid) null=YES default=-
+checkouts.status text(text) null=NO default=-
+checkouts.team_id uuid(uuid) null=NO default=-
+checkouts.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+checkouts.url text(text) null=NO default=''::text
+consents.accepted_at timestamp with time zone(timestamptz) null=NO default=now()
+consents.document text(text) null=NO default=-
+consents.id uuid(uuid) null=NO default=-
+consents.ip inet(inet) null=YES default=-
+consents.user_id uuid(uuid) null=NO default=-
+consents.version text(text) null=NO default=-
+coupons.amount_minor bigint(int8) null=YES default=-
+coupons.code text(text) null=NO default=-
+coupons.created_at timestamp with time zone(timestamptz) null=NO default=now()
+coupons.currency text(text) null=YES default=-
+coupons.description text(text) null=NO default=''::text
+coupons.id uuid(uuid) null=NO default=-
+coupons.is_active boolean(bool) null=NO default=true
+coupons.max_uses integer(int4) null=YES default=-
+coupons.percent_bps integer(int4) null=YES default=-
+coupons.periods integer(int4) null=YES default=-
+coupons.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+coupons.valid_until date(date) null=YES default=-
+credit_applications.amount_minor bigint(int8) null=NO default=-
+credit_applications.created_at timestamp with time zone(timestamptz) null=NO default=now()
+credit_applications.credit_note_id uuid(uuid) null=NO default=-
+credit_applications.id uuid(uuid) null=NO default=-
+credit_applications.invoice_id uuid(uuid) null=NO default=-
+credit_applications.released_at timestamp with time zone(timestamptz) null=YES default=-
+credit_applications.team_id uuid(uuid) null=NO default=-
+credit_note_sequences.last_number integer(int4) null=NO default=-
+credit_note_sequences.year integer(int4) null=NO default=-
+credit_notes.balance_minor bigint(int8) null=NO default=-
+credit_notes.billed_from jsonb(jsonb) null=NO default=-
+credit_notes.billed_to jsonb(jsonb) null=NO default=-
+credit_notes.created_at timestamp with time zone(timestamptz) null=NO default=now()
+credit_notes.created_by uuid(uuid) null=YES default=-
+credit_notes.currency text(text) null=NO default=-
+credit_notes.forgiven_minor bigint(int8) null=NO default=-
+credit_notes.id uuid(uuid) null=NO default=-
+credit_notes.invoice_id uuid(uuid) null=NO default=-
+credit_notes.issued_at timestamp with time zone(timestamptz) null=NO default=-
+credit_notes.number text(text) null=NO default=-
+credit_notes.place_of_supply text(text) null=NO default=''::text
+credit_notes.reason text(text) null=NO default=-
+credit_notes.subtotal_minor bigint(int8) null=NO default=-
+credit_notes.tax_code text(text) null=NO default=''::text
+credit_notes.tax_label text(text) null=NO default=''::text
+credit_notes.tax_lines jsonb(jsonb) null=NO default='[]'::jsonb
+credit_notes.tax_minor bigint(int8) null=NO default=-
+credit_notes.tax_rate_bps integer(int4) null=NO default=0
+credit_notes.team_id uuid(uuid) null=NO default=-
+credit_notes.total_minor bigint(int8) null=NO default=-
+email_verifications.created_at timestamp with time zone(timestamptz) null=NO default=now()
+email_verifications.email text(text) null=NO default=-
+email_verifications.expires_at timestamp with time zone(timestamptz) null=NO default=-
+email_verifications.id uuid(uuid) null=NO default=-
+email_verifications.purpose text(text) null=NO default=-
+email_verifications.token_hash bytea(bytea) null=NO default=-
+email_verifications.used_at timestamp with time zone(timestamptz) null=YES default=-
+email_verifications.user_id uuid(uuid) null=NO default=-
+feature_flags.created_at timestamp with time zone(timestamptz) null=NO default=now()
+feature_flags.description text(text) null=NO default=''::text
+feature_flags.enabled boolean(bool) null=NO default=-
+feature_flags.key text(text) null=NO default=-
+feature_flags.name text(text) null=NO default=''::text
+feature_flags.percent smallint(int2) null=NO default=0
+feature_flags.plan_ids ARRAY(_uuid) null=NO default='{}'::uuid[]
+feature_flags.targeted boolean(bool) null=NO default=false
+feature_flags.team_ids ARRAY(_uuid) null=NO default='{}'::uuid[]
+feature_flags.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+feature_flags.updated_by uuid(uuid) null=YES default=-
+files.content_type text(text) null=NO default=-
+files.created_at timestamp with time zone(timestamptz) null=NO default=now()
+files.id uuid(uuid) null=NO default=-
+files.kind text(text) null=NO default=-
+files.owner_user_id uuid(uuid) null=YES default=-
+files.size_bytes bigint(int8) null=NO default=-
+files.storage_key text(text) null=NO default=-
+files.team_id uuid(uuid) null=YES default=-
+invoice_items.amount_minor bigint(int8) null=NO default=-
+invoice_items.description text(text) null=NO default=-
+invoice_items.id uuid(uuid) null=NO default=-
+invoice_items.invoice_id uuid(uuid) null=NO default=-
+invoice_items.position integer(int4) null=NO default=-
+invoice_items.quantity integer(int4) null=NO default=-
+invoice_items.unit_amount_minor bigint(int8) null=NO default=-
+invoice_sequences.last_number integer(int4) null=NO default=-
+invoice_sequences.year integer(int4) null=NO default=-
+invoices.billed_from jsonb(jsonb) null=NO default='{}'::jsonb
+invoices.billed_to jsonb(jsonb) null=NO default='{}'::jsonb
+invoices.cancelled_at timestamp with time zone(timestamptz) null=YES default=-
+invoices.converted_minor bigint(int8) null=NO default=0
+invoices.created_at timestamp with time zone(timestamptz) null=NO default=now()
+invoices.created_by uuid(uuid) null=YES default=-
+invoices.credited_minor bigint(int8) null=NO default=0
+invoices.currency text(text) null=NO default=-
+invoices.discount_label text(text) null=NO default=''::text
+invoices.discount_minor bigint(int8) null=NO default=0
+invoices.due_on date(date) null=YES default=-
+invoices.id uuid(uuid) null=NO default=-
+invoices.issued_at timestamp with time zone(timestamptz) null=YES default=-
+invoices.notes text(text) null=NO default=''::text
+invoices.number text(text) null=YES default=-
+invoices.overdue_told_at timestamp with time zone(timestamptz) null=YES default=-
+invoices.paid_minor bigint(int8) null=NO default=0
+invoices.period_end date(date) null=YES default=-
+invoices.period_start date(date) null=YES default=-
+invoices.place_of_supply text(text) null=NO default=''::text
+invoices.refunded_minor bigint(int8) null=NO default=0
+invoices.status text(text) null=NO default=-
+invoices.subscription_id uuid(uuid) null=YES default=-
+invoices.subtotal_minor bigint(int8) null=NO default=-
+invoices.tax_code text(text) null=NO default=''::text
+invoices.tax_label text(text) null=NO default=''::text
+invoices.tax_lines jsonb(jsonb) null=NO default='[]'::jsonb
+invoices.tax_minor bigint(int8) null=NO default=-
+invoices.tax_note text(text) null=NO default=''::text
+invoices.tax_rate_bps integer(int4) null=NO default=0
+invoices.team_id uuid(uuid) null=NO default=-
+invoices.total_minor bigint(int8) null=NO default=-
+invoices.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+languages.code text(text) null=NO default=-
+languages.created_at timestamp with time zone(timestamptz) null=NO default=now()
+languages.enabled boolean(bool) null=NO default=false
+languages.name text(text) null=NO default=-
+languages.native_name text(text) null=NO default=-
+languages.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+login_history.created_at timestamp with time zone(timestamptz) null=NO default=now()
+login_history.failure_reason text(text) null=YES default=-
+login_history.id uuid(uuid) null=NO default=-
+login_history.identifier_hash bytea(bytea) null=YES default=-
+login_history.ip inet(inet) null=YES default=-
+login_history.method text(text) null=NO default=-
+login_history.success boolean(bool) null=NO default=-
+login_history.user_agent text(text) null=YES default=-
+login_history.user_id uuid(uuid) null=YES default=-
+maintenance.enabled boolean(bool) null=NO default=-
+maintenance.expected_end timestamp with time zone(timestamptz) null=YES default=-
+maintenance.messages jsonb(jsonb) null=NO default='{}'::jsonb
+maintenance.one boolean(bool) null=NO default=true
+maintenance.started_at timestamp with time zone(timestamptz) null=YES default=-
+maintenance.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+maintenance.updated_by uuid(uuid) null=YES default=-
+mfa_recovery_codes.code_hash bytea(bytea) null=NO default=-
+mfa_recovery_codes.created_at timestamp with time zone(timestamptz) null=NO default=now()
+mfa_recovery_codes.id uuid(uuid) null=NO default=-
+mfa_recovery_codes.used_at timestamp with time zone(timestamptz) null=YES default=-
+mfa_recovery_codes.user_id uuid(uuid) null=NO default=-
+notification_deliveries.attempts integer(int4) null=NO default=0
+notification_deliveries.channel text(text) null=NO default=-
+notification_deliveries.content_encrypted bytea(bytea) null=YES default=-
+notification_deliveries.created_at timestamp with time zone(timestamptz) null=NO default=now()
+notification_deliveries.destination text(text) null=NO default=-
+notification_deliveries.event_type text(text) null=NO default=-
+notification_deliveries.expires_at timestamp with time zone(timestamptz) null=YES default=-
+notification_deliveries.id uuid(uuid) null=NO default=-
+notification_deliveries.last_error text(text) null=YES default=-
+notification_deliveries.next_attempt_at timestamp with time zone(timestamptz) null=NO default=now()
+notification_deliveries.notification_id uuid(uuid) null=YES default=-
+notification_deliveries.sent_at timestamp with time zone(timestamptz) null=YES default=-
+notification_deliveries.status text(text) null=NO default='pending'::text
+notification_deliveries.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+notification_deliveries.user_id uuid(uuid) null=YES default=-
+notification_preferences.category text(text) null=NO default=-
+notification_preferences.channel text(text) null=NO default=-
+notification_preferences.enabled boolean(bool) null=NO default=-
+notification_preferences.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+notification_preferences.user_id uuid(uuid) null=NO default=-
+notification_templates.body text(text) null=NO default=-
+notification_templates.channel text(text) null=NO default=-
+notification_templates.event_type text(text) null=NO default=-
+notification_templates.locale text(text) null=NO default='en'::text
+notification_templates.subject text(text) null=NO default=''::text
+notification_templates.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+notification_templates.updated_by uuid(uuid) null=YES default=-
+notifications.archived_at timestamp with time zone(timestamptz) null=YES default=-
+notifications.body text(text) null=NO default=-
+notifications.category text(text) null=NO default=-
+notifications.created_at timestamp with time zone(timestamptz) null=NO default=now()
+notifications.deleted_at timestamp with time zone(timestamptz) null=YES default=-
+notifications.event_type text(text) null=NO default=-
+notifications.id uuid(uuid) null=NO default=-
+notifications.link text(text) null=YES default=-
+notifications.read_at timestamp with time zone(timestamptz) null=YES default=-
+notifications.team_id uuid(uuid) null=YES default=-
+notifications.title text(text) null=NO default=-
+notifications.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+notifications.user_id uuid(uuid) null=NO default=-
+onboarding_dismissals.dismissed_at timestamp with time zone(timestamptz) null=NO default=now()
+onboarding_dismissals.team_id uuid(uuid) null=YES default=-
+onboarding_dismissals.user_id uuid(uuid) null=NO default=-
+otp_verifications.attempts integer(int4) null=NO default=0
+otp_verifications.created_at timestamp with time zone(timestamptz) null=NO default=now()
+otp_verifications.expires_at timestamp with time zone(timestamptz) null=NO default=-
+otp_verifications.id uuid(uuid) null=NO default=-
+otp_verifications.ip inet(inet) null=YES default=-
+otp_verifications.phone text(text) null=NO default=-
+otp_verifications.purpose text(text) null=NO default=-
+otp_verifications.status text(text) null=NO default=-
+otp_verifications.user_id uuid(uuid) null=YES default=-
+otp_verifications.verified_at timestamp with time zone(timestamptz) null=YES default=-
+password_resets.created_at timestamp with time zone(timestamptz) null=NO default=now()
+password_resets.expires_at timestamp with time zone(timestamptz) null=NO default=-
+password_resets.id uuid(uuid) null=NO default=-
+password_resets.token_hash bytea(bytea) null=NO default=-
+password_resets.used_at timestamp with time zone(timestamptz) null=YES default=-
+password_resets.user_id uuid(uuid) null=NO default=-
+payment_methods.check_at timestamp with time zone(timestamptz) null=YES default=-
+payment_methods.checked_at timestamp with time zone(timestamptz) null=YES default=-
+payment_methods.contact text(text) null=NO default=-
+payment_methods.created_at timestamp with time zone(timestamptz) null=NO default=now()
+payment_methods.currency text(text) null=NO default=-
+payment_methods.customer_id text(text) null=NO default=''::text
+payment_methods.expires_at timestamp with time zone(timestamptz) null=NO default=-
+payment_methods.id uuid(uuid) null=NO default=-
+payment_methods.label text(text) null=NO default=''::text
+payment_methods.link_id text(text) null=YES default=-
+payment_methods.max_amount_minor bigint(int8) null=NO default=-
+payment_methods.note text(text) null=NO default=''::text
+payment_methods.payer_email text(text) null=NO default=-
+payment_methods.payer_name text(text) null=NO default=-
+payment_methods.proof_payment_id text(text) null=NO default=''::text
+payment_methods.proof_returned boolean(bool) null=NO default=false
+payment_methods.provider text(text) null=NO default=-
+payment_methods.started_by uuid(uuid) null=YES default=-
+payment_methods.status text(text) null=NO default=-
+payment_methods.team_id uuid(uuid) null=NO default=-
+payment_methods.token_id text(text) null=NO default=''::text
+payment_methods.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+payment_methods.url text(text) null=NO default=''::text
+payments.amount_minor bigint(int8) null=NO default=-
+payments.cancel_reason text(text) null=NO default=''::text
+payments.check_at timestamp with time zone(timestamptz) null=YES default=-
+payments.created_at timestamp with time zone(timestamptz) null=NO default=now()
+payments.currency text(text) null=NO default=-
+payments.id uuid(uuid) null=NO default=-
+payments.idempotency_key uuid(uuid) null=NO default=-
+payments.invoice_id uuid(uuid) null=NO default=-
+payments.kind text(text) null=NO default=-
+payments.notes text(text) null=NO default=''::text
+payments.paid_on date(date) null=NO default=-
+payments.provider text(text) null=NO default=-
+payments.provider_data jsonb(jsonb) null=NO default='{}'::jsonb
+payments.recorded_by uuid(uuid) null=YES default=-
+payments.reference text(text) null=NO default=''::text
+payments.refunds_payment_id uuid(uuid) null=YES default=-
+payments.status text(text) null=NO default=-
+payments.team_id uuid(uuid) null=NO default=-
+payments.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+permissions.action text(text) null=NO default=-
+permissions.id uuid(uuid) null=NO default=gen_random_uuid()
+permissions.label text(text) null=NO default=-
+permissions.module text(text) null=NO default=-
+permissions.resource text(text) null=NO default=-
+permissions.scope text(text) null=NO default=-
+plans.code text(text) null=NO default=-
+plans.created_at timestamp with time zone(timestamptz) null=NO default=now()
+plans.currency text(text) null=NO default=-
+plans.description text(text) null=NO default=''::text
+plans.features jsonb(jsonb) null=NO default='[]'::jsonb
+plans.id uuid(uuid) null=NO default=-
+plans.interval text(text) null=NO default=-
+plans.is_active boolean(bool) null=NO default=true
+plans.limits jsonb(jsonb) null=NO default='{}'::jsonb
+plans.name text(text) null=NO default=-
+plans.price_minor bigint(int8) null=NO default=-
+plans.trial_days integer(int4) null=NO default=0
+plans.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+push_subscriptions.created_at timestamp with time zone(timestamptz) null=NO default=now()
+push_subscriptions.device text(text) null=NO default=''::text
+push_subscriptions.endpoint_hash bytea(bytea) null=NO default=-
+push_subscriptions.id uuid(uuid) null=NO default=-
+push_subscriptions.session_id uuid(uuid) null=YES default=-
+push_subscriptions.subscription bytea(bytea) null=NO default=-
+push_subscriptions.user_id uuid(uuid) null=NO default=-
+refresh_tokens.created_at timestamp with time zone(timestamptz) null=NO default=now()
+refresh_tokens.expires_at timestamp with time zone(timestamptz) null=NO default=-
+refresh_tokens.id uuid(uuid) null=NO default=-
+refresh_tokens.previous_id uuid(uuid) null=YES default=-
+refresh_tokens.session_id uuid(uuid) null=NO default=-
+refresh_tokens.token_hash bytea(bytea) null=NO default=-
+refresh_tokens.used_at timestamp with time zone(timestamptz) null=YES default=-
+role_announcements.after_id uuid(uuid) null=NO default='00000000-0000-0000-0000-000000000000'::uuid
+role_announcements.created_at timestamp with time zone(timestamptz) null=NO default=now()
+role_announcements.editor_id uuid(uuid) null=YES default=-
+role_announcements.role_id uuid(uuid) null=NO default=-
+role_permissions.permission_id uuid(uuid) null=NO default=-
+role_permissions.permission_scope text(text) null=NO default=-
+role_permissions.role_id uuid(uuid) null=NO default=-
+role_permissions.role_scope text(text) null=NO default=-
+roles.created_at timestamp with time zone(timestamptz) null=NO default=now()
+roles.description text(text) null=NO default=''::text
+roles.id uuid(uuid) null=NO default=-
+roles.is_locked boolean(bool) null=NO default=false
+roles.is_system boolean(bool) null=NO default=false
+roles.key text(text) null=YES default=-
+roles.name text(text) null=NO default=-
+roles.scope text(text) null=NO default=-
+roles.team_id uuid(uuid) null=YES default=-
+roles.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+subscriptions.cancelled_at timestamp with time zone(timestamptz) null=YES default=-
+subscriptions.coupon_code text(text) null=NO default=''::text
+subscriptions.coupon_id uuid(uuid) null=YES default=-
+subscriptions.created_at timestamp with time zone(timestamptz) null=NO default=now()
+subscriptions.created_by uuid(uuid) null=YES default=-
+subscriptions.currency text(text) null=NO default=-
+subscriptions.discount_bps integer(int4) null=YES default=-
+subscriptions.discount_left integer(int4) null=YES default=-
+subscriptions.discount_minor bigint(int8) null=YES default=-
+subscriptions.id uuid(uuid) null=NO default=-
+subscriptions.interval text(text) null=NO default=-
+subscriptions.period_end date(date) null=YES default=-
+subscriptions.period_start date(date) null=NO default=-
+subscriptions.plan_id uuid(uuid) null=NO default=-
+subscriptions.price_minor bigint(int8) null=NO default=-
+subscriptions.started_on date(date) null=NO default=-
+subscriptions.status text(text) null=NO default=-
+subscriptions.team_id uuid(uuid) null=NO default=-
+subscriptions.trial_ends_on date(date) null=YES default=-
+subscriptions.trial_told_at timestamp with time zone(timestamptz) null=YES default=-
+subscriptions.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+system_settings.key text(text) null=NO default=-
+system_settings.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+system_settings.updated_by uuid(uuid) null=YES default=-
+system_settings.value jsonb(jsonb) null=NO default=-
+team_api_requests.month date(date) null=NO default=-
+team_api_requests.requests bigint(int8) null=NO default=-
+team_api_requests.team_id uuid(uuid) null=NO default=-
+team_billing_details.address text(text) null=NO default=''::text
+team_billing_details.country text(text) null=NO default=''::text
+team_billing_details.legal_name text(text) null=NO default=''::text
+team_billing_details.state_code text(text) null=NO default=''::text
+team_billing_details.tax_id text(text) null=NO default=''::text
+team_billing_details.team_id uuid(uuid) null=NO default=-
+team_billing_details.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+team_billing_details.updated_by uuid(uuid) null=YES default=-
+team_invitations.created_at timestamp with time zone(timestamptz) null=NO default=now()
+team_invitations.email text(text) null=NO default=-
+team_invitations.expires_at timestamp with time zone(timestamptz) null=NO default=-
+team_invitations.id uuid(uuid) null=NO default=-
+team_invitations.invited_by uuid(uuid) null=YES default=-
+team_invitations.last_sent_at timestamp with time zone(timestamptz) null=NO default=now()
+team_invitations.responded_at timestamp with time zone(timestamptz) null=YES default=-
+team_invitations.role_id uuid(uuid) null=YES default=-
+team_invitations.role_scope text(text) null=NO default='team'::text
+team_invitations.sent_count integer(int4) null=NO default=1
+team_invitations.status text(text) null=NO default='pending'::text
+team_invitations.team_id uuid(uuid) null=NO default=-
+team_invitations.token_hash bytea(bytea) null=NO default=-
+team_invitations.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+team_member_roles.assigned_at timestamp with time zone(timestamptz) null=NO default=now()
+team_member_roles.assigned_by uuid(uuid) null=YES default=-
+team_member_roles.member_id uuid(uuid) null=NO default=-
+team_member_roles.role_id uuid(uuid) null=NO default=-
+team_member_roles.role_scope text(text) null=NO default='team'::text
+team_member_roles.team_id uuid(uuid) null=NO default=-
+team_members.added_by uuid(uuid) null=YES default=-
+team_members.created_at timestamp with time zone(timestamptz) null=NO default=now()
+team_members.id uuid(uuid) null=NO default=-
+team_members.joined_at timestamp with time zone(timestamptz) null=NO default=now()
+team_members.removed_at timestamp with time zone(timestamptz) null=YES default=-
+team_members.status text(text) null=NO default=-
+team_members.suspended_at timestamp with time zone(timestamptz) null=YES default=-
+team_members.team_id uuid(uuid) null=NO default=-
+team_members.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+team_members.user_id uuid(uuid) null=NO default=-
+teams.archived_at timestamp with time zone(timestamptz) null=YES default=-
+teams.created_at timestamp with time zone(timestamptz) null=NO default=now()
+teams.deleted_at timestamp with time zone(timestamptz) null=YES default=-
+teams.description text(text) null=YES default=-
+teams.id uuid(uuid) null=NO default=-
+teams.is_personal boolean(bool) null=NO default=false
+teams.logo_file_id uuid(uuid) null=YES default=-
+teams.name text(text) null=NO default=-
+teams.owner_user_id uuid(uuid) null=NO default=-
+teams.settings jsonb(jsonb) null=NO default='{}'::jsonb
+teams.slug text(text) null=NO default=-
+teams.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+translations.key text(text) null=NO default=-
+translations.language text(text) null=NO default=-
+translations.platform text(text) null=NO default=-
+translations.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+translations.updated_by uuid(uuid) null=YES default=-
+translations.value text(text) null=NO default=-
+user_credentials.changed_at timestamp with time zone(timestamptz) null=NO default=now()
+user_credentials.created_at timestamp with time zone(timestamptz) null=NO default=now()
+user_credentials.password_hash text(text) null=NO default=-
+user_credentials.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+user_credentials.user_id uuid(uuid) null=NO default=-
+user_identities.created_at timestamp with time zone(timestamptz) null=NO default=now()
+user_identities.email text(text) null=YES default=-
+user_identities.email_verified boolean(bool) null=NO default=false
+user_identities.id uuid(uuid) null=NO default=-
+user_identities.issuer text(text) null=NO default=-
+user_identities.last_used_at timestamp with time zone(timestamptz) null=YES default=-
+user_identities.provider text(text) null=NO default=-
+user_identities.subject text(text) null=NO default=-
+user_identities.user_id uuid(uuid) null=NO default=-
+user_invitations.accepted_at timestamp with time zone(timestamptz) null=YES default=-
+user_invitations.created_at timestamp with time zone(timestamptz) null=NO default=now()
+user_invitations.expires_at timestamp with time zone(timestamptz) null=NO default=-
+user_invitations.id uuid(uuid) null=NO default=-
+user_invitations.invited_by uuid(uuid) null=YES default=-
+user_invitations.revoked_at timestamp with time zone(timestamptz) null=YES default=-
+user_invitations.token_hash bytea(bytea) null=NO default=-
+user_invitations.user_id uuid(uuid) null=NO default=-
+user_passkeys.created_at timestamp with time zone(timestamptz) null=NO default=now()
+user_passkeys.credential jsonb(jsonb) null=NO default=-
+user_passkeys.credential_id bytea(bytea) null=NO default=-
+user_passkeys.id uuid(uuid) null=NO default=-
+user_passkeys.last_used_at timestamp with time zone(timestamptz) null=YES default=-
+user_passkeys.name text(text) null=NO default=-
+user_passkeys.synced boolean(bool) null=NO default=false
+user_passkeys.user_id uuid(uuid) null=NO default=-
+user_profiles.address text(text) null=YES default=-
+user_profiles.avatar_file_id uuid(uuid) null=YES default=-
+user_profiles.city text(text) null=YES default=-
+user_profiles.company text(text) null=YES default=-
+user_profiles.country text(text) null=YES default=-
+user_profiles.created_at timestamp with time zone(timestamptz) null=NO default=now()
+user_profiles.custom_fields jsonb(jsonb) null=NO default='{}'::jsonb
+user_profiles.date_of_birth date(date) null=YES default=-
+user_profiles.designation text(text) null=YES default=-
+user_profiles.display_name text(text) null=NO default=-
+user_profiles.first_name text(text) null=NO default=''::text
+user_profiles.language text(text) null=NO default='en'::text
+user_profiles.last_name text(text) null=NO default=''::text
+user_profiles.postcode text(text) null=YES default=-
+user_profiles.timezone text(text) null=NO default='UTC'::text
+user_profiles.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+user_profiles.user_id uuid(uuid) null=NO default=-
+user_roles.assigned_at timestamp with time zone(timestamptz) null=NO default=now()
+user_roles.assigned_by uuid(uuid) null=YES default=-
+user_roles.role_id uuid(uuid) null=NO default=-
+user_roles.role_scope text(text) null=NO default='platform'::text
+user_roles.user_id uuid(uuid) null=NO default=-
+user_security_settings.created_at timestamp with time zone(timestamptz) null=NO default=now()
+user_security_settings.totp_enabled_at timestamp with time zone(timestamptz) null=NO default=now()
+user_security_settings.totp_last_step bigint(int8) null=NO default=-
+user_security_settings.totp_secret_encrypted bytea(bytea) null=NO default=-
+user_security_settings.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+user_security_settings.user_id uuid(uuid) null=NO default=-
+user_sessions.active_team_id uuid(uuid) null=YES default=-
+user_sessions.auth_method text(text) null=NO default=-
+user_sessions.browser text(text) null=NO default=''::text
+user_sessions.created_at timestamp with time zone(timestamptz) null=NO default=now()
+user_sessions.device text(text) null=NO default=''::text
+user_sessions.expires_at timestamp with time zone(timestamptz) null=NO default=-
+user_sessions.id uuid(uuid) null=NO default=-
+user_sessions.impersonator_id uuid(uuid) null=YES default=-
+user_sessions.impersonator_session_id uuid(uuid) null=YES default=-
+user_sessions.ip inet(inet) null=YES default=-
+user_sessions.last_active_at timestamp with time zone(timestamptz) null=NO default=now()
+user_sessions.mfa_verified_at timestamp with time zone(timestamptz) null=YES default=-
+user_sessions.os text(text) null=NO default=''::text
+user_sessions.remember boolean(bool) null=NO default=-
+user_sessions.revoke_reason text(text) null=YES default=-
+user_sessions.revoked_at timestamp with time zone(timestamptz) null=YES default=-
+user_sessions.user_agent text(text) null=YES default=-
+user_sessions.user_id uuid(uuid) null=NO default=-
+users.created_at timestamp with time zone(timestamptz) null=NO default=now()
+users.deleted_at timestamp with time zone(timestamptz) null=YES default=-
+users.email text(text) null=YES default=-
+users.email_verified_at timestamp with time zone(timestamptz) null=YES default=-
+users.erased_at timestamp with time zone(timestamptz) null=YES default=-
+users.id uuid(uuid) null=NO default=-
+users.last_active_at timestamp with time zone(timestamptz) null=YES default=-
+users.phone text(text) null=YES default=-
+users.phone_verified_at timestamp with time zone(timestamptz) null=YES default=-
+users.status text(text) null=NO default=-
+users.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+webhook_deliveries.attempts integer(int4) null=NO default=0
+webhook_deliveries.created_at timestamp with time zone(timestamptz) null=NO default=now()
+webhook_deliveries.event text(text) null=NO default=-
+webhook_deliveries.id uuid(uuid) null=NO default=-
+webhook_deliveries.last_error text(text) null=YES default=-
+webhook_deliveries.next_attempt_at timestamp with time zone(timestamptz) null=NO default=now()
+webhook_deliveries.payload jsonb(jsonb) null=NO default=-
+webhook_deliveries.response_status integer(int4) null=YES default=-
+webhook_deliveries.sent_at timestamp with time zone(timestamptz) null=YES default=-
+webhook_deliveries.status text(text) null=NO default='pending'::text
+webhook_deliveries.webhook_id uuid(uuid) null=NO default=-
+webhooks.created_at timestamp with time zone(timestamptz) null=NO default=now()
+webhooks.description text(text) null=NO default=''::text
+webhooks.enabled boolean(bool) null=NO default=true
+webhooks.events ARRAY(_text) null=NO default=-
+webhooks.id uuid(uuid) null=NO default=-
+webhooks.kept_by uuid(uuid) null=NO default=-
+webhooks.secret bytea(bytea) null=NO default=-
+webhooks.team_id uuid(uuid) null=NO default=-
+webhooks.updated_at timestamp with time zone(timestamptz) null=NO default=now()
+webhooks.url text(text) null=NO default=-
+== constraints
+announcement_dismissals announcement_dismissals_announcement_id_fkey FOREIGN KEY (announcement_id) REFERENCES announcements(id) ON DELETE CASCADE
+announcement_dismissals announcement_dismissals_announcement_id_not_null NOT NULL announcement_id
+announcement_dismissals announcement_dismissals_dismissed_at_not_null NOT NULL dismissed_at
+announcement_dismissals announcement_dismissals_pkey PRIMARY KEY (announcement_id, user_id)
+announcement_dismissals announcement_dismissals_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+announcement_dismissals announcement_dismissals_user_id_not_null NOT NULL user_id
+announcements announcements_check CHECK ((ends_at > starts_at))
+announcements announcements_created_at_not_null NOT NULL created_at
+announcements announcements_created_by_fkey FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+announcements announcements_id_not_null NOT NULL id
+announcements announcements_level_check CHECK ((level = ANY (ARRAY['info'::text, 'warning'::text])))
+announcements announcements_level_not_null NOT NULL level
+announcements announcements_pkey PRIMARY KEY (id)
+announcements announcements_role_id_fkey FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE
+announcements announcements_starts_at_not_null NOT NULL starts_at
+announcements announcements_texts_check CHECK (((jsonb_typeof(texts) = 'object'::text) AND (texts ? 'en'::text)))
+announcements announcements_texts_not_null NOT NULL texts
+announcements announcements_updated_at_not_null NOT NULL updated_at
+api_keys api_keys_created_at_not_null NOT NULL created_at
+api_keys api_keys_created_by_fkey FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE CASCADE
+api_keys api_keys_created_by_not_null NOT NULL created_by
+api_keys api_keys_expires_at_not_null NOT NULL expires_at
+api_keys api_keys_expiry CHECK ((expires_at > created_at))
+api_keys api_keys_id_not_null NOT NULL id
+api_keys api_keys_name_check CHECK (((btrim(name) <> ''::text) AND (length(name) <= 80)))
+api_keys api_keys_name_not_null NOT NULL name
+api_keys api_keys_permissions_check CHECK ((cardinality(permissions) > 0))
+api_keys api_keys_permissions_not_null NOT NULL permissions
+api_keys api_keys_pkey PRIMARY KEY (id)
+api_keys api_keys_prefix_check CHECK ((length(prefix) <= 16))
+api_keys api_keys_prefix_not_null NOT NULL prefix
+api_keys api_keys_rate_per_minute_check CHECK (((rate_per_minute >= 1) AND (rate_per_minute <= 1000)))
+api_keys api_keys_rate_per_minute_not_null NOT NULL rate_per_minute
+api_keys api_keys_revoked_by_fkey FOREIGN KEY (revoked_by) REFERENCES users(id) ON DELETE SET NULL
+api_keys api_keys_secret_hash_not_null NOT NULL secret_hash
+api_keys api_keys_secret_key UNIQUE (secret_hash)
+api_keys api_keys_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+api_keys api_keys_team_id_not_null NOT NULL team_id
+audit_logs audit_logs_action_check CHECK ((action <> ''::text))
+audit_logs audit_logs_action_not_null NOT NULL action
+audit_logs audit_logs_actor_user_id_fkey FOREIGN KEY (actor_user_id) REFERENCES users(id)
+audit_logs audit_logs_category_check CHECK ((category = ANY (ARRAY['security'::text, 'account'::text, 'team'::text, 'billing'::text, 'admin'::text])))
+audit_logs audit_logs_category_not_null NOT NULL category
+audit_logs audit_logs_created_at_not_null NOT NULL created_at
+audit_logs audit_logs_id_not_null NOT NULL id
+audit_logs audit_logs_metadata_check CHECK ((jsonb_typeof(metadata) = 'object'::text))
+audit_logs audit_logs_metadata_not_null NOT NULL metadata
+audit_logs audit_logs_pkey PRIMARY KEY (id)
+audit_logs audit_logs_target_type_check CHECK ((target_type <> ''::text))
+audit_logs audit_logs_target_type_not_null NOT NULL target_type
+audit_logs audit_logs_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+checkouts checkouts_amount_minor_check CHECK ((amount_minor > 0))
+checkouts checkouts_amount_minor_not_null NOT NULL amount_minor
+checkouts checkouts_asked_payment_id_not_null NOT NULL asked_payment_id
+checkouts checkouts_attempt_not_null NOT NULL attempt
+checkouts checkouts_cancel_wanted_not_null NOT NULL cancel_wanted
+checkouts checkouts_check_at_not_null NOT NULL check_at
+checkouts checkouts_created_at_not_null NOT NULL created_at
+checkouts checkouts_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+checkouts checkouts_currency_not_null NOT NULL currency
+checkouts checkouts_expires_at_not_null NOT NULL expires_at
+checkouts checkouts_id_not_null NOT NULL id
+checkouts checkouts_invoice FOREIGN KEY (invoice_id, team_id) REFERENCES invoices(id, team_id)
+checkouts checkouts_invoice_id_not_null NOT NULL invoice_id
+checkouts checkouts_kind_check CHECK ((kind = ANY (ARRAY['link'::text, 'charge'::text])))
+checkouts checkouts_kind_not_null NOT NULL kind
+checkouts checkouts_link_key UNIQUE (provider, link_id)
+checkouts checkouts_method_id_fkey FOREIGN KEY (method_id) REFERENCES payment_methods(id)
+checkouts checkouts_money_key UNIQUE (provider, provider_payment_id)
+checkouts checkouts_note_not_null NOT NULL note
+checkouts checkouts_payment_id_fkey FOREIGN KEY (payment_id) REFERENCES payments(id)
+checkouts checkouts_pkey PRIMARY KEY (id)
+checkouts checkouts_provider_not_null NOT NULL provider
+checkouts checkouts_received CHECK (((provider_payment_id IS NULL) = (received_minor IS NULL)))
+checkouts checkouts_received_minor_check CHECK ((received_minor > 0))
+checkouts checkouts_started_by_fkey FOREIGN KEY (started_by) REFERENCES users(id)
+checkouts checkouts_status_check CHECK ((status = ANY (ARRAY['creating'::text, 'open'::text, 'paid'::text, 'expired'::text, 'cancelled'::text, 'failed'::text, 'unapplied'::text, 'returning'::text, 'returned'::text])))
+checkouts checkouts_status_not_null NOT NULL status
+checkouts checkouts_team_id_not_null NOT NULL team_id
+checkouts checkouts_updated_at_not_null NOT NULL updated_at
+checkouts checkouts_url_not_null NOT NULL url
+consents consents_accepted_at_not_null NOT NULL accepted_at
+consents consents_document_check CHECK ((document = ANY (ARRAY['terms'::text, 'privacy'::text])))
+consents consents_document_not_null NOT NULL document
+consents consents_id_not_null NOT NULL id
+consents consents_once_key UNIQUE (user_id, document, version)
+consents consents_pkey PRIMARY KEY (id)
+consents consents_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+consents consents_user_id_not_null NOT NULL user_id
+consents consents_version_not_null NOT NULL version
+coupons coupons_amount CHECK (((amount_minor IS NULL) = (currency IS NULL)))
+coupons coupons_amount_minor_check CHECK ((amount_minor > 0))
+coupons coupons_code_check CHECK ((code ~ '^[A-Z0-9][A-Z0-9-]{1,29}$'::text))
+coupons coupons_code_key UNIQUE (code)
+coupons coupons_code_not_null NOT NULL code
+coupons coupons_created_at_not_null NOT NULL created_at
+coupons coupons_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+coupons coupons_description_check CHECK ((char_length(description) <= 200))
+coupons coupons_description_not_null NOT NULL description
+coupons coupons_discount CHECK (((percent_bps IS NULL) <> (amount_minor IS NULL)))
+coupons coupons_id_not_null NOT NULL id
+coupons coupons_is_active_not_null NOT NULL is_active
+coupons coupons_max_uses_check CHECK (((max_uses >= 1) AND (max_uses <= 100000)))
+coupons coupons_percent_bps_check CHECK (((percent_bps >= 1) AND (percent_bps <= 10000)))
+coupons coupons_periods_check CHECK (((periods >= 1) AND (periods <= 120)))
+coupons coupons_pkey PRIMARY KEY (id)
+coupons coupons_updated_at_not_null NOT NULL updated_at
+credit_applications credit_applications_amount_minor_check CHECK ((amount_minor > 0))
+credit_applications credit_applications_amount_minor_not_null NOT NULL amount_minor
+credit_applications credit_applications_created_at_not_null NOT NULL created_at
+credit_applications credit_applications_credit_note_id_not_null NOT NULL credit_note_id
+credit_applications credit_applications_id_not_null NOT NULL id
+credit_applications credit_applications_invoice FOREIGN KEY (invoice_id, team_id) REFERENCES invoices(id, team_id)
+credit_applications credit_applications_invoice_id_not_null NOT NULL invoice_id
+credit_applications credit_applications_note FOREIGN KEY (credit_note_id, team_id) REFERENCES credit_notes(id, team_id)
+credit_applications credit_applications_pkey PRIMARY KEY (id)
+credit_applications credit_applications_team_id_not_null NOT NULL team_id
+credit_note_sequences credit_note_sequences_last_number_check CHECK ((last_number > 0))
+credit_note_sequences credit_note_sequences_last_number_not_null NOT NULL last_number
+credit_note_sequences credit_note_sequences_pkey PRIMARY KEY (year)
+credit_note_sequences credit_note_sequences_year_not_null NOT NULL year
+credit_notes credit_notes_balance_minor_check CHECK ((balance_minor >= 0))
+credit_notes credit_notes_balance_minor_not_null NOT NULL balance_minor
+credit_notes credit_notes_billed_from_not_null NOT NULL billed_from
+credit_notes credit_notes_billed_to_not_null NOT NULL billed_to
+credit_notes credit_notes_created_at_not_null NOT NULL created_at
+credit_notes credit_notes_created_by_fkey FOREIGN KEY (created_by) REFERENCES users(id)
+credit_notes credit_notes_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+credit_notes credit_notes_currency_not_null NOT NULL currency
+credit_notes credit_notes_forgiven_minor_check CHECK ((forgiven_minor >= 0))
+credit_notes credit_notes_forgiven_minor_not_null NOT NULL forgiven_minor
+credit_notes credit_notes_id_not_null NOT NULL id
+credit_notes credit_notes_id_team_key UNIQUE (id, team_id)
+credit_notes credit_notes_invoice FOREIGN KEY (invoice_id, team_id) REFERENCES invoices(id, team_id)
+credit_notes credit_notes_invoice_id_not_null NOT NULL invoice_id
+credit_notes credit_notes_issued_at_not_null NOT NULL issued_at
+credit_notes credit_notes_number_key UNIQUE (number)
+credit_notes credit_notes_number_not_null NOT NULL number
+credit_notes credit_notes_pkey PRIMARY KEY (id)
+credit_notes credit_notes_place_of_supply_not_null NOT NULL place_of_supply
+credit_notes credit_notes_reason_not_null NOT NULL reason
+credit_notes credit_notes_subtotal_minor_check CHECK ((subtotal_minor >= 0))
+credit_notes credit_notes_subtotal_minor_not_null NOT NULL subtotal_minor
+credit_notes credit_notes_tax_code_not_null NOT NULL tax_code
+credit_notes credit_notes_tax_label_not_null NOT NULL tax_label
+credit_notes credit_notes_tax_lines_check CHECK ((jsonb_typeof(tax_lines) = 'array'::text))
+credit_notes credit_notes_tax_lines_not_null NOT NULL tax_lines
+credit_notes credit_notes_tax_minor_check CHECK ((tax_minor >= 0))
+credit_notes credit_notes_tax_minor_not_null NOT NULL tax_minor
+credit_notes credit_notes_tax_rate_bps_not_null NOT NULL tax_rate_bps
+credit_notes credit_notes_team_id_not_null NOT NULL team_id
+credit_notes credit_notes_total CHECK (((total_minor = (subtotal_minor + tax_minor)) AND (total_minor = (forgiven_minor + balance_minor))))
+credit_notes credit_notes_total_minor_check CHECK ((total_minor > 0))
+credit_notes credit_notes_total_minor_not_null NOT NULL total_minor
+email_verifications email_verifications_created_at_not_null NOT NULL created_at
+email_verifications email_verifications_email_not_null NOT NULL email
+email_verifications email_verifications_expires_at_not_null NOT NULL expires_at
+email_verifications email_verifications_hash_key UNIQUE (token_hash)
+email_verifications email_verifications_id_not_null NOT NULL id
+email_verifications email_verifications_pkey PRIMARY KEY (id)
+email_verifications email_verifications_purpose_check CHECK ((purpose = ANY (ARRAY['register'::text, 'add'::text, 'change'::text, 'recover'::text])))
+email_verifications email_verifications_purpose_not_null NOT NULL purpose
+email_verifications email_verifications_token_hash_not_null NOT NULL token_hash
+email_verifications email_verifications_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+email_verifications email_verifications_user_id_not_null NOT NULL user_id
+feature_flags feature_flags_created_at_not_null NOT NULL created_at
+feature_flags feature_flags_description_check CHECK ((length(description) <= 300))
+feature_flags feature_flags_description_not_null NOT NULL description
+feature_flags feature_flags_enabled_not_null NOT NULL enabled
+feature_flags feature_flags_key_check CHECK ((key ~ '^[a-z][a-z0-9_.-]{1,59}$'::text))
+feature_flags feature_flags_key_not_null NOT NULL key
+feature_flags feature_flags_name_check CHECK ((length(name) <= 80))
+feature_flags feature_flags_name_not_null NOT NULL name
+feature_flags feature_flags_percent_check CHECK (((percent >= 0) AND (percent <= 100)))
+feature_flags feature_flags_percent_not_null NOT NULL percent
+feature_flags feature_flags_pkey PRIMARY KEY (key)
+feature_flags feature_flags_plan_ids_check CHECK ((cardinality(plan_ids) <= 100))
+feature_flags feature_flags_plan_ids_not_null NOT NULL plan_ids
+feature_flags feature_flags_targeted_not_null NOT NULL targeted
+feature_flags feature_flags_team_ids_check CHECK ((cardinality(team_ids) <= 100))
+feature_flags feature_flags_team_ids_not_null NOT NULL team_ids
+feature_flags feature_flags_updated_at_not_null NOT NULL updated_at
+feature_flags feature_flags_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+files files_content_type_not_null NOT NULL content_type
+files files_created_at_not_null NOT NULL created_at
+files files_id_not_null NOT NULL id
+files files_kind_check CHECK ((kind = ANY (ARRAY['avatar'::text, 'team_logo'::text])))
+files files_kind_not_null NOT NULL kind
+files files_one_owner CHECK (((owner_user_id IS NULL) <> (team_id IS NULL)))
+files files_owner_user_id_fkey FOREIGN KEY (owner_user_id) REFERENCES users(id)
+files files_pkey PRIMARY KEY (id)
+files files_size_bytes_check CHECK ((size_bytes > 0))
+files files_size_bytes_not_null NOT NULL size_bytes
+files files_storage_key_key UNIQUE (storage_key)
+files files_storage_key_not_null NOT NULL storage_key
+files files_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+invoice_items invoice_items_amount_minor_not_null NOT NULL amount_minor
+invoice_items invoice_items_check CHECK ((amount_minor = (quantity * unit_amount_minor)))
+invoice_items invoice_items_description_check CHECK (((btrim(description) <> ''::text) AND (char_length(description) <= 200)))
+invoice_items invoice_items_description_not_null NOT NULL description
+invoice_items invoice_items_id_not_null NOT NULL id
+invoice_items invoice_items_invoice_id_fkey FOREIGN KEY (invoice_id) REFERENCES invoices(id)
+invoice_items invoice_items_invoice_id_not_null NOT NULL invoice_id
+invoice_items invoice_items_pkey PRIMARY KEY (id)
+invoice_items invoice_items_position_key UNIQUE (invoice_id, "position")
+invoice_items invoice_items_position_not_null NOT NULL "position"
+invoice_items invoice_items_quantity_check CHECK ((quantity > 0))
+invoice_items invoice_items_quantity_not_null NOT NULL quantity
+invoice_items invoice_items_unit_amount_minor_check CHECK ((unit_amount_minor >= 0))
+invoice_items invoice_items_unit_amount_minor_not_null NOT NULL unit_amount_minor
+invoice_sequences invoice_sequences_last_number_check CHECK ((last_number > 0))
+invoice_sequences invoice_sequences_last_number_not_null NOT NULL last_number
+invoice_sequences invoice_sequences_pkey PRIMARY KEY (year)
+invoice_sequences invoice_sequences_year_not_null NOT NULL year
+invoices invoices_billed_from_not_null NOT NULL billed_from
+invoices invoices_billed_to_not_null NOT NULL billed_to
+invoices invoices_converted_minor_not_null NOT NULL converted_minor
+invoices invoices_created_at_not_null NOT NULL created_at
+invoices invoices_created_by_fkey FOREIGN KEY (created_by) REFERENCES users(id)
+invoices invoices_credited_minor_not_null NOT NULL credited_minor
+invoices invoices_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+invoices invoices_currency_not_null NOT NULL currency
+invoices invoices_discount_label_not_null NOT NULL discount_label
+invoices invoices_discount_minor_not_null NOT NULL discount_minor
+invoices invoices_id_not_null NOT NULL id
+invoices invoices_id_team_key UNIQUE (id, team_id)
+invoices invoices_issued CHECK (
+CASE status
+    WHEN 'draft'::text THEN ((number IS NULL) AND (issued_at IS NULL))
+    WHEN 'cancelled'::text THEN true
+    ELSE ((number IS NOT NULL) AND (issued_at IS NOT NULL))
+END)
+invoices invoices_money CHECK (((refunded_minor >= 0) AND (converted_minor >= 0) AND (credited_minor >= 0) AND ((refunded_minor + converted_minor) <= paid_minor) AND ((paid_minor + credited_minor) <= total_minor)))
+invoices invoices_notes_not_null NOT NULL notes
+invoices invoices_number_key UNIQUE (number)
+invoices invoices_paid_minor_not_null NOT NULL paid_minor
+invoices invoices_pkey PRIMARY KEY (id)
+invoices invoices_place_of_supply_not_null NOT NULL place_of_supply
+invoices invoices_refunded_minor_not_null NOT NULL refunded_minor
+invoices invoices_status_check CHECK ((status = ANY (ARRAY['draft'::text, 'pending'::text, 'partially_paid'::text, 'paid'::text, 'refunded'::text, 'cancelled'::text])))
+invoices invoices_status_not_null NOT NULL status
+invoices invoices_subscription FOREIGN KEY (subscription_id, team_id) REFERENCES subscriptions(id, team_id)
+invoices invoices_subtotal_minor_check CHECK ((subtotal_minor >= 0))
+invoices invoices_subtotal_minor_not_null NOT NULL subtotal_minor
+invoices invoices_tax_code_not_null NOT NULL tax_code
+invoices invoices_tax_label_not_null NOT NULL tax_label
+invoices invoices_tax_lines_check CHECK ((jsonb_typeof(tax_lines) = 'array'::text))
+invoices invoices_tax_lines_not_null NOT NULL tax_lines
+invoices invoices_tax_minor_check CHECK ((tax_minor >= 0))
+invoices invoices_tax_minor_not_null NOT NULL tax_minor
+invoices invoices_tax_note_not_null NOT NULL tax_note
+invoices invoices_tax_rate_bps_check CHECK (((tax_rate_bps >= 0) AND (tax_rate_bps <= 10000)))
+invoices invoices_tax_rate_bps_not_null NOT NULL tax_rate_bps
+invoices invoices_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+invoices invoices_team_id_not_null NOT NULL team_id
+invoices invoices_total CHECK (((discount_minor >= 0) AND (discount_minor <= subtotal_minor) AND (total_minor = ((subtotal_minor - discount_minor) + tax_minor))))
+invoices invoices_total_minor_check CHECK ((total_minor >= 0))
+invoices invoices_total_minor_not_null NOT NULL total_minor
+invoices invoices_updated_at_not_null NOT NULL updated_at
+languages languages_code_check CHECK ((code ~ '^[a-z]{2,3}(-[A-Z]{2})?$'::text))
+languages languages_code_not_null NOT NULL code
+languages languages_created_at_not_null NOT NULL created_at
+languages languages_enabled_not_null NOT NULL enabled
+languages languages_english_stays CHECK (((code <> 'en'::text) OR enabled))
+languages languages_name_check CHECK (((name <> ''::text) AND (length(name) <= 60)))
+languages languages_name_not_null NOT NULL name
+languages languages_native_name_check CHECK (((native_name <> ''::text) AND (length(native_name) <= 60)))
+languages languages_native_name_not_null NOT NULL native_name
+languages languages_pkey PRIMARY KEY (code)
+languages languages_updated_at_not_null NOT NULL updated_at
+login_history login_history_created_at_not_null NOT NULL created_at
+login_history login_history_id_not_null NOT NULL id
+login_history login_history_method_check CHECK ((method = ANY (ARRAY['password'::text, 'otp'::text, 'google'::text, 'microsoft'::text, 'apple'::text, 'passkey'::text])))
+login_history login_history_method_not_null NOT NULL method
+login_history login_history_pkey PRIMARY KEY (id)
+login_history login_history_success_not_null NOT NULL success
+login_history login_history_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+maintenance maintenance_enabled_not_null NOT NULL enabled
+maintenance maintenance_messages_check CHECK ((jsonb_typeof(messages) = 'object'::text))
+maintenance maintenance_messages_not_null NOT NULL messages
+maintenance maintenance_one_check CHECK (one)
+maintenance maintenance_one_not_null NOT NULL one
+maintenance maintenance_pkey PRIMARY KEY (one)
+maintenance maintenance_updated_at_not_null NOT NULL updated_at
+maintenance maintenance_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+mfa_recovery_codes mfa_recovery_codes_code_hash_not_null NOT NULL code_hash
+mfa_recovery_codes mfa_recovery_codes_created_at_not_null NOT NULL created_at
+mfa_recovery_codes mfa_recovery_codes_id_not_null NOT NULL id
+mfa_recovery_codes mfa_recovery_codes_pkey PRIMARY KEY (id)
+mfa_recovery_codes mfa_recovery_codes_user_code_key UNIQUE (user_id, code_hash)
+mfa_recovery_codes mfa_recovery_codes_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+mfa_recovery_codes mfa_recovery_codes_user_id_not_null NOT NULL user_id
+notification_deliveries notification_deliveries_attempts_not_null NOT NULL attempts
+notification_deliveries notification_deliveries_channel_check CHECK ((channel = ANY (ARRAY['email'::text, 'sms'::text, 'push'::text])))
+notification_deliveries notification_deliveries_channel_not_null NOT NULL channel
+notification_deliveries notification_deliveries_created_at_not_null NOT NULL created_at
+notification_deliveries notification_deliveries_destination_not_null NOT NULL destination
+notification_deliveries notification_deliveries_event_type_not_null NOT NULL event_type
+notification_deliveries notification_deliveries_id_not_null NOT NULL id
+notification_deliveries notification_deliveries_next_attempt_at_not_null NOT NULL next_attempt_at
+notification_deliveries notification_deliveries_notification_id_fkey FOREIGN KEY (notification_id) REFERENCES notifications(id) ON DELETE SET NULL
+notification_deliveries notification_deliveries_pkey PRIMARY KEY (id)
+notification_deliveries notification_deliveries_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'sending'::text, 'sent'::text, 'failed'::text, 'skipped'::text])))
+notification_deliveries notification_deliveries_status_not_null NOT NULL status
+notification_deliveries notification_deliveries_updated_at_not_null NOT NULL updated_at
+notification_deliveries notification_deliveries_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+notification_preferences notification_preferences_category_check CHECK ((category ~ '^[a-z_]+$'::text))
+notification_preferences notification_preferences_category_not_null NOT NULL category
+notification_preferences notification_preferences_channel_check CHECK ((channel = ANY (ARRAY['in_app'::text, 'email'::text, 'sms'::text, 'push'::text])))
+notification_preferences notification_preferences_channel_not_null NOT NULL channel
+notification_preferences notification_preferences_enabled_not_null NOT NULL enabled
+notification_preferences notification_preferences_pkey PRIMARY KEY (user_id, category, channel)
+notification_preferences notification_preferences_updated_at_not_null NOT NULL updated_at
+notification_preferences notification_preferences_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+notification_preferences notification_preferences_user_id_not_null NOT NULL user_id
+notification_templates notification_templates_body_check CHECK ((btrim(body) <> ''::text))
+notification_templates notification_templates_body_not_null NOT NULL body
+notification_templates notification_templates_channel_check CHECK ((channel = ANY (ARRAY['in_app'::text, 'email'::text, 'sms'::text])))
+notification_templates notification_templates_channel_not_null NOT NULL channel
+notification_templates notification_templates_event_type_not_null NOT NULL event_type
+notification_templates notification_templates_locale_not_null NOT NULL locale
+notification_templates notification_templates_pkey PRIMARY KEY (event_type, channel, locale)
+notification_templates notification_templates_subject_not_null NOT NULL subject
+notification_templates notification_templates_updated_at_not_null NOT NULL updated_at
+notification_templates notification_templates_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES users(id)
+notifications notifications_body_not_null NOT NULL body
+notifications notifications_category_check CHECK ((category ~ '^[a-z_]+$'::text))
+notifications notifications_category_not_null NOT NULL category
+notifications notifications_created_at_not_null NOT NULL created_at
+notifications notifications_event_type_not_null NOT NULL event_type
+notifications notifications_id_not_null NOT NULL id
+notifications notifications_link_check CHECK (((link ~~ '/%'::text) AND (link !~~ '//%'::text)))
+notifications notifications_pkey PRIMARY KEY (id)
+notifications notifications_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+notifications notifications_title_not_null NOT NULL title
+notifications notifications_updated_at_not_null NOT NULL updated_at
+notifications notifications_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+notifications notifications_user_id_not_null NOT NULL user_id
+onboarding_dismissals onboarding_dismissals_dismissed_at_not_null NOT NULL dismissed_at
+onboarding_dismissals onboarding_dismissals_once UNIQUE NULLS NOT DISTINCT (user_id, team_id)
+onboarding_dismissals onboarding_dismissals_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+onboarding_dismissals onboarding_dismissals_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+onboarding_dismissals onboarding_dismissals_user_id_not_null NOT NULL user_id
+otp_verifications otp_verifications_attempts_not_null NOT NULL attempts
+otp_verifications otp_verifications_created_at_not_null NOT NULL created_at
+otp_verifications otp_verifications_expires_at_not_null NOT NULL expires_at
+otp_verifications otp_verifications_id_not_null NOT NULL id
+otp_verifications otp_verifications_phone_not_null NOT NULL phone
+otp_verifications otp_verifications_pkey PRIMARY KEY (id)
+otp_verifications otp_verifications_purpose_check CHECK ((purpose = ANY (ARRAY['sign_in'::text, 'change_phone'::text])))
+otp_verifications otp_verifications_purpose_not_null NOT NULL purpose
+otp_verifications otp_verifications_status_check CHECK ((status = ANY (ARRAY['sent'::text, 'verified'::text, 'locked'::text])))
+otp_verifications otp_verifications_status_not_null NOT NULL status
+otp_verifications otp_verifications_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+password_resets password_resets_created_at_not_null NOT NULL created_at
+password_resets password_resets_expires_at_not_null NOT NULL expires_at
+password_resets password_resets_hash_key UNIQUE (token_hash)
+password_resets password_resets_id_not_null NOT NULL id
+password_resets password_resets_pkey PRIMARY KEY (id)
+password_resets password_resets_token_hash_not_null NOT NULL token_hash
+password_resets password_resets_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+password_resets password_resets_user_id_not_null NOT NULL user_id
+payment_methods payment_methods_contact_not_null NOT NULL contact
+payment_methods payment_methods_created_at_not_null NOT NULL created_at
+payment_methods payment_methods_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+payment_methods payment_methods_currency_not_null NOT NULL currency
+payment_methods payment_methods_customer_id_not_null NOT NULL customer_id
+payment_methods payment_methods_expires_at_not_null NOT NULL expires_at
+payment_methods payment_methods_id_not_null NOT NULL id
+payment_methods payment_methods_label_not_null NOT NULL label
+payment_methods payment_methods_link_key UNIQUE (provider, link_id)
+payment_methods payment_methods_max_amount_minor_check CHECK ((max_amount_minor > 0))
+payment_methods payment_methods_max_amount_minor_not_null NOT NULL max_amount_minor
+payment_methods payment_methods_note_not_null NOT NULL note
+payment_methods payment_methods_payer_email_not_null NOT NULL payer_email
+payment_methods payment_methods_payer_name_not_null NOT NULL payer_name
+payment_methods payment_methods_pkey PRIMARY KEY (id)
+payment_methods payment_methods_proof_payment_id_not_null NOT NULL proof_payment_id
+payment_methods payment_methods_proof_returned_not_null NOT NULL proof_returned
+payment_methods payment_methods_provider_not_null NOT NULL provider
+payment_methods payment_methods_started_by_fkey FOREIGN KEY (started_by) REFERENCES users(id)
+payment_methods payment_methods_status_check CHECK ((status = ANY (ARRAY['creating'::text, 'pending'::text, 'active'::text, 'removing'::text, 'failed'::text, 'removed'::text])))
+payment_methods payment_methods_status_not_null NOT NULL status
+payment_methods payment_methods_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+payment_methods payment_methods_team_id_not_null NOT NULL team_id
+payment_methods payment_methods_token_id_not_null NOT NULL token_id
+payment_methods payment_methods_updated_at_not_null NOT NULL updated_at
+payment_methods payment_methods_url_not_null NOT NULL url
+payments payments_amount_minor_check CHECK ((amount_minor > 0))
+payments payments_amount_minor_not_null NOT NULL amount_minor
+payments payments_cancel_reason_not_null NOT NULL cancel_reason
+payments payments_created_at_not_null NOT NULL created_at
+payments payments_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+payments payments_currency_not_null NOT NULL currency
+payments payments_id_not_null NOT NULL id
+payments payments_idempotency_key UNIQUE (idempotency_key)
+payments payments_idempotency_key_not_null NOT NULL idempotency_key
+payments payments_invoice FOREIGN KEY (invoice_id, team_id) REFERENCES invoices(id, team_id)
+payments payments_invoice_id_not_null NOT NULL invoice_id
+payments payments_kind_check CHECK ((kind = ANY (ARRAY['payment'::text, 'refund'::text])))
+payments payments_kind_not_null NOT NULL kind
+payments payments_notes_not_null NOT NULL notes
+payments payments_paid_on_not_null NOT NULL paid_on
+payments payments_pkey PRIMARY KEY (id)
+payments payments_provider_data_not_null NOT NULL provider_data
+payments payments_provider_not_null NOT NULL provider
+payments payments_recorded_by_fkey FOREIGN KEY (recorded_by) REFERENCES users(id)
+payments payments_reference_not_null NOT NULL reference
+payments payments_refund CHECK (((kind = 'refund'::text) = (refunds_payment_id IS NOT NULL)))
+payments payments_refunds_payment_id_fkey FOREIGN KEY (refunds_payment_id) REFERENCES payments(id)
+payments payments_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'paid'::text, 'failed'::text, 'refunded'::text, 'cancelled'::text])))
+payments payments_status_not_null NOT NULL status
+payments payments_team_id_not_null NOT NULL team_id
+payments payments_updated_at_not_null NOT NULL updated_at
+permissions permissions_action_check CHECK ((action ~ '^[a-z_]+$'::text))
+permissions permissions_action_not_null NOT NULL action
+permissions permissions_id_not_null NOT NULL id
+permissions permissions_id_scope_key UNIQUE (id, scope)
+permissions permissions_identity_key UNIQUE (module, resource, action, scope)
+permissions permissions_label_not_null NOT NULL label
+permissions permissions_module_check CHECK ((module ~ '^[a-z_]+$'::text))
+permissions permissions_module_not_null NOT NULL module
+permissions permissions_pkey PRIMARY KEY (id)
+permissions permissions_resource_check CHECK ((resource ~ '^[a-z_]+$'::text))
+permissions permissions_resource_not_null NOT NULL resource
+permissions permissions_scope_check CHECK ((scope = ANY (ARRAY['platform'::text, 'team'::text, 'own'::text])))
+permissions permissions_scope_not_null NOT NULL scope
+plans plans_code_check CHECK (((code ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text) AND (char_length(code) <= 40)))
+plans plans_code_key UNIQUE (code)
+plans plans_code_not_null NOT NULL code
+plans plans_created_at_not_null NOT NULL created_at
+plans plans_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+plans plans_currency_not_null NOT NULL currency
+plans plans_description_not_null NOT NULL description
+plans plans_features_check CHECK ((jsonb_typeof(features) = 'array'::text))
+plans plans_features_not_null NOT NULL features
+plans plans_id_not_null NOT NULL id
+plans plans_interval_check CHECK (("interval" = ANY (ARRAY['month'::text, 'year'::text, 'once'::text])))
+plans plans_interval_not_null NOT NULL "interval"
+plans plans_is_active_not_null NOT NULL is_active
+plans plans_limits_check CHECK ((jsonb_typeof(limits) = 'object'::text))
+plans plans_limits_not_null NOT NULL limits
+plans plans_name_check CHECK (((btrim(name) <> ''::text) AND (char_length(name) <= 60)))
+plans plans_name_not_null NOT NULL name
+plans plans_pkey PRIMARY KEY (id)
+plans plans_price_minor_check CHECK ((price_minor >= 0))
+plans plans_price_minor_not_null NOT NULL price_minor
+plans plans_trial CHECK (((trial_days = 0) OR ((price_minor > 0) AND ("interval" <> 'once'::text))))
+plans plans_trial_days_check CHECK (((trial_days >= 0) AND (trial_days <= 365)))
+plans plans_trial_days_not_null NOT NULL trial_days
+plans plans_updated_at_not_null NOT NULL updated_at
+push_subscriptions push_subscriptions_created_at_not_null NOT NULL created_at
+push_subscriptions push_subscriptions_device_check CHECK ((length(device) <= 200))
+push_subscriptions push_subscriptions_device_not_null NOT NULL device
+push_subscriptions push_subscriptions_endpoint_hash_not_null NOT NULL endpoint_hash
+push_subscriptions push_subscriptions_endpoint_key UNIQUE (endpoint_hash)
+push_subscriptions push_subscriptions_id_not_null NOT NULL id
+push_subscriptions push_subscriptions_pkey PRIMARY KEY (id)
+push_subscriptions push_subscriptions_session_id_fkey FOREIGN KEY (session_id) REFERENCES user_sessions(id) ON DELETE SET NULL
+push_subscriptions push_subscriptions_subscription_not_null NOT NULL subscription
+push_subscriptions push_subscriptions_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+push_subscriptions push_subscriptions_user_id_not_null NOT NULL user_id
+refresh_tokens refresh_tokens_created_at_not_null NOT NULL created_at
+refresh_tokens refresh_tokens_expires_at_not_null NOT NULL expires_at
+refresh_tokens refresh_tokens_hash_key UNIQUE (token_hash)
+refresh_tokens refresh_tokens_id_not_null NOT NULL id
+refresh_tokens refresh_tokens_pkey PRIMARY KEY (id)
+refresh_tokens refresh_tokens_previous_id_fkey FOREIGN KEY (previous_id) REFERENCES refresh_tokens(id) ON DELETE CASCADE
+refresh_tokens refresh_tokens_session_id_fkey FOREIGN KEY (session_id) REFERENCES user_sessions(id) ON DELETE CASCADE
+refresh_tokens refresh_tokens_session_id_not_null NOT NULL session_id
+refresh_tokens refresh_tokens_token_hash_not_null NOT NULL token_hash
+role_announcements role_announcements_after_id_not_null NOT NULL after_id
+role_announcements role_announcements_created_at_not_null NOT NULL created_at
+role_announcements role_announcements_editor_id_fkey FOREIGN KEY (editor_id) REFERENCES users(id) ON DELETE SET NULL
+role_announcements role_announcements_pkey PRIMARY KEY (role_id)
+role_announcements role_announcements_role_id_fkey FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE
+role_announcements role_announcements_role_id_not_null NOT NULL role_id
+role_permissions role_permissions_permission_id_not_null NOT NULL permission_id
+role_permissions role_permissions_permission_id_permission_scope_fkey FOREIGN KEY (permission_id, permission_scope) REFERENCES permissions(id, scope) ON DELETE CASCADE
+role_permissions role_permissions_permission_scope_not_null NOT NULL permission_scope
+role_permissions role_permissions_pkey PRIMARY KEY (role_id, permission_id)
+role_permissions role_permissions_role_id_not_null NOT NULL role_id
+role_permissions role_permissions_role_id_role_scope_fkey FOREIGN KEY (role_id, role_scope) REFERENCES roles(id, scope) ON DELETE CASCADE
+role_permissions role_permissions_role_scope_not_null NOT NULL role_scope
+role_permissions role_permissions_scopes_match CHECK ((((role_scope = 'team'::text) AND (permission_scope = 'team'::text)) OR ((role_scope = 'platform'::text) AND (permission_scope = ANY (ARRAY['platform'::text, 'own'::text])))))
+roles roles_created_at_not_null NOT NULL created_at
+roles roles_description_not_null NOT NULL description
+roles roles_id_not_null NOT NULL id
+roles roles_id_scope_key UNIQUE (id, scope)
+roles roles_is_locked_not_null NOT NULL is_locked
+roles roles_is_system_not_null NOT NULL is_system
+roles roles_key_key UNIQUE (key)
+roles roles_name_check CHECK (((btrim(name) <> ''::text) AND (char_length(name) <= 40)))
+roles roles_name_not_null NOT NULL name
+roles roles_only_team_roles_belong_to_a_team CHECK (((scope = 'team'::text) OR (team_id IS NULL)))
+roles roles_pkey PRIMARY KEY (id)
+roles roles_scope_check CHECK ((scope = ANY (ARRAY['platform'::text, 'team'::text])))
+roles roles_scope_not_null NOT NULL scope
+roles roles_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+roles roles_updated_at_not_null NOT NULL updated_at
+subscriptions subscriptions_coupon_code_not_null NOT NULL coupon_code
+subscriptions subscriptions_coupon_id_fkey FOREIGN KEY (coupon_id) REFERENCES coupons(id)
+subscriptions subscriptions_created_at_not_null NOT NULL created_at
+subscriptions subscriptions_created_by_fkey FOREIGN KEY (created_by) REFERENCES users(id)
+subscriptions subscriptions_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+subscriptions subscriptions_currency_not_null NOT NULL currency
+subscriptions subscriptions_discount_bps_check CHECK (((discount_bps >= 1) AND (discount_bps <= 10000)))
+subscriptions subscriptions_discount_left_check CHECK ((discount_left >= 0))
+subscriptions subscriptions_discount_minor_check CHECK ((discount_minor > 0))
+subscriptions subscriptions_id_not_null NOT NULL id
+subscriptions subscriptions_id_team_key UNIQUE (id, team_id)
+subscriptions subscriptions_interval_check CHECK (("interval" = ANY (ARRAY['month'::text, 'year'::text, 'once'::text])))
+subscriptions subscriptions_interval_not_null NOT NULL "interval"
+subscriptions subscriptions_period CHECK (((("interval" = 'once'::text) AND (period_end IS NULL)) OR (("interval" <> 'once'::text) AND (period_end > period_start))))
+subscriptions subscriptions_period_start_not_null NOT NULL period_start
+subscriptions subscriptions_pkey PRIMARY KEY (id)
+subscriptions subscriptions_plan_id_fkey FOREIGN KEY (plan_id) REFERENCES plans(id)
+subscriptions subscriptions_plan_id_not_null NOT NULL plan_id
+subscriptions subscriptions_price_minor_check CHECK ((price_minor >= 0))
+subscriptions subscriptions_price_minor_not_null NOT NULL price_minor
+subscriptions subscriptions_started_on_not_null NOT NULL started_on
+subscriptions subscriptions_status_check CHECK ((status = ANY (ARRAY['active'::text, 'cancelled'::text])))
+subscriptions subscriptions_status_not_null NOT NULL status
+subscriptions subscriptions_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+subscriptions subscriptions_team_id_not_null NOT NULL team_id
+subscriptions subscriptions_updated_at_not_null NOT NULL updated_at
+system_settings system_settings_key_not_null NOT NULL key
+system_settings system_settings_pkey PRIMARY KEY (key)
+system_settings system_settings_updated_at_not_null NOT NULL updated_at
+system_settings system_settings_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES users(id)
+system_settings system_settings_value_not_null NOT NULL value
+team_api_requests team_api_requests_month_not_null NOT NULL month
+team_api_requests team_api_requests_pkey PRIMARY KEY (team_id, month)
+team_api_requests team_api_requests_requests_check CHECK ((requests >= 0))
+team_api_requests team_api_requests_requests_not_null NOT NULL requests
+team_api_requests team_api_requests_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+team_api_requests team_api_requests_team_id_not_null NOT NULL team_id
+team_billing_details team_billing_details_address_check CHECK ((char_length(address) <= 300))
+team_billing_details team_billing_details_address_not_null NOT NULL address
+team_billing_details team_billing_details_country_check CHECK ((country ~ '^([A-Z]{2})?$'::text))
+team_billing_details team_billing_details_country_not_null NOT NULL country
+team_billing_details team_billing_details_legal_name_check CHECK ((char_length(legal_name) <= 100))
+team_billing_details team_billing_details_legal_name_not_null NOT NULL legal_name
+team_billing_details team_billing_details_pkey PRIMARY KEY (team_id)
+team_billing_details team_billing_details_state_code_check CHECK ((state_code ~ '^([0-9]{2})?$'::text))
+team_billing_details team_billing_details_state_code_not_null NOT NULL state_code
+team_billing_details team_billing_details_tax_id_check CHECK ((char_length(tax_id) <= 30))
+team_billing_details team_billing_details_tax_id_not_null NOT NULL tax_id
+team_billing_details team_billing_details_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+team_billing_details team_billing_details_team_id_not_null NOT NULL team_id
+team_billing_details team_billing_details_updated_at_not_null NOT NULL updated_at
+team_billing_details team_billing_details_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES users(id)
+team_invitations team_invitations_created_at_not_null NOT NULL created_at
+team_invitations team_invitations_email_check CHECK (((email = lower(email)) AND (email <> ''::text)))
+team_invitations team_invitations_email_not_null NOT NULL email
+team_invitations team_invitations_expires_at_not_null NOT NULL expires_at
+team_invitations team_invitations_id_not_null NOT NULL id
+team_invitations team_invitations_invited_by_fkey FOREIGN KEY (invited_by) REFERENCES users(id) ON DELETE SET NULL
+team_invitations team_invitations_last_sent_at_not_null NOT NULL last_sent_at
+team_invitations team_invitations_pending_has_role CHECK (((status <> 'pending'::text) OR (role_id IS NOT NULL)))
+team_invitations team_invitations_pkey PRIMARY KEY (id)
+team_invitations team_invitations_role_id_role_scope_fkey FOREIGN KEY (role_id, role_scope) REFERENCES roles(id, scope) ON DELETE SET NULL (role_id)
+team_invitations team_invitations_role_scope_check CHECK ((role_scope = 'team'::text))
+team_invitations team_invitations_role_scope_not_null NOT NULL role_scope
+team_invitations team_invitations_sent_count_check CHECK ((sent_count > 0))
+team_invitations team_invitations_sent_count_not_null NOT NULL sent_count
+team_invitations team_invitations_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'accepted'::text, 'rejected'::text, 'cancelled'::text])))
+team_invitations team_invitations_status_not_null NOT NULL status
+team_invitations team_invitations_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+team_invitations team_invitations_team_id_not_null NOT NULL team_id
+team_invitations team_invitations_token_hash_not_null NOT NULL token_hash
+team_invitations team_invitations_token_key UNIQUE (token_hash)
+team_invitations team_invitations_updated_at_not_null NOT NULL updated_at
+team_member_roles team_member_roles_assigned_at_not_null NOT NULL assigned_at
+team_member_roles team_member_roles_assigned_by_fkey FOREIGN KEY (assigned_by) REFERENCES users(id)
+team_member_roles team_member_roles_member_id_not_null NOT NULL member_id
+team_member_roles team_member_roles_member_id_team_id_fkey FOREIGN KEY (member_id, team_id) REFERENCES team_members(id, team_id) ON DELETE CASCADE
+team_member_roles team_member_roles_pkey PRIMARY KEY (member_id)
+team_member_roles team_member_roles_role_id_not_null NOT NULL role_id
+team_member_roles team_member_roles_role_id_role_scope_fkey FOREIGN KEY (role_id, role_scope) REFERENCES roles(id, scope)
+team_member_roles team_member_roles_role_scope_check CHECK ((role_scope = 'team'::text))
+team_member_roles team_member_roles_role_scope_not_null NOT NULL role_scope
+team_member_roles team_member_roles_team_id_not_null NOT NULL team_id
+team_members team_members_added_by_fkey FOREIGN KEY (added_by) REFERENCES users(id)
+team_members team_members_created_at_not_null NOT NULL created_at
+team_members team_members_id_not_null NOT NULL id
+team_members team_members_id_team_key UNIQUE (id, team_id)
+team_members team_members_joined_at_not_null NOT NULL joined_at
+team_members team_members_pkey PRIMARY KEY (id)
+team_members team_members_status_check CHECK ((status = ANY (ARRAY['active'::text, 'suspended'::text, 'removed'::text])))
+team_members team_members_status_not_null NOT NULL status
+team_members team_members_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+team_members team_members_team_id_not_null NOT NULL team_id
+team_members team_members_team_user_key UNIQUE (team_id, user_id)
+team_members team_members_updated_at_not_null NOT NULL updated_at
+team_members team_members_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id)
+team_members team_members_user_id_not_null NOT NULL user_id
+teams teams_created_at_not_null NOT NULL created_at
+teams teams_id_not_null NOT NULL id
+teams teams_is_personal_not_null NOT NULL is_personal
+teams teams_logo_file_id_fkey FOREIGN KEY (logo_file_id) REFERENCES files(id) ON DELETE SET NULL
+teams teams_name_check CHECK (((btrim(name) <> ''::text) AND (char_length(name) <= 80)))
+teams teams_name_not_null NOT NULL name
+teams teams_owner_user_id_fkey FOREIGN KEY (owner_user_id) REFERENCES users(id)
+teams teams_owner_user_id_not_null NOT NULL owner_user_id
+teams teams_pkey PRIMARY KEY (id)
+teams teams_settings_check CHECK ((jsonb_typeof(settings) = 'object'::text))
+teams teams_settings_not_null NOT NULL settings
+teams teams_slug_check CHECK (((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text) AND (char_length(slug) <= 80)))
+teams teams_slug_not_null NOT NULL slug
+teams teams_updated_at_not_null NOT NULL updated_at
+translations translations_key_check CHECK (((key <> ''::text) AND (length(key) <= 600)))
+translations translations_key_not_null NOT NULL key
+translations translations_language_fkey FOREIGN KEY (language) REFERENCES languages(code)
+translations translations_language_not_null NOT NULL language
+translations translations_pkey PRIMARY KEY (platform, language, key)
+translations translations_platform_check CHECK ((platform = ANY (ARRAY['web'::text, 'mobile'::text, 'server'::text])))
+translations translations_platform_not_null NOT NULL platform
+translations translations_updated_at_not_null NOT NULL updated_at
+translations translations_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+translations translations_value_check CHECK (((value <> ''::text) AND (length(value) <= 2000)))
+translations translations_value_not_null NOT NULL value
+user_credentials user_credentials_changed_at_not_null NOT NULL changed_at
+user_credentials user_credentials_created_at_not_null NOT NULL created_at
+user_credentials user_credentials_password_hash_not_null NOT NULL password_hash
+user_credentials user_credentials_pkey PRIMARY KEY (user_id)
+user_credentials user_credentials_updated_at_not_null NOT NULL updated_at
+user_credentials user_credentials_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+user_credentials user_credentials_user_id_not_null NOT NULL user_id
+user_identities user_identities_created_at_not_null NOT NULL created_at
+user_identities user_identities_email_verified_not_null NOT NULL email_verified
+user_identities user_identities_id_not_null NOT NULL id
+user_identities user_identities_issuer_not_null NOT NULL issuer
+user_identities user_identities_pkey PRIMARY KEY (id)
+user_identities user_identities_provider_check CHECK ((provider = ANY (ARRAY['google'::text, 'microsoft'::text, 'apple'::text])))
+user_identities user_identities_provider_not_null NOT NULL provider
+user_identities user_identities_subject_key UNIQUE (issuer, subject)
+user_identities user_identities_subject_not_null NOT NULL subject
+user_identities user_identities_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+user_identities user_identities_user_id_not_null NOT NULL user_id
+user_identities user_identities_user_provider_key UNIQUE (user_id, provider)
+user_invitations user_invitations_created_at_not_null NOT NULL created_at
+user_invitations user_invitations_expires_at_not_null NOT NULL expires_at
+user_invitations user_invitations_hash_key UNIQUE (token_hash)
+user_invitations user_invitations_id_not_null NOT NULL id
+user_invitations user_invitations_invited_by_fkey FOREIGN KEY (invited_by) REFERENCES users(id)
+user_invitations user_invitations_one_end CHECK (((accepted_at IS NULL) OR (revoked_at IS NULL)))
+user_invitations user_invitations_pkey PRIMARY KEY (id)
+user_invitations user_invitations_token_hash_not_null NOT NULL token_hash
+user_invitations user_invitations_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+user_invitations user_invitations_user_id_not_null NOT NULL user_id
+user_passkeys user_passkeys_created_at_not_null NOT NULL created_at
+user_passkeys user_passkeys_credential_id_check CHECK (((length(credential_id) >= 1) AND (length(credential_id) <= 1023)))
+user_passkeys user_passkeys_credential_id_not_null NOT NULL credential_id
+user_passkeys user_passkeys_credential_key UNIQUE (credential_id)
+user_passkeys user_passkeys_credential_not_null NOT NULL credential
+user_passkeys user_passkeys_id_not_null NOT NULL id
+user_passkeys user_passkeys_name_check CHECK (((btrim(name) <> ''::text) AND (char_length(name) <= 60)))
+user_passkeys user_passkeys_name_not_null NOT NULL name
+user_passkeys user_passkeys_pkey PRIMARY KEY (id)
+user_passkeys user_passkeys_synced_not_null NOT NULL synced
+user_passkeys user_passkeys_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+user_passkeys user_passkeys_user_id_not_null NOT NULL user_id
+user_profiles user_profiles_avatar_file_id_fkey FOREIGN KEY (avatar_file_id) REFERENCES files(id) ON DELETE SET NULL
+user_profiles user_profiles_country_check CHECK (((country IS NULL) OR (country ~ '^[A-Z]{2}$'::text)))
+user_profiles user_profiles_created_at_not_null NOT NULL created_at
+user_profiles user_profiles_custom_fields_check CHECK ((jsonb_typeof(custom_fields) = 'object'::text))
+user_profiles user_profiles_custom_fields_not_null NOT NULL custom_fields
+user_profiles user_profiles_display_name_check CHECK (((btrim(display_name) <> ''::text) AND (char_length(display_name) <= 80)))
+user_profiles user_profiles_display_name_not_null NOT NULL display_name
+user_profiles user_profiles_first_name_not_null NOT NULL first_name
+user_profiles user_profiles_language_not_null NOT NULL language
+user_profiles user_profiles_last_name_not_null NOT NULL last_name
+user_profiles user_profiles_pkey PRIMARY KEY (user_id)
+user_profiles user_profiles_timezone_not_null NOT NULL timezone
+user_profiles user_profiles_updated_at_not_null NOT NULL updated_at
+user_profiles user_profiles_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+user_profiles user_profiles_user_id_not_null NOT NULL user_id
+user_roles user_roles_assigned_at_not_null NOT NULL assigned_at
+user_roles user_roles_assigned_by_fkey FOREIGN KEY (assigned_by) REFERENCES users(id)
+user_roles user_roles_pkey PRIMARY KEY (user_id)
+user_roles user_roles_role_id_not_null NOT NULL role_id
+user_roles user_roles_role_id_role_scope_fkey FOREIGN KEY (role_id, role_scope) REFERENCES roles(id, scope)
+user_roles user_roles_role_scope_check CHECK ((role_scope = 'platform'::text))
+user_roles user_roles_role_scope_not_null NOT NULL role_scope
+user_roles user_roles_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+user_roles user_roles_user_id_not_null NOT NULL user_id
+user_security_settings user_security_settings_created_at_not_null NOT NULL created_at
+user_security_settings user_security_settings_pkey PRIMARY KEY (user_id)
+user_security_settings user_security_settings_totp_enabled_at_not_null NOT NULL totp_enabled_at
+user_security_settings user_security_settings_totp_last_step_not_null NOT NULL totp_last_step
+user_security_settings user_security_settings_totp_secret_encrypted_not_null NOT NULL totp_secret_encrypted
+user_security_settings user_security_settings_updated_at_not_null NOT NULL updated_at
+user_security_settings user_security_settings_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+user_security_settings user_security_settings_user_id_not_null NOT NULL user_id
+user_sessions user_sessions_active_team_id_fkey FOREIGN KEY (active_team_id) REFERENCES teams(id)
+user_sessions user_sessions_auth_method_check CHECK ((auth_method = ANY (ARRAY['password'::text, 'otp'::text, 'google'::text, 'microsoft'::text, 'apple'::text, 'support'::text, 'passkey'::text])))
+user_sessions user_sessions_auth_method_not_null NOT NULL auth_method
+user_sessions user_sessions_browser_not_null NOT NULL browser
+user_sessions user_sessions_created_at_not_null NOT NULL created_at
+user_sessions user_sessions_device_not_null NOT NULL device
+user_sessions user_sessions_expires_at_not_null NOT NULL expires_at
+user_sessions user_sessions_id_not_null NOT NULL id
+user_sessions user_sessions_impersonator_id_fkey FOREIGN KEY (impersonator_id) REFERENCES users(id) ON DELETE CASCADE
+user_sessions user_sessions_impersonator_session_id_fkey FOREIGN KEY (impersonator_session_id) REFERENCES user_sessions(id) ON DELETE CASCADE
+user_sessions user_sessions_last_active_at_not_null NOT NULL last_active_at
+user_sessions user_sessions_os_not_null NOT NULL os
+user_sessions user_sessions_pkey PRIMARY KEY (id)
+user_sessions user_sessions_remember_not_null NOT NULL remember
+user_sessions user_sessions_support_check CHECK ((((auth_method = 'support'::text) = (impersonator_id IS NOT NULL)) AND ((impersonator_id IS NULL) = (impersonator_session_id IS NULL))))
+user_sessions user_sessions_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+user_sessions user_sessions_user_id_not_null NOT NULL user_id
+users users_created_at_not_null NOT NULL created_at
+users users_email_format CHECK (((email IS NULL) OR ((email = btrim(email)) AND (email <> ''::text) AND (char_length(email) <= 254))))
+users users_erased_is_deleted CHECK (((erased_at IS NULL) OR (deleted_at IS NOT NULL)))
+users users_id_not_null NOT NULL id
+users users_phone_e164 CHECK (((phone IS NULL) OR (phone ~ '^\+[1-9][0-9]{6,14}$'::text)))
+users users_pkey PRIMARY KEY (id)
+users users_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'invited'::text, 'active'::text, 'suspended'::text, 'deactivated'::text])))
+users users_status_not_null NOT NULL status
+users users_updated_at_not_null NOT NULL updated_at
+webhook_deliveries webhook_deliveries_attempts_not_null NOT NULL attempts
+webhook_deliveries webhook_deliveries_created_at_not_null NOT NULL created_at
+webhook_deliveries webhook_deliveries_event_check CHECK ((event ~ '^[a-z_]+(\.[a-z_]+)+$'::text))
+webhook_deliveries webhook_deliveries_event_not_null NOT NULL event
+webhook_deliveries webhook_deliveries_id_not_null NOT NULL id
+webhook_deliveries webhook_deliveries_next_attempt_at_not_null NOT NULL next_attempt_at
+webhook_deliveries webhook_deliveries_payload_not_null NOT NULL payload
+webhook_deliveries webhook_deliveries_pkey PRIMARY KEY (id)
+webhook_deliveries webhook_deliveries_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'sending'::text, 'sent'::text, 'failed'::text, 'skipped'::text])))
+webhook_deliveries webhook_deliveries_status_not_null NOT NULL status
+webhook_deliveries webhook_deliveries_webhook_id_fkey FOREIGN KEY (webhook_id) REFERENCES webhooks(id) ON DELETE CASCADE
+webhook_deliveries webhook_deliveries_webhook_id_not_null NOT NULL webhook_id
+webhooks webhooks_created_at_not_null NOT NULL created_at
+webhooks webhooks_description_check CHECK ((length(description) <= 200))
+webhooks webhooks_description_not_null NOT NULL description
+webhooks webhooks_enabled_not_null NOT NULL enabled
+webhooks webhooks_events_check CHECK ((cardinality(events) > 0))
+webhooks webhooks_events_not_null NOT NULL events
+webhooks webhooks_id_not_null NOT NULL id
+webhooks webhooks_kept_by_fkey FOREIGN KEY (kept_by) REFERENCES users(id) ON DELETE CASCADE
+webhooks webhooks_kept_by_not_null NOT NULL kept_by
+webhooks webhooks_pkey PRIMARY KEY (id)
+webhooks webhooks_secret_not_null NOT NULL secret
+webhooks webhooks_team_id_fkey FOREIGN KEY (team_id) REFERENCES teams(id)
+webhooks webhooks_team_id_not_null NOT NULL team_id
+webhooks webhooks_updated_at_not_null NOT NULL updated_at
+webhooks webhooks_url_check CHECK ((length(url) <= 1000))
+webhooks webhooks_url_not_null NOT NULL url
+== indexes
+CREATE UNIQUE INDEX announcement_dismissals_pkey ON public.announcement_dismissals USING btree (announcement_id, user_id)
+CREATE INDEX announcement_dismissals_user_idx ON public.announcement_dismissals USING btree (user_id)
+CREATE INDEX announcements_current_idx ON public.announcements USING btree (starts_at DESC)
+CREATE UNIQUE INDEX announcements_pkey ON public.announcements USING btree (id)
+CREATE INDEX announcements_role_idx ON public.announcements USING btree (role_id)
+CREATE INDEX api_keys_created_by_idx ON public.api_keys USING btree (created_by)
+CREATE UNIQUE INDEX api_keys_pkey ON public.api_keys USING btree (id)
+CREATE UNIQUE INDEX api_keys_secret_key ON public.api_keys USING btree (secret_hash)
+CREATE INDEX api_keys_team_idx ON public.api_keys USING btree (team_id, created_at DESC)
+CREATE INDEX audit_logs_actor_idx ON public.audit_logs USING btree (actor_user_id, created_at DESC)
+CREATE INDEX audit_logs_category_idx ON public.audit_logs USING btree (category, created_at DESC)
+CREATE INDEX audit_logs_created_idx ON public.audit_logs USING btree (created_at DESC)
+CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)
+CREATE INDEX audit_logs_target_idx ON public.audit_logs USING btree (target_type, target_id)
+CREATE INDEX audit_logs_team_idx ON public.audit_logs USING btree (team_id, created_at DESC)
+CREATE INDEX checkouts_due_idx ON public.checkouts USING btree (check_at) WHERE ((status = ANY (ARRAY['creating'::text, 'open'::text, 'returning'::text])) OR cancel_wanted)
+CREATE INDEX checkouts_invoice_idx ON public.checkouts USING btree (invoice_id, created_at DESC)
+CREATE UNIQUE INDEX checkouts_link_key ON public.checkouts USING btree (provider, link_id)
+CREATE UNIQUE INDEX checkouts_money_key ON public.checkouts USING btree (provider, provider_payment_id)
+CREATE UNIQUE INDEX checkouts_one_open_key ON public.checkouts USING btree (invoice_id) WHERE (status = ANY (ARRAY['creating'::text, 'open'::text]))
+CREATE UNIQUE INDEX checkouts_pkey ON public.checkouts USING btree (id)
+CREATE INDEX checkouts_unapplied_idx ON public.checkouts USING btree (received_at) WHERE (status = ANY (ARRAY['unapplied'::text, 'returning'::text]))
+CREATE UNIQUE INDEX consents_once_key ON public.consents USING btree (user_id, document, version)
+CREATE UNIQUE INDEX consents_pkey ON public.consents USING btree (id)
+CREATE UNIQUE INDEX coupons_code_key ON public.coupons USING btree (code)
+CREATE UNIQUE INDEX coupons_pkey ON public.coupons USING btree (id)
+CREATE INDEX credit_applications_invoice_idx ON public.credit_applications USING btree (invoice_id)
+CREATE INDEX credit_applications_note_idx ON public.credit_applications USING btree (credit_note_id) WHERE (released_at IS NULL)
+CREATE UNIQUE INDEX credit_applications_pkey ON public.credit_applications USING btree (id)
+CREATE UNIQUE INDEX credit_note_sequences_pkey ON public.credit_note_sequences USING btree (year)
+CREATE UNIQUE INDEX credit_notes_id_team_key ON public.credit_notes USING btree (id, team_id)
+CREATE INDEX credit_notes_invoice_idx ON public.credit_notes USING btree (invoice_id)
+CREATE UNIQUE INDEX credit_notes_number_key ON public.credit_notes USING btree (number)
+CREATE UNIQUE INDEX credit_notes_pkey ON public.credit_notes USING btree (id)
+CREATE INDEX credit_notes_team_idx ON public.credit_notes USING btree (team_id, created_at)
+CREATE UNIQUE INDEX email_verifications_hash_key ON public.email_verifications USING btree (token_hash)
+CREATE UNIQUE INDEX email_verifications_one_open_key ON public.email_verifications USING btree (user_id, purpose) WHERE (used_at IS NULL)
+CREATE UNIQUE INDEX email_verifications_pkey ON public.email_verifications USING btree (id)
+CREATE UNIQUE INDEX feature_flags_pkey ON public.feature_flags USING btree (key)
+CREATE INDEX files_owner_idx ON public.files USING btree (owner_user_id)
+CREATE UNIQUE INDEX files_pkey ON public.files USING btree (id)
+CREATE UNIQUE INDEX files_storage_key_key ON public.files USING btree (storage_key)
+CREATE INDEX files_team_idx ON public.files USING btree (team_id)
+CREATE UNIQUE INDEX invoice_items_pkey ON public.invoice_items USING btree (id)
+CREATE UNIQUE INDEX invoice_items_position_key ON public.invoice_items USING btree (invoice_id, "position")
+CREATE UNIQUE INDEX invoice_sequences_pkey ON public.invoice_sequences USING btree (year)
+CREATE UNIQUE INDEX invoices_id_team_key ON public.invoices USING btree (id, team_id)
+CREATE UNIQUE INDEX invoices_number_key ON public.invoices USING btree (number)
+CREATE INDEX invoices_open_idx ON public.invoices USING btree (due_on) WHERE (status = ANY (ARRAY['pending'::text, 'partially_paid'::text]))
+CREATE UNIQUE INDEX invoices_period_key ON public.invoices USING btree (subscription_id, period_start) WHERE (subscription_id IS NOT NULL)
+CREATE UNIQUE INDEX invoices_pkey ON public.invoices USING btree (id)
+CREATE INDEX invoices_team_idx ON public.invoices USING btree (team_id, created_at DESC)
+CREATE UNIQUE INDEX languages_pkey ON public.languages USING btree (code)
+CREATE INDEX login_history_identifier_idx ON public.login_history USING btree (identifier_hash, created_at DESC)
+CREATE UNIQUE INDEX login_history_pkey ON public.login_history USING btree (id)
+CREATE INDEX login_history_success_idx ON public.login_history USING btree (created_at) WHERE success
+CREATE INDEX login_history_user_idx ON public.login_history USING btree (user_id, created_at DESC)
+CREATE UNIQUE INDEX maintenance_pkey ON public.maintenance USING btree (one)
+CREATE UNIQUE INDEX mfa_recovery_codes_pkey ON public.mfa_recovery_codes USING btree (id)
+CREATE UNIQUE INDEX mfa_recovery_codes_user_code_key ON public.mfa_recovery_codes USING btree (user_id, code_hash)
+CREATE INDEX notification_deliveries_due_idx ON public.notification_deliveries USING btree (next_attempt_at) WHERE (status = ANY (ARRAY['pending'::text, 'sending'::text]))
+CREATE INDEX notification_deliveries_notification_idx ON public.notification_deliveries USING btree (notification_id)
+CREATE UNIQUE INDEX notification_deliveries_pkey ON public.notification_deliveries USING btree (id)
+CREATE INDEX notification_deliveries_user_idx ON public.notification_deliveries USING btree (user_id, created_at DESC)
+CREATE UNIQUE INDEX notification_preferences_pkey ON public.notification_preferences USING btree (user_id, category, channel)
+CREATE UNIQUE INDEX notification_templates_pkey ON public.notification_templates USING btree (event_type, channel, locale)
+CREATE INDEX notifications_list_idx ON public.notifications USING btree (user_id, created_at DESC) WHERE (deleted_at IS NULL)
+CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)
+CREATE INDEX notifications_team_idx ON public.notifications USING btree (team_id)
+CREATE INDEX notifications_unread_idx ON public.notifications USING btree (user_id) WHERE ((read_at IS NULL) AND (archived_at IS NULL) AND (deleted_at IS NULL))
+CREATE UNIQUE INDEX onboarding_dismissals_once ON public.onboarding_dismissals USING btree (user_id, team_id) NULLS NOT DISTINCT
+CREATE INDEX otp_verifications_phone_idx ON public.otp_verifications USING btree (phone, created_at DESC)
+CREATE UNIQUE INDEX otp_verifications_pkey ON public.otp_verifications USING btree (id)
+CREATE INDEX otp_verifications_user_idx ON public.otp_verifications USING btree (user_id)
+CREATE UNIQUE INDEX password_resets_hash_key ON public.password_resets USING btree (token_hash)
+CREATE UNIQUE INDEX password_resets_one_open_key ON public.password_resets USING btree (user_id) WHERE (used_at IS NULL)
+CREATE UNIQUE INDEX password_resets_pkey ON public.password_resets USING btree (id)
+CREATE INDEX payment_methods_due_idx ON public.payment_methods USING btree (check_at) WHERE (check_at IS NOT NULL)
+CREATE UNIQUE INDEX payment_methods_link_key ON public.payment_methods USING btree (provider, link_id)
+CREATE UNIQUE INDEX payment_methods_one_active_key ON public.payment_methods USING btree (team_id) WHERE (status = 'active'::text)
+CREATE UNIQUE INDEX payment_methods_one_pending_key ON public.payment_methods USING btree (team_id) WHERE (status = ANY (ARRAY['creating'::text, 'pending'::text]))
+CREATE UNIQUE INDEX payment_methods_pkey ON public.payment_methods USING btree (id)
+CREATE INDEX payment_methods_token_idx ON public.payment_methods USING btree (provider, token_id) WHERE (token_id <> ''::text)
+CREATE INDEX payments_awaited_idx ON public.payments USING btree (check_at) WHERE ((status = 'pending'::text) AND (check_at IS NOT NULL))
+CREATE UNIQUE INDEX payments_idempotency_key ON public.payments USING btree (idempotency_key)
+CREATE INDEX payments_invoice_idx ON public.payments USING btree (invoice_id, created_at)
+CREATE UNIQUE INDEX payments_pkey ON public.payments USING btree (id)
+CREATE INDEX payments_reference_idx ON public.payments USING btree (provider, reference) WHERE (reference <> ''::text)
+CREATE INDEX payments_refunds_idx ON public.payments USING btree (refunds_payment_id)
+CREATE INDEX payments_team_idx ON public.payments USING btree (team_id, created_at DESC)
+CREATE UNIQUE INDEX permissions_id_scope_key ON public.permissions USING btree (id, scope)
+CREATE UNIQUE INDEX permissions_identity_key ON public.permissions USING btree (module, resource, action, scope)
+CREATE UNIQUE INDEX permissions_pkey ON public.permissions USING btree (id)
+CREATE UNIQUE INDEX plans_code_key ON public.plans USING btree (code)
+CREATE UNIQUE INDEX plans_pkey ON public.plans USING btree (id)
+CREATE UNIQUE INDEX push_subscriptions_endpoint_key ON public.push_subscriptions USING btree (endpoint_hash)
+CREATE UNIQUE INDEX push_subscriptions_pkey ON public.push_subscriptions USING btree (id)
+CREATE INDEX push_subscriptions_session_idx ON public.push_subscriptions USING btree (session_id)
+CREATE INDEX push_subscriptions_user_idx ON public.push_subscriptions USING btree (user_id)
+CREATE UNIQUE INDEX refresh_tokens_hash_key ON public.refresh_tokens USING btree (token_hash)
+CREATE UNIQUE INDEX refresh_tokens_one_unused_key ON public.refresh_tokens USING btree (session_id) WHERE (used_at IS NULL)
+CREATE UNIQUE INDEX refresh_tokens_pkey ON public.refresh_tokens USING btree (id)
+CREATE INDEX refresh_tokens_previous_idx ON public.refresh_tokens USING btree (previous_id)
+CREATE UNIQUE INDEX role_announcements_pkey ON public.role_announcements USING btree (role_id)
+CREATE INDEX role_permissions_permission_idx ON public.role_permissions USING btree (permission_id)
+CREATE UNIQUE INDEX role_permissions_pkey ON public.role_permissions USING btree (role_id, permission_id)
+CREATE UNIQUE INDEX roles_id_scope_key ON public.roles USING btree (id, scope)
+CREATE UNIQUE INDEX roles_key_key ON public.roles USING btree (key)
+CREATE UNIQUE INDEX roles_name_key ON public.roles USING btree (scope, team_id, lower(name)) NULLS NOT DISTINCT
+CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (id)
+CREATE INDEX roles_team_idx ON public.roles USING btree (team_id)
+CREATE INDEX subscriptions_coupon_idx ON public.subscriptions USING btree (coupon_id) WHERE (coupon_id IS NOT NULL)
+CREATE INDEX subscriptions_due_idx ON public.subscriptions USING btree (period_end) WHERE (status = 'active'::text)
+CREATE UNIQUE INDEX subscriptions_id_team_key ON public.subscriptions USING btree (id, team_id)
+CREATE UNIQUE INDEX subscriptions_one_running_key ON public.subscriptions USING btree (team_id) WHERE (status = 'active'::text)
+CREATE UNIQUE INDEX subscriptions_one_trial_key ON public.subscriptions USING btree (team_id) WHERE (trial_ends_on IS NOT NULL)
+CREATE UNIQUE INDEX subscriptions_pkey ON public.subscriptions USING btree (id)
+CREATE INDEX subscriptions_plan_idx ON public.subscriptions USING btree (plan_id)
+CREATE INDEX subscriptions_team_idx ON public.subscriptions USING btree (team_id, created_at DESC)
+CREATE INDEX subscriptions_trial_idx ON public.subscriptions USING btree (trial_ends_on) WHERE ((status = 'active'::text) AND (trial_told_at IS NULL))
+CREATE UNIQUE INDEX system_settings_pkey ON public.system_settings USING btree (key)
+CREATE UNIQUE INDEX team_api_requests_pkey ON public.team_api_requests USING btree (team_id, month)
+CREATE UNIQUE INDEX team_billing_details_pkey ON public.team_billing_details USING btree (team_id)
+CREATE INDEX team_invitations_inviter_idx ON public.team_invitations USING btree (invited_by)
+CREATE UNIQUE INDEX team_invitations_open_key ON public.team_invitations USING btree (team_id, email) WHERE (status = 'pending'::text)
+CREATE UNIQUE INDEX team_invitations_pkey ON public.team_invitations USING btree (id)
+CREATE INDEX team_invitations_role_idx ON public.team_invitations USING btree (role_id)
+CREATE INDEX team_invitations_team_idx ON public.team_invitations USING btree (team_id, status)
+CREATE UNIQUE INDEX team_invitations_token_key ON public.team_invitations USING btree (token_hash)
+CREATE UNIQUE INDEX team_member_roles_pkey ON public.team_member_roles USING btree (member_id)
+CREATE INDEX team_member_roles_role_idx ON public.team_member_roles USING btree (role_id)
+CREATE INDEX team_member_roles_team_idx ON public.team_member_roles USING btree (team_id)
+CREATE INDEX team_members_added_by_idx ON public.team_members USING btree (added_by)
+CREATE UNIQUE INDEX team_members_id_team_key ON public.team_members USING btree (id, team_id)
+CREATE UNIQUE INDEX team_members_pkey ON public.team_members USING btree (id)
+CREATE UNIQUE INDEX team_members_team_user_key ON public.team_members USING btree (team_id, user_id)
+CREATE INDEX team_members_user_idx ON public.team_members USING btree (user_id, status)
+CREATE INDEX teams_logo_idx ON public.teams USING btree (logo_file_id)
+CREATE UNIQUE INDEX teams_one_personal_per_owner_key ON public.teams USING btree (owner_user_id) WHERE (is_personal AND (deleted_at IS NULL))
+CREATE INDEX teams_owner_idx ON public.teams USING btree (owner_user_id)
+CREATE UNIQUE INDEX teams_pkey ON public.teams USING btree (id)
+CREATE UNIQUE INDEX teams_slug_key ON public.teams USING btree (slug) WHERE (deleted_at IS NULL)
+CREATE UNIQUE INDEX translations_pkey ON public.translations USING btree (platform, language, key)
+CREATE UNIQUE INDEX user_credentials_pkey ON public.user_credentials USING btree (user_id)
+CREATE UNIQUE INDEX user_identities_pkey ON public.user_identities USING btree (id)
+CREATE UNIQUE INDEX user_identities_subject_key ON public.user_identities USING btree (issuer, subject)
+CREATE UNIQUE INDEX user_identities_user_provider_key ON public.user_identities USING btree (user_id, provider)
+CREATE UNIQUE INDEX user_invitations_hash_key ON public.user_invitations USING btree (token_hash)
+CREATE UNIQUE INDEX user_invitations_one_open_key ON public.user_invitations USING btree (user_id) WHERE ((accepted_at IS NULL) AND (revoked_at IS NULL))
+CREATE UNIQUE INDEX user_invitations_pkey ON public.user_invitations USING btree (id)
+CREATE INDEX user_invitations_user_idx ON public.user_invitations USING btree (user_id, created_at DESC)
+CREATE UNIQUE INDEX user_passkeys_credential_key ON public.user_passkeys USING btree (credential_id)
+CREATE UNIQUE INDEX user_passkeys_pkey ON public.user_passkeys USING btree (id)
+CREATE INDEX user_passkeys_user_idx ON public.user_passkeys USING btree (user_id)
+CREATE INDEX user_profiles_avatar_idx ON public.user_profiles USING btree (avatar_file_id)
+CREATE INDEX user_profiles_name_search_idx ON public.user_profiles USING gin (display_name gin_trgm_ops)
+CREATE UNIQUE INDEX user_profiles_pkey ON public.user_profiles USING btree (user_id)
+CREATE UNIQUE INDEX user_roles_pkey ON public.user_roles USING btree (user_id)
+CREATE INDEX user_roles_role_idx ON public.user_roles USING btree (role_id)
+CREATE UNIQUE INDEX user_security_settings_pkey ON public.user_security_settings USING btree (user_id)
+CREATE INDEX user_sessions_impersonator_idx ON public.user_sessions USING btree (impersonator_id) WHERE (impersonator_id IS NOT NULL)
+CREATE INDEX user_sessions_impersonator_session_idx ON public.user_sessions USING btree (impersonator_session_id) WHERE (impersonator_session_id IS NOT NULL)
+CREATE INDEX user_sessions_live_idx ON public.user_sessions USING btree (user_id) WHERE (revoked_at IS NULL)
+CREATE UNIQUE INDEX user_sessions_pkey ON public.user_sessions USING btree (id)
+CREATE INDEX user_sessions_team_idx ON public.user_sessions USING btree (active_team_id)
+CREATE INDEX users_created_idx ON public.users USING btree (created_at) WHERE (deleted_at IS NULL)
+CREATE INDEX users_deleted_idx ON public.users USING btree (deleted_at DESC) WHERE ((deleted_at IS NOT NULL) AND (erased_at IS NULL))
+CREATE UNIQUE INDEX users_email_key ON public.users USING btree (lower(email)) WHERE (deleted_at IS NULL)
+CREATE INDEX users_email_search_idx ON public.users USING gin (email gin_trgm_ops)
+CREATE UNIQUE INDEX users_phone_key ON public.users USING btree (phone) WHERE (deleted_at IS NULL)
+CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)
+CREATE INDEX users_status_created_idx ON public.users USING btree (status, created_at)
+CREATE INDEX webhook_deliveries_created_idx ON public.webhook_deliveries USING btree (created_at)
+CREATE INDEX webhook_deliveries_due_idx ON public.webhook_deliveries USING btree (next_attempt_at) WHERE (status = ANY (ARRAY['pending'::text, 'sending'::text]))
+CREATE UNIQUE INDEX webhook_deliveries_pkey ON public.webhook_deliveries USING btree (id)
+CREATE INDEX webhook_deliveries_webhook_idx ON public.webhook_deliveries USING btree (webhook_id, created_at DESC)
+CREATE INDEX webhooks_kept_by_idx ON public.webhooks USING btree (kept_by)
+CREATE UNIQUE INDEX webhooks_pkey ON public.webhooks USING btree (id)
+CREATE INDEX webhooks_team_idx ON public.webhooks USING btree (team_id)
+== triggers
+CREATE TRIGGER announcements_updated_at BEFORE UPDATE ON public.announcements FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER audit_logs_no_change BEFORE DELETE OR UPDATE ON public.audit_logs FOR EACH ROW EXECUTE FUNCTION refuse_audit_change()
+CREATE TRIGGER audit_logs_no_truncate BEFORE TRUNCATE ON public.audit_logs FOR EACH STATEMENT EXECUTE FUNCTION refuse_audit_change()
+CREATE TRIGGER checkouts_kept BEFORE DELETE ON public.checkouts FOR EACH ROW EXECUTE FUNCTION keep_financial_records()
+CREATE TRIGGER checkouts_no_truncate BEFORE TRUNCATE ON public.checkouts FOR EACH STATEMENT EXECUTE FUNCTION keep_financial_records()
+CREATE TRIGGER checkouts_updated_at BEFORE UPDATE ON public.checkouts FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER coupons_updated_at BEFORE UPDATE ON public.coupons FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER credit_applications_kept BEFORE DELETE ON public.credit_applications FOR EACH ROW EXECUTE FUNCTION keep_financial_records()
+CREATE TRIGGER credit_applications_no_truncate BEFORE TRUNCATE ON public.credit_applications FOR EACH STATEMENT EXECUTE FUNCTION keep_financial_records()
+CREATE TRIGGER credit_notes_fixed BEFORE UPDATE ON public.credit_notes FOR EACH ROW EXECUTE FUNCTION keep_credit_note()
+CREATE TRIGGER credit_notes_kept BEFORE DELETE ON public.credit_notes FOR EACH ROW EXECUTE FUNCTION keep_financial_records()
+CREATE TRIGGER credit_notes_no_truncate BEFORE TRUNCATE ON public.credit_notes FOR EACH STATEMENT EXECUTE FUNCTION keep_financial_records()
+CREATE TRIGGER feature_flags_updated_at BEFORE UPDATE ON public.feature_flags FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER invoice_items_issued_kept BEFORE INSERT OR DELETE OR UPDATE ON public.invoice_items FOR EACH ROW EXECUTE FUNCTION keep_issued_lines()
+CREATE TRIGGER invoices_issued_kept BEFORE UPDATE ON public.invoices FOR EACH ROW EXECUTE FUNCTION keep_issued_invoice()
+CREATE TRIGGER invoices_kept BEFORE DELETE ON public.invoices FOR EACH ROW EXECUTE FUNCTION keep_financial_records()
+CREATE TRIGGER invoices_no_truncate BEFORE TRUNCATE ON public.invoices FOR EACH STATEMENT EXECUTE FUNCTION keep_financial_records()
+CREATE TRIGGER invoices_updated_at BEFORE UPDATE ON public.invoices FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER languages_updated_at BEFORE UPDATE ON public.languages FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER notification_deliveries_updated_at BEFORE UPDATE ON public.notification_deliveries FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER notifications_updated_at BEFORE UPDATE ON public.notifications FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER payment_methods_updated_at BEFORE UPDATE ON public.payment_methods FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER payments_facts BEFORE UPDATE ON public.payments FOR EACH ROW EXECUTE FUNCTION keep_payment_facts()
+CREATE TRIGGER payments_kept BEFORE DELETE ON public.payments FOR EACH ROW EXECUTE FUNCTION keep_financial_records()
+CREATE TRIGGER payments_no_truncate BEFORE TRUNCATE ON public.payments FOR EACH STATEMENT EXECUTE FUNCTION keep_financial_records()
+CREATE TRIGGER payments_updated_at BEFORE UPDATE ON public.payments FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER plans_updated_at BEFORE UPDATE ON public.plans FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER roles_keep_ownership BEFORE UPDATE ON public.roles FOR EACH ROW EXECUTE FUNCTION keep_role_ownership()
+CREATE TRIGGER roles_updated_at BEFORE UPDATE ON public.roles FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER subscriptions_updated_at BEFORE UPDATE ON public.subscriptions FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER system_settings_updated_at BEFORE UPDATE ON public.system_settings FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER team_invitations_same_team BEFORE INSERT OR UPDATE ON public.team_invitations FOR EACH ROW EXECUTE FUNCTION check_role_belongs_to_team()
+CREATE TRIGGER team_invitations_updated_at BEFORE UPDATE ON public.team_invitations FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER team_member_roles_same_team BEFORE INSERT OR UPDATE ON public.team_member_roles FOR EACH ROW EXECUTE FUNCTION check_role_belongs_to_team()
+CREATE TRIGGER team_members_updated_at BEFORE UPDATE ON public.team_members FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER teams_updated_at BEFORE UPDATE ON public.teams FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER user_credentials_updated_at BEFORE UPDATE ON public.user_credentials FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER user_profiles_updated_at BEFORE UPDATE ON public.user_profiles FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER user_security_settings_updated_at BEFORE UPDATE ON public.user_security_settings FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER users_updated_at BEFORE UPDATE ON public.users FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+CREATE TRIGGER webhooks_updated_at BEFORE UPDATE ON public.webhooks FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+== functions
+CREATE OR REPLACE FUNCTION public.check_role_belongs_to_team()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    IF EXISTS (SELECT 1 FROM roles WHERE id = NEW.role_id AND team_id IS NOT NULL AND team_id <> NEW.team_id) THEN
+        RAISE EXCEPTION 'role % belongs to another team', NEW.role_id
+            USING ERRCODE = 'check_violation', CONSTRAINT = 'role_belongs_to_team';
+    END IF;
+    RETURN NEW;
+END
+$function$
+CREATE OR REPLACE FUNCTION public.keep_credit_note()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    RAISE EXCEPTION 'a credit note cannot be changed'
+        USING ERRCODE = 'check_violation', CONSTRAINT = 'credit_notes_are_fixed';
+END
+$function$
+CREATE OR REPLACE FUNCTION public.keep_financial_records()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    RAISE EXCEPTION '% rows are kept', TG_TABLE_NAME
+        USING ERRCODE = 'check_violation', CONSTRAINT = 'financial_records_are_kept';
+END
+$function$
+CREATE OR REPLACE FUNCTION public.keep_issued_invoice()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    IF OLD.status = 'cancelled' AND
+       (NEW.status, NEW.paid_minor, NEW.refunded_minor, NEW.credited_minor, NEW.converted_minor)
+       IS DISTINCT FROM
+       (OLD.status, OLD.paid_minor, OLD.refunded_minor, OLD.credited_minor, OLD.converted_minor) THEN
+        RAISE EXCEPTION 'a cancelled invoice stays as it is'
+            USING ERRCODE = 'check_violation', CONSTRAINT = 'cancelled_invoices_are_closed';
+    END IF;
+    IF OLD.issued_at IS NOT NULL AND
+       (NEW.number, NEW.team_id, NEW.currency, NEW.subtotal_minor, NEW.tax_label, NEW.tax_rate_bps, NEW.tax_minor,
+        NEW.total_minor, NEW.issued_at, NEW.due_on, NEW.billed_to, NEW.billed_from, NEW.notes, NEW.discount_minor,
+        NEW.discount_label, NEW.tax_lines, NEW.place_of_supply, NEW.tax_code, NEW.tax_note)
+       IS DISTINCT FROM
+       (OLD.number, OLD.team_id, OLD.currency, OLD.subtotal_minor, OLD.tax_label, OLD.tax_rate_bps, OLD.tax_minor,
+        OLD.total_minor, OLD.issued_at, OLD.due_on, OLD.billed_to, OLD.billed_from, OLD.notes, OLD.discount_minor,
+        OLD.discount_label, OLD.tax_lines, OLD.place_of_supply, OLD.tax_code, OLD.tax_note) THEN
+        RAISE EXCEPTION 'an issued invoice cannot be changed'
+            USING ERRCODE = 'check_violation', CONSTRAINT = 'issued_invoices_are_fixed';
+    END IF;
+    RETURN NEW;
+END
+$function$
+CREATE OR REPLACE FUNCTION public.keep_issued_lines()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM invoices
+        WHERE id = COALESCE(NEW.invoice_id, OLD.invoice_id) AND issued_at IS NOT NULL
+    ) THEN
+        RAISE EXCEPTION 'the lines of an issued invoice cannot be changed'
+            USING ERRCODE = 'check_violation', CONSTRAINT = 'issued_invoices_are_fixed';
+    END IF;
+    RETURN COALESCE(NEW, OLD);
+END
+$function$
+CREATE OR REPLACE FUNCTION public.keep_payment_facts()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    IF OLD.status IN ('failed', 'cancelled') AND NEW.status <> OLD.status THEN
+        RAISE EXCEPTION 'a record no longer counted stays so'
+            USING ERRCODE = 'check_violation', CONSTRAINT = 'payment_facts_are_fixed';
+    END IF;
+    IF (NEW.invoice_id, NEW.team_id, NEW.kind, NEW.refunds_payment_id, NEW.amount_minor, NEW.currency, NEW.idempotency_key)
+       IS DISTINCT FROM
+       (OLD.invoice_id, OLD.team_id, OLD.kind, OLD.refunds_payment_id, OLD.amount_minor, OLD.currency, OLD.idempotency_key) THEN
+        RAISE EXCEPTION 'what a payment records cannot be changed'
+            USING ERRCODE = 'check_violation', CONSTRAINT = 'payment_facts_are_fixed';
+    END IF;
+    RETURN NEW;
+END
+$function$
+CREATE OR REPLACE FUNCTION public.keep_role_ownership()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    IF NEW.scope IS DISTINCT FROM OLD.scope OR NEW.team_id IS DISTINCT FROM OLD.team_id THEN
+        RAISE EXCEPTION 'the scope and team of a role cannot change'
+            USING ERRCODE = 'check_violation', CONSTRAINT = 'roles_ownership_is_fixed';
+    END IF;
+    RETURN NEW;
+END
+$function$
+CREATE OR REPLACE FUNCTION public.refuse_audit_change()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    RAISE EXCEPTION 'audit_logs is append-only'
+        USING ERRCODE = 'check_violation', CONSTRAINT = 'audit_logs_append_only';
+END
+$function$
+CREATE OR REPLACE FUNCTION public.set_updated_at()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    NEW.updated_at := now();
+    RETURN NEW;
+END
+$function$
+== sequences
+== rights of the application
+announcement_dismissals DELETE,INSERT,SELECT,UPDATE
+announcements DELETE,INSERT,SELECT,UPDATE
+api_keys DELETE,INSERT,SELECT,UPDATE
+audit_logs INSERT,SELECT
+checkouts DELETE,INSERT,SELECT,UPDATE
+consents DELETE,INSERT,SELECT,UPDATE
+coupons DELETE,INSERT,SELECT,UPDATE
+credit_applications DELETE,INSERT,SELECT,UPDATE
+credit_note_sequences DELETE,INSERT,SELECT,UPDATE
+credit_notes DELETE,INSERT,SELECT,UPDATE
+email_verifications DELETE,INSERT,SELECT,UPDATE
+feature_flags DELETE,INSERT,SELECT,UPDATE
+files DELETE,INSERT,SELECT,UPDATE
+invoice_items DELETE,INSERT,SELECT,UPDATE
+invoice_sequences DELETE,INSERT,SELECT,UPDATE
+invoices INSERT,SELECT,UPDATE
+languages DELETE,INSERT,SELECT,UPDATE
+login_history DELETE,INSERT,SELECT,UPDATE
+maintenance DELETE,INSERT,SELECT,UPDATE
+mfa_recovery_codes DELETE,INSERT,SELECT,UPDATE
+notification_deliveries DELETE,INSERT,SELECT,UPDATE
+notification_preferences DELETE,INSERT,SELECT,UPDATE
+notification_templates DELETE,INSERT,SELECT,UPDATE
+notifications DELETE,INSERT,SELECT,UPDATE
+onboarding_dismissals DELETE,INSERT,SELECT,UPDATE
+otp_verifications DELETE,INSERT,SELECT,UPDATE
+password_resets DELETE,INSERT,SELECT,UPDATE
+payment_methods DELETE,INSERT,SELECT,UPDATE
+payments INSERT,SELECT,UPDATE
+permissions DELETE,INSERT,SELECT,UPDATE
+plans DELETE,INSERT,SELECT,UPDATE
+push_subscriptions DELETE,INSERT,SELECT,UPDATE
+refresh_tokens DELETE,INSERT,SELECT,UPDATE
+role_announcements DELETE,INSERT,SELECT,UPDATE
+role_permissions DELETE,INSERT,SELECT,UPDATE
+roles DELETE,INSERT,SELECT,UPDATE
+subscriptions DELETE,INSERT,SELECT,UPDATE
+system_settings DELETE,INSERT,SELECT,UPDATE
+team_api_requests DELETE,INSERT,SELECT,UPDATE
+team_billing_details DELETE,INSERT,SELECT,UPDATE
+team_invitations DELETE,INSERT,SELECT,UPDATE
+team_member_roles DELETE,INSERT,SELECT,UPDATE
+team_members DELETE,INSERT,SELECT,UPDATE
+teams DELETE,INSERT,SELECT,UPDATE
+translations DELETE,INSERT,SELECT,UPDATE
+user_credentials DELETE,INSERT,SELECT,UPDATE
+user_identities DELETE,INSERT,SELECT,UPDATE
+user_invitations DELETE,INSERT,SELECT,UPDATE
+user_passkeys DELETE,INSERT,SELECT,UPDATE
+user_profiles DELETE,INSERT,SELECT,UPDATE
+user_roles DELETE,INSERT,SELECT,UPDATE
+user_security_settings DELETE,INSERT,SELECT,UPDATE
+user_sessions DELETE,INSERT,SELECT,UPDATE
+users DELETE,INSERT,SELECT,UPDATE
+webhook_deliveries DELETE,INSERT,SELECT,UPDATE
+webhooks DELETE,INSERT,SELECT,UPDATE
+== rows of languages
+{"code": "en", "name": "English", "enabled": true, "native_name": "English"}
+{"code": "hi", "name": "Hindi", "enabled": true, "native_name": "हिन्दी"}
+== rows of permissions
+{"label": "Add members", "scope": "team", "action": "create", "module": "members", "resource": "member"}
+{"label": "Add plans", "scope": "platform", "action": "create", "module": "billing", "resource": "plan"}
+{"label": "Add platform roles", "scope": "platform", "action": "create", "module": "authorization", "resource": "role"}
+{"label": "Add team roles", "scope": "team", "action": "create", "module": "authorization", "resource": "role"}
+{"label": "Add users", "scope": "platform", "action": "create", "module": "users", "resource": "user"}
+{"label": "Archive or delete the team", "scope": "team", "action": "delete", "module": "teams", "resource": "team"}
+{"label": "Bring back deleted teams", "scope": "platform", "action": "restore", "module": "teams", "resource": "team"}
+{"label": "Change billing details and automatic payment", "scope": "team", "action": "update", "module": "billing", "resource": "details"}
+{"label": "Change invoices", "scope": "platform", "action": "update", "module": "billing", "resource": "invoice"}
+{"label": "Change languages and wording", "scope": "platform", "action": "update", "module": "translations", "resource": "translation"}
+{"label": "Change own password and sign-in methods", "scope": "own", "action": "update", "module": "security", "resource": "security"}
+{"label": "Change platform settings", "scope": "platform", "action": "update", "module": "settings", "resource": "settings"}
+{"label": "Change roles and suspend members", "scope": "team", "action": "update", "module": "members", "resource": "member"}
+{"label": "Change subscriptions", "scope": "platform", "action": "update", "module": "billing", "resource": "subscription"}
+{"label": "Correct and refund payments", "scope": "platform", "action": "update", "module": "billing", "resource": "payment"}
+{"label": "Create and revoke API keys", "scope": "team", "action": "update", "module": "integrations", "resource": "key"}
+{"label": "Create invoices", "scope": "platform", "action": "create", "module": "billing", "resource": "invoice"}
+{"label": "Create teams", "scope": "own", "action": "create", "module": "teams", "resource": "team"}
+{"label": "Delete any team", "scope": "platform", "action": "delete", "module": "teams", "resource": "team"}
+{"label": "Delete own account", "scope": "own", "action": "delete", "module": "profile", "resource": "account"}
+{"label": "Delete platform roles", "scope": "platform", "action": "delete", "module": "authorization", "resource": "role"}
+{"label": "Delete team roles", "scope": "team", "action": "delete", "module": "authorization", "resource": "role"}
+{"label": "Delete users", "scope": "platform", "action": "delete", "module": "users", "resource": "user"}
+{"label": "Edit any team", "scope": "platform", "action": "update", "module": "teams", "resource": "team"}
+{"label": "Edit notification templates", "scope": "platform", "action": "update", "module": "notifications", "resource": "template"}
+{"label": "Edit own profile", "scope": "own", "action": "update", "module": "profile", "resource": "profile"}
+{"label": "Edit plans", "scope": "platform", "action": "update", "module": "billing", "resource": "plan"}
+{"label": "Edit roles and their permissions", "scope": "platform", "action": "update", "module": "authorization", "resource": "role"}
+{"label": "Edit team roles", "scope": "team", "action": "update", "module": "authorization", "resource": "role"}
+{"label": "Edit the team and its settings", "scope": "team", "action": "update", "module": "teams", "resource": "team"}
+{"label": "Edit users", "scope": "platform", "action": "update", "module": "users", "resource": "user"}
+{"label": "Help someone who cannot sign in", "scope": "platform", "action": "recover", "module": "users", "resource": "user"}
+{"label": "Invite members", "scope": "team", "action": "invite", "module": "members", "resource": "member"}
+{"label": "Keep making changes during maintenance", "scope": "platform", "action": "bypass", "module": "maintenance", "resource": "mode"}
+{"label": "Manage own notifications and preferences", "scope": "own", "action": "update", "module": "notifications", "resource": "notification"}
+{"label": "Pay invoices online", "scope": "team", "action": "create", "module": "billing", "resource": "payment"}
+{"label": "Record payments", "scope": "platform", "action": "create", "module": "billing", "resource": "payment"}
+{"label": "Remove members", "scope": "team", "action": "remove", "module": "members", "resource": "member"}
+{"label": "See the application as another person", "scope": "platform", "action": "impersonate", "module": "users", "resource": "user"}
+{"label": "Set up webhooks", "scope": "team", "action": "update", "module": "integrations", "resource": "webhook"}
+{"label": "Switch features on and off", "scope": "platform", "action": "update", "module": "features", "resource": "flag"}
+{"label": "Switch maintenance mode", "scope": "platform", "action": "update", "module": "maintenance", "resource": "mode"}
+{"label": "Transfer ownership", "scope": "team", "action": "update", "module": "teams", "resource": "ownership"}
+{"label": "View API keys", "scope": "team", "action": "read", "module": "integrations", "resource": "key"}
+{"label": "View all invoices", "scope": "platform", "action": "read", "module": "billing", "resource": "invoice"}
+{"label": "View all payments", "scope": "platform", "action": "read", "module": "billing", "resource": "payment"}
+{"label": "View all subscriptions", "scope": "platform", "action": "read", "module": "billing", "resource": "subscription"}
+{"label": "View all teams", "scope": "platform", "action": "read", "module": "teams", "resource": "team"}
+{"label": "View and download invoices", "scope": "team", "action": "read", "module": "billing", "resource": "invoice"}
+{"label": "View announcements", "scope": "platform", "action": "read", "module": "announcements", "resource": "announcement"}
+{"label": "View feature flags", "scope": "platform", "action": "read", "module": "features", "resource": "flag"}
+{"label": "View languages and wording", "scope": "platform", "action": "read", "module": "translations", "resource": "translation"}
+{"label": "View members and invitations", "scope": "team", "action": "read", "module": "members", "resource": "member"}
+{"label": "View notification templates", "scope": "platform", "action": "read", "module": "notifications", "resource": "template"}
+{"label": "View own notifications", "scope": "own", "action": "read", "module": "notifications", "resource": "notification"}
+{"label": "View own profile", "scope": "own", "action": "read", "module": "profile", "resource": "profile"}
+{"label": "View own sessions and sign-in history", "scope": "own", "action": "read", "module": "security", "resource": "security"}
+{"label": "View payments", "scope": "team", "action": "read", "module": "billing", "resource": "payment"}
+{"label": "View permissions", "scope": "platform", "action": "read", "module": "authorization", "resource": "permission"}
+{"label": "View plans", "scope": "platform", "action": "read", "module": "billing", "resource": "plan"}
+{"label": "View platform settings", "scope": "platform", "action": "read", "module": "settings", "resource": "settings"}
+{"label": "View roles", "scope": "platform", "action": "read", "module": "authorization", "resource": "role"}
+{"label": "View sent messages", "scope": "platform", "action": "read", "module": "notifications", "resource": "delivery"}
+{"label": "View team roles", "scope": "team", "action": "read", "module": "authorization", "resource": "role"}
+{"label": "View the audit log", "scope": "platform", "action": "read", "module": "audit", "resource": "log"}
+{"label": "View the platform dashboard", "scope": "platform", "action": "read", "module": "dashboard", "resource": "dashboard"}
+{"label": "View the team", "scope": "team", "action": "read", "module": "teams", "resource": "team"}
+{"label": "View the team's plan", "scope": "team", "action": "read", "module": "billing", "resource": "subscription"}
+{"label": "View users", "scope": "platform", "action": "read", "module": "users", "resource": "user"}
+{"label": "View webhooks", "scope": "team", "action": "read", "module": "integrations", "resource": "webhook"}
+{"label": "Write announcements", "scope": "platform", "action": "update", "module": "announcements", "resource": "announcement"}
+== rows of role_permissions
+administrator may own.notifications.notification.read
+administrator may own.notifications.notification.update
+administrator may own.profile.account.delete
+administrator may own.profile.profile.read
+administrator may own.profile.profile.update
+administrator may own.security.security.read
+administrator may own.security.security.update
+administrator may own.teams.team.create
+administrator may platform.announcements.announcement.read
+administrator may platform.announcements.announcement.update
+administrator may platform.audit.log.read
+administrator may platform.authorization.permission.read
+administrator may platform.authorization.role.read
+administrator may platform.billing.invoice.create
+administrator may platform.billing.invoice.read
+administrator may platform.billing.invoice.update
+administrator may platform.billing.payment.create
+administrator may platform.billing.payment.read
+administrator may platform.billing.payment.update
+administrator may platform.billing.plan.create
+administrator may platform.billing.plan.read
+administrator may platform.billing.plan.update
+administrator may platform.billing.subscription.read
+administrator may platform.billing.subscription.update
+administrator may platform.dashboard.dashboard.read
+administrator may platform.features.flag.read
+administrator may platform.maintenance.mode.bypass
+administrator may platform.maintenance.mode.update
+administrator may platform.notifications.delivery.read
+administrator may platform.notifications.template.read
+administrator may platform.notifications.template.update
+administrator may platform.settings.settings.read
+administrator may platform.teams.team.delete
+administrator may platform.teams.team.read
+administrator may platform.teams.team.restore
+administrator may platform.teams.team.update
+administrator may platform.translations.translation.read
+administrator may platform.translations.translation.update
+administrator may platform.users.user.create
+administrator may platform.users.user.delete
+administrator may platform.users.user.read
+administrator may platform.users.user.recover
+administrator may platform.users.user.update
+member may team.authorization.role.read
+member may team.members.member.read
+member may team.teams.team.read
+super_admin may own.notifications.notification.read
+super_admin may own.notifications.notification.update
+super_admin may own.profile.account.delete
+super_admin may own.profile.profile.read
+super_admin may own.profile.profile.update
+super_admin may own.security.security.read
+super_admin may own.security.security.update
+super_admin may own.teams.team.create
+super_admin may platform.announcements.announcement.read
+super_admin may platform.announcements.announcement.update
+super_admin may platform.audit.log.read
+super_admin may platform.authorization.permission.read
+super_admin may platform.authorization.role.create
+super_admin may platform.authorization.role.delete
+super_admin may platform.authorization.role.read
+super_admin may platform.authorization.role.update
+super_admin may platform.billing.invoice.create
+super_admin may platform.billing.invoice.read
+super_admin may platform.billing.invoice.update
+super_admin may platform.billing.payment.create
+super_admin may platform.billing.payment.read
+super_admin may platform.billing.payment.update
+super_admin may platform.billing.plan.create
+super_admin may platform.billing.plan.read
+super_admin may platform.billing.plan.update
+super_admin may platform.billing.subscription.read
+super_admin may platform.billing.subscription.update
+super_admin may platform.dashboard.dashboard.read
+super_admin may platform.features.flag.read
+super_admin may platform.features.flag.update
+super_admin may platform.maintenance.mode.bypass
+super_admin may platform.maintenance.mode.update
+super_admin may platform.notifications.delivery.read
+super_admin may platform.notifications.template.read
+super_admin may platform.notifications.template.update
+super_admin may platform.settings.settings.read
+super_admin may platform.settings.settings.update
+super_admin may platform.teams.team.delete
+super_admin may platform.teams.team.read
+super_admin may platform.teams.team.restore
+super_admin may platform.teams.team.update
+super_admin may platform.translations.translation.read
+super_admin may platform.translations.translation.update
+super_admin may platform.users.user.create
+super_admin may platform.users.user.delete
+super_admin may platform.users.user.impersonate
+super_admin may platform.users.user.read
+super_admin may platform.users.user.recover
+super_admin may platform.users.user.update
+team_admin may team.authorization.role.read
+team_admin may team.billing.details.update
+team_admin may team.billing.invoice.read
+team_admin may team.billing.payment.create
+team_admin may team.billing.payment.read
+team_admin may team.billing.subscription.read
+team_admin may team.integrations.key.read
+team_admin may team.integrations.key.update
+team_admin may team.integrations.webhook.read
+team_admin may team.integrations.webhook.update
+team_admin may team.members.member.create
+team_admin may team.members.member.invite
+team_admin may team.members.member.read
+team_admin may team.members.member.remove
+team_admin may team.members.member.update
+team_admin may team.teams.team.read
+team_admin may team.teams.team.update
+team_owner may team.authorization.role.create
+team_owner may team.authorization.role.delete
+team_owner may team.authorization.role.read
+team_owner may team.authorization.role.update
+team_owner may team.billing.details.update
+team_owner may team.billing.invoice.read
+team_owner may team.billing.payment.create
+team_owner may team.billing.payment.read
+team_owner may team.billing.subscription.read
+team_owner may team.integrations.key.read
+team_owner may team.integrations.key.update
+team_owner may team.integrations.webhook.read
+team_owner may team.integrations.webhook.update
+team_owner may team.members.member.create
+team_owner may team.members.member.invite
+team_owner may team.members.member.read
+team_owner may team.members.member.remove
+team_owner may team.members.member.update
+team_owner may team.teams.ownership.update
+team_owner may team.teams.team.delete
+team_owner may team.teams.team.read
+team_owner may team.teams.team.update
+user may own.notifications.notification.read
+user may own.notifications.notification.update
+user may own.profile.account.delete
+user may own.profile.profile.read
+user may own.profile.profile.update
+user may own.security.security.read
+user may own.security.security.update
+user may own.teams.team.create
+== rows of roles
+{"id": "00000000-0000-7000-8000-000000000001", "key": "super_admin", "name": "Super Administrator", "scope": "platform", "team_id": null, "is_locked": true, "is_system": true, "description": "Everything on the platform."}
+{"id": "00000000-0000-7000-8000-000000000002", "key": "administrator", "name": "Administrator", "scope": "platform", "team_id": null, "is_locked": false, "is_system": true, "description": "Looks after users, teams and billing."}
+{"id": "00000000-0000-7000-8000-000000000003", "key": "user", "name": "User", "scope": "platform", "team_id": null, "is_locked": false, "is_system": true, "description": "Their own account and the teams they belong to. Given to people who register."}
+{"id": "00000000-0000-7000-8000-000000000004", "key": "team_owner", "name": "Team Owner", "scope": "team", "team_id": null, "is_locked": true, "is_system": true, "description": "Everything in the team."}
+{"id": "00000000-0000-7000-8000-000000000005", "key": "team_admin", "name": "Team Admin", "scope": "team", "team_id": null, "is_locked": false, "is_system": true, "description": "Looks after the team and its members."}
+{"id": "00000000-0000-7000-8000-000000000006", "key": "member", "name": "Member", "scope": "team", "team_id": null, "is_locked": false, "is_system": true, "description": "Takes part in the team."}
+== rows of system_settings
+{"key": "allow_registration", "value": true, "updated_by": null}
+{"key": "billing_currency", "value": "USD", "updated_by": null}
+{"key": "billing_due_days", "value": 14, "updated_by": null}
+{"key": "billing_free_limits", "value": {}, "updated_by": null}
+{"key": "billing_seller", "value": {"name": "", "taxId": "", "address": ""}, "updated_by": null}
+{"key": "billing_tax", "value": {"label": "Tax", "rateBps": 0}, "updated_by": null}
+{"key": "create_personal_team", "value": true, "updated_by": null}
+{"key": "default_platform_role_id", "value": "00000000-0000-7000-8000-000000000003", "updated_by": null}
+{"key": "default_team_role_id", "value": "00000000-0000-7000-8000-000000000006", "updated_by": null}
+{"key": "language", "value": "en", "updated_by": null}
+{"key": "privacy_version", "value": "1", "updated_by": null}
+{"key": "profile_fields", "value": [], "updated_by": null}
+{"key": "registration_required_fields", "value": [], "updated_by": null}
+{"key": "require_email_verification", "value": true, "updated_by": null}
+{"key": "session_timeout_minutes", "value": 60, "updated_by": null}
+{"key": "support_email", "value": "support@example.com", "updated_by": null}
+{"key": "team_direct_add", "value": "known", "updated_by": null}
+{"key": "team_former_owner_role_id", "value": "00000000-0000-7000-8000-000000000005", "updated_by": null}
+{"key": "team_owner_role_id", "value": "00000000-0000-7000-8000-000000000004", "updated_by": null}
+{"key": "terms_version", "value": "1", "updated_by": null}
+{"key": "timezone", "value": "UTC", "updated_by": null}
+{"key": "workspace_name", "value": "Starter Kit", "updated_by": null}

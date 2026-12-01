@@ -1,0 +1,260 @@
+# API keys' and webhooks' part of the description: the program puts it in with the core's, api/openapi.yaml.
+tags:
+  - name: api keys
+    description: Keys with which programs act in one team, with chosen permissions.
+  - name: webhooks
+    description: |
+      Messages sent to a team's own systems when something happens, signed in the header `Webhook-Signature`. The guide
+      is docs/INTEGRATIONS.md.
+paths:
+  /api/v1/teams/{teamId}/api-keys:
+    get:
+      tags: [api keys]
+      summary: "A team's API keys"
+      operationId: listAPIKeys
+      description: "team:integrations.key.read. Never the keys themselves."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/APIKeys" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+    post:
+      tags: [api keys]
+      summary: "Create an API key"
+      operationId: createAPIKey
+      description: "team:integrations.key.update. Only permissions the caller holds; viewing the team is always included. At most 20 keys that work. The key is in the answer and cannot be seen again."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [name, permissions, expiresInDays], properties: { name: { type: string, maxLength: 80 }, permissions: { type: array, items: { $ref: "#/components/schemas/Permission" } }, expiresInDays: { type: integer, minimum: 1, maximum: 365 }, ratePerMinute: { type: integer, minimum: 0, maximum: 1000, description: "0 or left out: 120." }, currentPassword: { type: string } } }
+      responses:
+        "201":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [secret], properties: { secret: { type: string, description: "Shown this once." } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/api-keys/{keyId}:
+    delete:
+      tags: [api keys]
+      summary: "Revoke an API key"
+      operationId: revokeAPIKey
+      description: "team:integrations.key.update. At once and for good; also in an archived team."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: keyId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204":
+          description: Done.
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/webhooks:
+    get:
+      tags: [webhooks]
+      summary: "A team's webhooks"
+      operationId: listWebhooks
+      description: "team:integrations.webhook.read. Without the update permission, addresses are cut after the host and no events are offered."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Webhooks" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+    post:
+      tags: [webhooks]
+      summary: "Add a webhook"
+      operationId: createWebhook
+      description: "team:integrations.webhook.update. An https address on the public internet; only events about what the caller may see. At most 10. The signing secret is in the answer and cannot be seen again."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [url, events, currentPassword], properties: { url: { type: string, maxLength: 1000 }, description: { type: string, maxLength: 200 }, events: { type: array, minItems: 1, items: { type: string } }, enabled: { type: boolean }, currentPassword: { type: string } } }
+      responses:
+        "201":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [secret], properties: { secret: { type: string, description: "Shown this once." } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/webhooks/{webhookId}:
+    patch:
+      tags: [webhooks]
+      summary: "Change a webhook"
+      operationId: updateWebhook
+      description: "team:integrations.webhook.update. What is left out stays. A new address or events need currentPassword. Whoever saves it becomes the one it depends on."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: webhookId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [], properties: { url: { type: string, maxLength: 1000 }, description: { type: string, maxLength: 200 }, events: { type: array, minItems: 1, items: { type: string } }, enabled: { type: boolean }, currentPassword: { type: string } } }
+      responses:
+        "204":
+          description: Done.
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/Internal" }
+    delete:
+      tags: [webhooks]
+      summary: "Delete a webhook"
+      operationId: deleteWebhook
+      description: "team:integrations.webhook.update. Its delivery history goes with it."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: webhookId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204":
+          description: Done.
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/webhooks/{webhookId}/secret:
+    post:
+      tags: [webhooks]
+      summary: "Replace a webhook's signing secret"
+      operationId: replaceWebhookSecret
+      description: "team:integrations.webhook.update. The old secret stops being used at once."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: webhookId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [currentPassword], properties: { currentPassword: { type: string } } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [secret], properties: { secret: { type: string, description: "Shown this once." } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/webhooks/{webhookId}/test:
+    post:
+      tags: [webhooks]
+      summary: "Send a test message"
+      operationId: testWebhook
+      description: "team:integrations.webhook.update. Queues a webhook.ping."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: webhookId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "202":
+          description: Done.
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/webhooks/{webhookId}/deliveries:
+    get:
+      tags: [webhooks]
+      summary: "What was sent to a webhook"
+      operationId: listWebhookDeliveries
+      description: "team:integrations.webhook.read. Newest first, kept 30 days. The payload is null for a reader who may not see what it is about."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: webhookId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+      responses:
+        "200":
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items, total, page, pageSize], properties: { items: { type: array, items: { $ref: "#/components/schemas/WebhookDelivery" } }, total: { type: integer }, page: { type: integer }, pageSize: { type: integer } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Invalid" }
+        "500": { $ref: "#/components/responses/Internal" }
+  /api/v1/teams/{teamId}/webhooks/{webhookId}/deliveries/{deliveryId}/redeliver:
+    post:
+      tags: [webhooks]
+      summary: "Send a delivery again"
+      operationId: redeliverWebhook
+      description: "team:integrations.webhook.update. The same payload with the same event id."
+      security:
+        - accessCookie: []
+      parameters:
+        - { name: teamId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: webhookId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: deliveryId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "202":
+          description: Done.
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Refused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "500": { $ref: "#/components/responses/Internal" }

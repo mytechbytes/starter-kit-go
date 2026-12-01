@@ -1,0 +1,83 @@
+# The Go server's checks, as `make check`, `make test`, `make e2e` and `make e2e-two` run them in backend-go/. The race
+# detector is not here: the commit hook runs it (`make race`). The screens' own checks are in web.yml.
+name: go
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: go-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: backend-go
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: backend-go/go.mod
+          cache-dependency-path: backend-go/go.sum
+      - name: Formatting
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: Vet
+        run: go vet ./...
+      - name: Modules are tidy
+        run: go mod tidy -diff
+      - name: Generated queries are current
+        run: make sqlc-check
+      - name: Tests
+        # The tests start their own containers. Data races are looked for before committing, not here (make hooks).
+        run: go test -timeout 20m -coverprofile=coverage.out -coverpkg=./... ./...
+      - name: Coverage
+        run: go tool cover -func=coverage.out | tail -n 1
+
+  # A job of its own: what it finds can change without the code changing, and is read apart from the tests.
+  vulnerabilities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: backend-go/go.mod
+          cache-dependency-path: backend-go/go.sum
+      - name: Known vulnerabilities
+        working-directory: backend-go
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [server]
+    strategy:
+      fail-fast: false
+      matrix:
+        # One server on a disk; two behind the web server with object storage; and one with a CAPTCHA set up.
+        stack: [e2e, e2e-two, e2e-captcha]
+    name: browser (${{ matrix.stack }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      # Secrets made for this run alone. A step of its own, as make reads .env when it starts.
+      - run: make env
+        working-directory: backend-go
+      # Runners come with Google Chrome and Docker. The stack is built, used and thrown away, and its messages go to a
+      # mail catcher inside it.
+      - run: make ${{ matrix.stack }}
+        working-directory: backend-go

@@ -1,0 +1,17 @@
+# Settings with secrets, and their copies. The examples are kept.
+.env
+.env.local
+.env.*.local
+.env.production
+.env.*.bak
+
+# Backups made by scripts/backup.sh.
+backups/
+
+# Files uploaded while running on this machine.
+data/
+
+# Coverage reports and logs.
+coverage.out
+coverage.html
+*.log

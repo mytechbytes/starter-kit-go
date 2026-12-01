@@ -1,0 +1,43 @@
+# Laid over docker-compose.yml: two servers behind the web server, keeping files in a bucket that neither holds on its
+# own disk. `make e2e-two` runs the browser tests against it, to prove that the two are one application.
+#
+# For tests only: the storage server's keys are written here.
+x-bucket: &bucket
+  STORAGE_DRIVER: s3
+  S3_ENDPOINT: http://storage:7070
+  S3_REGION: us-east-1
+  S3_BUCKET: starterkit
+  S3_ACCESS_KEY_ID: test-only
+  S3_SECRET_ACCESS_KEY: test-only-secret
+  S3_PATH_STYLE: "true"
+
+services:
+  # Speaks the S3 protocol, as a storage service would. The server tests use the same.
+  storage:
+    image: versity/versitygw:v1.11.0
+    # A bucket is a folder to this server.
+    entrypoint: ["sh", "-c"]
+    command: ["mkdir -p /tmp/objects/starterkit && exec /usr/local/bin/versitygw --access test-only --secret test-only-secret --region us-east-1 --health /health posix /tmp/objects"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:7070/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  seed:
+    environment: *bucket
+
+  api:
+    environment: *bucket
+    # No disk of files at all: what one instance saves, the other can only find in the bucket.
+    volumes: !reset []
+    ports: !override
+      - "127.0.0.1:${API_PORT:-8090}-${API_PORT_LAST:-8091}:8080"
+      - "127.0.0.1:${METRICS_PORT:-9190}-${METRICS_PORT_LAST:-9191}:9090"
+    deploy:
+      replicas: 2
+    depends_on:
+      storage: { condition: service_healthy }
+
+  worker:
+    environment: *bucket

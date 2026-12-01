@@ -1,0 +1,20 @@
+# An example of Prometheus reading this installation. Run it on the installation's "default" network, so that it
+# reaches the two processes by name. docs/MONITORING.md says how.
+global:
+  scrape_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  # Asked by name each time, so that every instance is read, however many there are.
+  - job_name: starterkit-api
+    dns_sd_configs:
+      - names: ["api"]
+        type: A
+        port: 9090
+  - job_name: starterkit-worker
+    dns_sd_configs:
+      - names: ["worker"]
+        type: A
+        port: 9090
