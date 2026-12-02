@@ -8,5 +8,9 @@ export default defineConfig({
   testMatch: ['e2e/**/*.spec.ts', 'src/modules/*/e2e/**/*.spec.ts'],
   reporter: 'list',
   workers: 1,
-  use: { baseURL: process.env.E2E_BASE_URL ?? 'http://localhost:5180', channel: 'chrome' },
+  // A test that fails leaves what it saw: a screenshot, a trace, and a description of the page, in test-results/.
+  use: {
+    baseURL: process.env.E2E_BASE_URL ?? 'http://localhost:5180', channel: 'chrome',
+    screenshot: 'only-on-failure', trace: 'retain-on-failure',
+  },
 })

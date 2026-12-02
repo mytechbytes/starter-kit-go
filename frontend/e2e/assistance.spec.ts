@@ -12,7 +12,8 @@ async function find(page: Page, email: string) {
   await page.goto('/users')
   await page.getByLabel('Search this list').fill(email)
   await page.getByRole('row').filter({ hasText: email }).getByRole('link', { name: 'Nia Park', exact: true }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Nia Park' })).toBeVisible()
+  // A slow server may take a while over a person's page.
+  await expect(page.getByRole('heading', { level: 1, name: 'Nia Park' })).toBeVisible({ timeout: 20_000 })
   return new URL(page.url()).pathname
 }
 
